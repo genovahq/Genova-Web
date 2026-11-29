@@ -37,7 +37,7 @@ const beliefs = [
   },
   {
     title: "Fast is a feature, not a shortcut",
-    body: "Most sites go live in under two weeks, not because we cut corners, but because a tight, well-defined scope removes the eight weeks of meetings that usually pad a project.",
+    body: "Most websites go live in 1 to 3 weeks, not because we cut corners, but because a tight, well-defined scope removes the weeks of meetings that usually pad a project.",
   },
 ];
 
@@ -71,7 +71,7 @@ export default function AboutPage() {
             <p>
               <strong>
                 Most small businesses get sold one of two things: a $30/month template they have to
-                build themselves, or an $8,000 agency project that takes three months.
+                build themselves, or a $5,000 to $15,000 agency project that takes months.
               </strong>{" "}
               Neither is designed around the thing an owner actually needs, which is more qualified
               people calling.

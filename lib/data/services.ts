@@ -39,7 +39,7 @@ export const services: Service[] = [
     title: "Website Design & Development",
     metaTitle: "Small Business Website Design | Orlando, FL",
     metaDescription:
-      "Custom small-business website design built to convert, not just look good. Mobile-first, fast, and live in under two weeks. Orlando, FL and across Florida.",
+      "Custom small-business website design built to convert, not just look good. Mobile-first, fast, and live in as little as 5 business days. Orlando, FL and across Florida.",
     kicker: "Website design",
     h1: "Websites built to sell, not just to sit there.",
     lead:

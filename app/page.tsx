@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { buildPlans, alternativeComparison } from "@/lib/data/plans";
+import { buildPlans } from "@/lib/data/plans";
 import { commitments, portfolio } from "@/lib/data/proof";
 import { site } from "@/lib/site";
 import { ServicesScroll, type ServicePanel } from "@/components/home/HomeClient";
@@ -27,7 +27,7 @@ const panels: ServicePanel[] = [
     kicker: "Built to sell",
     price: `From ${starter.priceLabel}`,
     body: "A site that tells a visitor in five seconds what you do, where you do it and how to reach you, then makes contacting you the obvious next step.",
-    points: ["Custom-built, mobile-first", "Conversion-focused copy", "Live in under two weeks"],
+    points: ["Custom-built, mobile-first", "Conversion-focused copy", "Live in as little as 5 business days"],
     href: "/services/website-design",
     visual: showcase ? (
       <BrowserFrame src={showcase.image} alt={showcase.alt} domain={domain(showcase.url)} />
@@ -103,7 +103,7 @@ export default function HomePage() {
         <div className={styles.heroRow}>
           <p className={styles.heroSub}>
             High-converting websites with built-in AI lead capture, so more of the people who find
-            you become calls, leads and booked jobs. Live in under two weeks, from{" "}
+            you become calls, leads and booked jobs. Live in as little as 5 business days, from{" "}
             {starter.priceLabel}.
           </p>
           <div className={styles.heroActions}>
@@ -186,7 +186,7 @@ export default function HomePage() {
       <section className={`${styles.sheet} ${styles.light}`}>
         <div className={styles.wrap}>
           <span className={styles.kicker}>How it works</span>
-          <h2 className={styles.h2}>From first call to a site that sells, in under two weeks.</h2>
+          <h2 className={styles.h2}>From first call to a site that sells, in as little as 5 business days.</h2>
           <div className={styles.steps}>
             {steps.map((s) => (
               <div className={styles.step} key={s.n}>
@@ -223,43 +223,13 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <Link href="/pricing" className={styles.textLink}>
-            Compare every feature, care plans and rush delivery <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </section>
-
-      {/* ---------- ALTERNATIVES (light) ---------- */}
-      <section className={`${styles.sheet} ${styles.light}`}>
-        <div className={styles.wrap}>
-          <span className={styles.kicker}>The alternatives</span>
-          <h2 className={styles.h2}>Build it yourself, hire an agency, or this.</h2>
-          <div className="table-scroll">
-            <table className="cmp">
-              <caption className="hp">
-                Comparison of Genova Web against DIY website builders and traditional agencies
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">&nbsp;</th>
-                  <th scope="col" className="hi">
-                    Genova Web
-                  </th>
-                  <th scope="col">DIY builder</th>
-                  <th scope="col">Traditional agency</th>
-                </tr>
-              </thead>
-              <tbody>
-                {alternativeComparison.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row">{row.label}</th>
-                    <td className="hi">{row.genova}</td>
-                    <td>{row.diy}</td>
-                    <td>{row.agency}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className={styles.textLinks}>
+            <Link href="/pricing" className={styles.textLink}>
+              Compare every feature, care plans and rush delivery <span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/pricing#alternatives" className={styles.textLink}>
+              See how we compare to DIY builders and agencies <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </section>

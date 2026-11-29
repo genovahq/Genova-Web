@@ -858,6 +858,19 @@
 .textLink:hover {
   text-decoration: underline;
 }
+.textLinks {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 40px;
+}
+.textLinks .textLink + .textLink {
+  margin-top: 28px;
+}
+@media (max-width: 720px) {
+  .textLinks .textLink + .textLink {
+    margin-top: 16px;
+  }
+}
 
 /* ---------- Founder ---------- */
 .founder {

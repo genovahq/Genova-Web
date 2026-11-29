@@ -21,12 +21,12 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: "Orlando Web Design | Websites Built to Get You Customers" },
   description:
-    "Web design in Orlando, FL for local service businesses. High-converting sites with AI lead capture and local SEO, live in under two weeks. From $750.",
+    "Web design in Orlando, FL for local service businesses. High-converting sites with AI lead capture and local SEO, live in as little as 5 business days. From $750.",
   alternates: { canonical: "/orlando-web-design" },
   openGraph: {
     title: "Orlando Web Design | Genova Web",
     description:
-      "Websites for Orlando local businesses, built to convert, found on Google, live in under two weeks.",
+      "Websites for Orlando local businesses, built to convert, found on Google, live in as little as 5 business days.",
     url: "/orlando-web-design",
   },
 };
@@ -38,7 +38,7 @@ const faq = [
   },
   {
     q: "Can we meet in person?",
-    a: "Everything from intake to launch runs over email, phone, and a shared preview link. That's how we keep the timeline to under two weeks and the price where it is. If a call would help, we'll set one up.",
+    a: "Everything from intake to launch runs over email, phone, and a shared preview link. That's how most websites launch in 1 to 3 weeks and the price stays where it is. If a call would help, we'll set one up.",
   },
   {
     q: "How do I rank in the Orlando map pack?",
@@ -50,7 +50,7 @@ const faq = [
   },
   {
     q: "How much does a website cost in Orlando?",
-    a: "Our packages run $750 to $3,500 as a one-time build cost, split 50% up front and 50% on delivery. Local agencies typically quote $5,000–$15,000 for comparable scope with a longer timeline.",
+    a: "Our packages run $750 to $3,500 as a one-time build cost, split 50% up front and 50% on delivery. Local agencies typically quote $5,000 to $15,000 for comparable scope with a longer timeline.",
   },
 ];
 

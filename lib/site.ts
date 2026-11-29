@@ -22,7 +22,7 @@ export const site = {
   founded: "2026",
   tagline: "AI-Powered Websites for Local Business",
   description:
-    "Genova Web builds high-converting websites with built-in AI lead capture for local businesses in Orlando and across Florida. Live in under two weeks, starting at $750.",
+    "Genova Web builds high-converting websites with built-in AI lead capture for local businesses in Orlando and across Florida. Live in as little as 5 business days, starting at $750.",
   /*
    * NOTE: the n8n webhook URL deliberately does NOT live here any more.
    * Anything in this file is imported by client components and therefore ends

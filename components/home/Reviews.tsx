@@ -28,7 +28,7 @@ export default function Reviews() {
 
   const facts = [
     { value: String(portfolio.length), label: "Client sites live right now" },
-    { value: "<2 wks", label: "Typical time to launch" },
+    { value: "5 days", label: "Fastest website launch (business days)" },
     { value: "24 hr", label: "Reply to every inquiry" },
     { value: "$0", label: "Hidden fees. The price is the price" },
   ];
