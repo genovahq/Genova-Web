@@ -1,16 +1,36 @@
 import Link from "next/link";
-import { alternativeComparison } from "@/lib/data/plans";
+import { alternativeComparison, type ComparisonRow } from "@/lib/data/plans";
 import { testimonials } from "@/lib/data/proof";
 import Stars from "./Stars";
 
 /*
  * Genova Web vs DIY builders vs traditional agencies.
  * Desktop: a table with the Genova column highlighted.
- * Phones: one card per row, Genova's answer first, the other two beneath.
+ * Phones: one compact card, Genova's answer first on each row, the first
+ * few rows visible and the rest behind "Show all" (to keep scrolling short).
  * Below it, the line from a real review that backs up the table's point
  * (fair prices, no extra fees), shown only if that review still says it.
  */
 const PULL = "prices are fair and hid no extra fees";
+const MOBILE_VISIBLE = 4;
+
+function MobileRows({ rows }: { rows: ComparisonRow[] }) {
+  return (
+    <ul className="cmp-rows">
+      {rows.map((row) => (
+        <li key={row.label}>
+          <span className="cmp-row-label">{row.label}</span>
+          <p className="cmp-row-genova">{row.genova}</p>
+          <p className="cmp-row-others">
+            <b>DIY:</b> {row.diy}
+            <br />
+            <b>Agency:</b> {row.agency}
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Comparison() {
   const review = testimonials.find((t) => t.quote.includes(PULL));
@@ -46,28 +66,25 @@ export default function Comparison() {
         </table>
       </div>
 
-      {/* Phones: stacked cards */}
-      <ul className="cmp-cards" aria-label="Genova Web compared with DIY builders and agencies">
-        {alternativeComparison.map((row) => (
-          <li key={row.label} className="cmp-card">
-            <span className="cmp-card-label">{row.label}</span>
-            <p className="cmp-card-genova">
-              <span className="cmp-badge">Genova Web</span>
-              {row.genova}
-            </p>
-            <dl className="cmp-card-others">
-              <div>
-                <dt>DIY builder</dt>
-                <dd>{row.diy}</dd>
-              </div>
-              <div>
-                <dt>Traditional agency</dt>
-                <dd>{row.agency}</dd>
-              </div>
-            </dl>
-          </li>
-        ))}
-      </ul>
+      {/* Phones: one compact card. The first rows show; the rest open on tap. */}
+      <div className="cmp-mobile">
+        <p className="cmp-mobile-head">
+          <span className="cmp-badge">Genova Web</span>
+          <span>vs DIY builders and agencies</span>
+        </p>
+        <MobileRows rows={alternativeComparison.slice(0, MOBILE_VISIBLE)} />
+        {alternativeComparison.length > MOBILE_VISIBLE && (
+          <details className="cmp-more">
+            <summary>
+              <span className="cmp-more-open">
+                Show all {alternativeComparison.length} comparisons
+              </span>
+              <span className="cmp-more-close">Show fewer</span>
+            </summary>
+            <MobileRows rows={alternativeComparison.slice(MOBILE_VISIBLE)} />
+          </details>
+        )}
+      </div>
 
       {review && (
         <figure className="cmp-proof">
