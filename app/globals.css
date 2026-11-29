@@ -1797,6 +1797,146 @@ table.cmp tr.group th {
   color: var(--muted-dim);
 }
 
+/* Genova vs DIY vs agency (components/Comparison.tsx). Table on wider
+   screens, one card per row on phones, a review line underneath. */
+.cmp-block .cmp-table table.cmp td.hi,
+.cmp-block .cmp-table table.cmp thead th.hi {
+  background: rgba(123, 47, 190, 0.08);
+  box-shadow: inset 2px 0 0 var(--purple), inset -2px 0 0 var(--purple);
+}
+.cmp-block .cmp-table table.cmp td.hi {
+  font-weight: 600;
+}
+.cmp-block .cmp-table table.cmp tbody tr:last-child td.hi {
+  box-shadow: inset 2px 0 0 var(--purple), inset -2px 0 0 var(--purple),
+    inset 0 -2px 0 var(--purple);
+}
+.cmp-block .cmp-table table.cmp tbody tr:last-child th,
+.cmp-block .cmp-table table.cmp tbody tr:last-child td {
+  border-bottom: 0;
+}
+.cmp-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--purple);
+  color: #fff;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.cmp-mobile {
+  display: none;
+  margin-top: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  padding: 6px 16px 4px;
+}
+.cmp-mobile-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.cmp-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cmp-rows li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cmp-row-label {
+  display: block;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cmp-row-genova {
+  margin: 6px 0 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--purple);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+.cmp-row-others {
+  margin: 6px 0 0;
+  padding-left: 13px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.cmp-row-others b {
+  font-weight: 700;
+  color: var(--muted);
+}
+.cmp-more > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 0 12px;
+  text-align: center;
+  font-family: var(--font-sora), sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--accent);
+}
+.cmp-more > summary::-webkit-details-marker {
+  display: none;
+}
+.cmp-more-close,
+.cmp-more[open] .cmp-more-open {
+  display: none;
+}
+.cmp-more[open] .cmp-more-close {
+  display: inline;
+}
+.cmp-more .cmp-rows li:last-child {
+  border-bottom: 0;
+}
+.cmp-proof {
+  margin: 32px auto 0;
+  max-width: 640px;
+  text-align: center;
+}
+.cmp-proof blockquote {
+  margin: 10px 0 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+.cmp-proof figcaption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.cmp-proof figcaption a {
+  color: var(--accent);
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .cmp-block .cmp-table {
+    display: none;
+  }
+  .cmp-mobile {
+    display: block;
+  }
+}
+
 /* --------------------------------------------------------------------------
    ROI calculator
    -------------------------------------------------------------------------- */

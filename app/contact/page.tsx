@@ -81,7 +81,7 @@ export default function ContactPage() {
                   <span>02</span> Response within 24 hours
                 </li>
                 <li>
-                  <span>03</span> Live site in under two weeks
+                  <span>03</span> Live in as little as 5 business days
                 </li>
                 <li>
                   <span>04</span> You own everything we build

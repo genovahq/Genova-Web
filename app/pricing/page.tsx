@@ -4,12 +4,12 @@ import Link from "next/link";
 import { SectionHead, Crumbs, FaqList, FinalCta } from "@/components/ui";
 import PricingTiers from "@/components/PricingTiers";
 import JsonLd from "@/components/JsonLd";
+import Comparison from "@/components/Comparison";
 import {
   buildPlans,
   carePlans,
   rushOptions,
   comparisonRows,
-  alternativeComparison,
   storeStartingPrice,
 } from "@/lib/data/plans";
 import { pricingSchema, faqSchema, breadcrumbSchema } from "@/lib/schema";
@@ -252,36 +252,10 @@ export default function PricingPage() {
         <div className="wrap">
           <SectionHead
             kicker="The alternatives"
-            title="Honestly, when we're not the right answer."
+            title="Build it yourself, hire an agency, or Genova Web."
             lead="If you have time and patience but no budget, a DIY builder is a reasonable start. If you need enterprise systems, hire an agency. Here's where we actually fit."
           />
-          <div className="table-scroll reveal">
-            <table className="cmp">
-              <caption className="hp">
-                Comparison of Genova Web against DIY builders and traditional agencies
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">&nbsp;</th>
-                  <th scope="col" className="hi">
-                    Genova Web
-                  </th>
-                  <th scope="col">DIY builder</th>
-                  <th scope="col">Traditional agency</th>
-                </tr>
-              </thead>
-              <tbody>
-                {alternativeComparison.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row">{row.label}</th>
-                    <td className="hi">{row.genova}</td>
-                    <td>{row.diy}</td>
-                    <td>{row.agency}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Comparison />
         </div>
       </section>
 

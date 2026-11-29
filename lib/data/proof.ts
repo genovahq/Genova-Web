@@ -178,7 +178,7 @@ export const commitments: { title: string; body: string }[] = [
  * history or results. Safe to publish immediately.
  */
 export const specs = [
-  { value: "<2 weeks", label: "Typical build time" },
+  { value: "5 days", label: "Fastest launch (business days)" },
   { value: "24 hr", label: "Reply to every inquiry" },
   { value: "50/50", label: "Payment split" },
   { value: "$750", label: "Starting price" },

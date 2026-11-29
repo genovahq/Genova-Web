@@ -288,34 +288,64 @@ export const comparisonRows: {
  * our own product. The real distinction is what you get for it and whether
  * it's optional — so that's what these rows compare.
  */
-export const alternativeComparison = [
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+const minBuild = Math.min(...buildPlans.map((p) => p.price));
+const maxBuild = Math.max(...buildPlans.map((p) => p.price));
+const minCare = Math.min(...carePlans.map((p) => p.price));
+
+/**
+ * One agency price claim, used everywhere the site compares against agencies
+ * (this table, the About page, the Orlando and city FAQs). Keep them in step.
+ */
+export const agencyBuildRange = "$5,000 to $15,000";
+
+export type ComparisonRow = {
+  label: string;
+  genova: string;
+  diy: string;
+  agency: string;
+};
+
+/*
+ * Genova vs DIY builders vs traditional agencies, shown on /pricing.
+ * Prices are read from the plan data so the table can't drift from the cards.
+ * Agency cells say "often" or "varies": agencies differ, and the table
+ * shouldn't claim they all work one way. No em dashes (site rule).
+ */
+export const alternativeComparison: ComparisonRow[] = [
   {
     label: "Who builds it",
-    genova: "We do: design, copy, and launch",
+    genova: "We do: design, copy and launch",
     diy: "You do, on a template",
     agency: "An assigned team",
   },
   {
-    label: "Typical time to launch",
-    genova: "Under two weeks",
+    label: "Time to launch",
+    genova: "As little as 5 business days",
     diy: "However long you have spare",
-    agency: "6–12 weeks",
+    agency: "Often 6 to 12 weeks",
   },
   {
-    label: "Cost to build it",
-    genova: "$750–$3,500, one time",
+    label: "Website cost",
+    genova: `${usd(minBuild)} to ${usd(maxBuild)}, one time`,
     diy: "Your evenings and weekends",
-    agency: "$8,000+",
+    agency: `Often ${agencyBuildRange}`,
   },
   {
-    label: "Ongoing cost",
-    genova: "$50/mo hosting, care plans optional",
-    diy: "Platform subscription, plus your time",
-    agency: "Retainer, usually required",
+    label: "Online store",
+    genova: `Custom online stores from ${usd(storeStartingPrice)}, built on Shopify`,
+    diy: "A theme you set up yourself",
+    agency: "A separate, larger quote",
+  },
+  {
+    label: "How you pay",
+    genova: "50% up front, 50% when you approve it",
+    diy: "A monthly subscription",
+    agency: "Varies by contract",
   },
   {
     label: "Lead capture",
-    genova: "AI assistant included in every plan",
+    genova: "AI lead capture in every plan",
     diy: "A contact form that emails you",
     agency: "Usually an add-on",
   },
@@ -323,17 +353,17 @@ export const alternativeComparison = [
     label: "Local SEO",
     genova: "Built in from Growth up",
     diy: "Your responsibility",
-    agency: "Separate retainer",
+    agency: "Often a separate retainer",
   },
   {
-    label: "Who maintains it",
-    genova: "Us, if you want it, never required",
-    diy: "You, indefinitely",
+    label: "After launch",
+    genova: `${usd(minCare)}/mo hosting; care plans optional, never required`,
+    diy: "Platform fees, plus your time",
     agency: "Retainer, usually required",
   },
   {
     label: "Who owns it",
-    genova: "You do: site, code, and domain",
+    genova: "You do: site, code and domain",
     diy: "You rent the platform",
     agency: "Varies by contract",
   },
