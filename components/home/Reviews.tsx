@@ -8,7 +8,7 @@ import { countable } from "@/lib/countable";
  * Reviews + credibility. Only real, permissioned reviews from
  * lib/data/proof.ts — the first is featured beside the client's live site;
  * any further reviews render as smaller cards. The stats row is limited to
- * facts Genova controls or can count (live sites in the portfolio data,
+ * facts Genova controls (ownership, launch speed, reply time, pricing:
  * published policies). Renders nothing if there are no reviews.
  */
 
@@ -28,7 +28,7 @@ export default function Reviews() {
   const project = portfolio.find((p) => p.slug === featured.project);
 
   const facts = [
-    { value: String(portfolio.length), label: "Client sites live right now" },
+    { value: "100%", label: "Yours: the site, code and domain" },
     { value: "5 days", label: "Fastest website launch (business days)" },
     { value: "24 hr", label: "Reply to every inquiry" },
     { value: "$0", label: "Hidden fees. The price is the price" },

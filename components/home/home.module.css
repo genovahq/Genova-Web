@@ -2117,7 +2117,11 @@
 .facts > div {
   display: flex;
   flex-direction: column-reverse;
+  /* In column-reverse, flex-end is the TOP: numbers share one top line even
+     when a label wraps to two lines. */
+  justify-content: flex-end;
   gap: 8px;
+  min-width: 0;
   padding: 26px 22px 0 0;
 }
 .facts > div + div {
@@ -2127,8 +2131,13 @@
 .facts dd {
   margin: 0;
   font-family: var(--font-michroma), sans-serif;
-  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
-  line-height: 1;
+  /* Sized so the widest value ("5 days" in wide Michroma) fits a quarter
+     column; the gradient is clipped to the box, so overflow would vanish. */
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  /* Room for the last glyph's overhang inside the gradient's paint box. */
+  padding-right: 0.08em;
   background: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;

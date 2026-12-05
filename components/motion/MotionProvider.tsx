@@ -42,7 +42,7 @@ export default function MotionProvider() {
           if (!els.length) return;
           gsap.set(els, { opacity: 0, y });
           els.forEach((el) => el.classList.add("anim-ready"));
-          ScrollTrigger.batch(els, {
+          const batched = ScrollTrigger.batch(els, {
             start: "top 88%",
             once: true,
             onEnter: (batch) =>
@@ -60,7 +60,12 @@ export default function MotionProvider() {
                 },
               }),
           });
+          triggers.push(...batched);
         };
+
+        // Every pending trigger, so the failsafe can cancel them: otherwise a
+        // tab that was frozen would replay the animations once it wakes up.
+        const triggers: ScrollTrigger[] = [];
 
         fadeUp(heads, 24, 0.08);
         // `.in` keeps the tier cards' CSS feature-list stagger working.
@@ -80,7 +85,7 @@ export default function MotionProvider() {
           const restore = () => (el.textContent = original);
           restores.push(restore);
           render();
-          ScrollTrigger.create({
+          const trigger = ScrollTrigger.create({
             trigger: el,
             start: "top 90%",
             once: true,
@@ -93,9 +98,11 @@ export default function MotionProvider() {
                 onComplete: restore,
               }),
           });
+          triggers.push(trigger);
         });
 
         const cancelFailsafe = ifFrozen(() => {
+          triggers.forEach((t) => t.kill());
           gsap.set([...heads, ...cards], { clearProps: "opacity,transform" });
           cards.forEach((el) => el.classList.add("in"));
           restores.forEach((r) => r());
