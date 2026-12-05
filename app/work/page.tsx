@@ -238,7 +238,7 @@ export default function WorkPage() {
       {/* THIS SITE */}
       <section className="statement">
         <div className="wrap">
-          <h2 className="reveal">
+          <h2 data-anim="heading">
             <span className="chrome">The best sample of our work </span>
             <span className="chrome-purple">is the site you&rsquo;re reading.</span>
           </h2>

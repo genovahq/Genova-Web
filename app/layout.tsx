@@ -5,6 +5,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PriceLockBanner from "@/components/PriceLockBanner";
 import RevealProvider from "@/components/RevealProvider";
+import MotionProvider from "@/components/motion/MotionProvider";
 import { ContactTracking } from "@/components/ContactTracking";
 import JsonLd from "@/components/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
@@ -143,6 +144,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <PriceLockBanner />
         <RevealProvider />
+        <MotionProvider />
         <ContactTracking />
         <JsonLd data={organizationSchema()} id="schema-org" />
         <JsonLd data={websiteSchema()} id="schema-website" />

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { countable } from "@/lib/countable";
 
 export function SectionHead({
   kicker,
@@ -13,7 +14,7 @@ export function SectionHead({
   as?: "h1" | "h2";
 }) {
   return (
-    <div className="block-head reveal">
+    <div className="block-head" data-anim="heading">
       {kicker && <span className="kicker">{kicker}</span>}
       <Tag>{title}</Tag>
       {lead && <p className="lead">{lead}</p>}
@@ -103,7 +104,9 @@ export function SpecStrip({ items }: { items: { value: string; label: string }[]
     <div className="spec-strip reveal">
       {items.map((s) => (
         <div key={s.label}>
-          <div className="s-val">{s.value}</div>
+          <div className="s-val" data-count={countable(s.value) || undefined}>
+            {s.value}
+          </div>
           <div className="s-lbl">{s.label}</div>
         </div>
       ))}

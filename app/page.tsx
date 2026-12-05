@@ -8,6 +8,8 @@ import { BrowserFrame, LeadAlertMock, MapPackMock, CareMock } from "@/components
 import TradeDemo from "@/components/home/TradeDemo";
 import Reviews from "@/components/home/Reviews";
 import styles from "@/components/home/home.module.css";
+import HeroHeadline from "@/components/motion/HeroHeadline";
+import HeroGlow from "@/components/motion/HeroGlow";
 
 export const metadata: Metadata = {
   // Home keeps the default title from the layout, so no `title` override here.
@@ -96,10 +98,14 @@ export default function HomePage() {
     <div className={styles.root}>
       {/* ---------- HERO (light) + "pick your trade" demo ---------- */}
       <section className={styles.hero}>
+        <HeroGlow />
         <span className={styles.eyebrow}>{site.tagline} · {site.city}</span>
-        <h1 className={styles.heroTitle}>
-          Turn more visitors into <span className={styles.gradText}>paying customers.</span>
-        </h1>
+        <HeroHeadline
+          className={styles.heroTitle}
+          accentClassName={styles.gradText}
+          lead="Turn more visitors into"
+          accent="paying customers."
+        />
         <div className={styles.heroRow}>
           <p className={styles.heroSub}>
             High-converting websites with built-in AI lead capture, so more of the people who find
@@ -134,8 +140,8 @@ export default function HomePage() {
       {/* ---------- REAL WORK (cream, rounded top) ---------- */}
       <section className={`${styles.sheet} ${styles.cream}`}>
         <div className={styles.wrap}>
-          <span className={styles.kicker}>Live right now</span>
-          <h2 className={styles.h2}>Real businesses. Real sites.</h2>
+          <span className={styles.kicker} data-anim="heading">Live right now</span>
+          <h2 className={styles.h2} data-anim="heading">Real businesses. Real sites.</h2>
           <div className={styles.workGrid}>
             {work.map((p) => (
               <a key={p.slug} href={p.url} target="_blank" rel="noopener" className={styles.workItem}>
@@ -159,8 +165,8 @@ export default function HomePage() {
       {/* ---------- SERVICES, SCROLL-SYNCED (dark) ---------- */}
       <section className={`${styles.sheet} ${styles.dark}`} id="services">
         <div className={styles.wrap}>
-          <span className={styles.kickerLight}>What you get</span>
-          <h2 className={`${styles.h2} ${styles.onDark}`}>
+          <span className={styles.kickerLight} data-anim="heading">What you get</span>
+          <h2 className={`${styles.h2} ${styles.onDark}`} data-anim="heading">
             A website that works like your <span className={styles.gradText}>best salesperson.</span>
           </h2>
           <ServicesScroll panels={panels} />
@@ -170,7 +176,7 @@ export default function HomePage() {
       {/* ---------- WHY GENOVA (gradient band) ---------- */}
       <section className={`${styles.sheet} ${styles.grad}`}>
         <div className={styles.wrap}>
-          <h2 className={`${styles.h2} ${styles.onDark}`}>Promises we can actually keep.</h2>
+          <h2 className={`${styles.h2} ${styles.onDark}`} data-anim="heading">Promises we can actually keep.</h2>
           <div className={styles.whyGrid}>
             {commitments.map((c) => (
               <div key={c.title} className={styles.why}>
@@ -185,8 +191,8 @@ export default function HomePage() {
       {/* ---------- PROCESS (light) ---------- */}
       <section className={`${styles.sheet} ${styles.light}`}>
         <div className={styles.wrap}>
-          <span className={styles.kicker}>How it works</span>
-          <h2 className={styles.h2}>From first call to a site that sells, in as little as 5 business days.</h2>
+          <span className={styles.kicker} data-anim="heading">How it works</span>
+          <h2 className={styles.h2} data-anim="heading">From first call to a site that sells, in as little as 5 business days.</h2>
           <div className={styles.steps}>
             {steps.map((s) => (
               <div className={styles.step} key={s.n}>
@@ -202,11 +208,15 @@ export default function HomePage() {
       {/* ---------- PRICING (cream) ---------- */}
       <section className={`${styles.sheet} ${styles.cream}`}>
         <div className={styles.wrap}>
-          <span className={styles.kicker}>Published prices</span>
-          <h2 className={styles.h2}>Pick the plan built for where you&rsquo;re headed.</h2>
+          <span className={styles.kicker} data-anim="heading">Published prices</span>
+          <h2 className={styles.h2} data-anim="heading">Pick the plan built for where you&rsquo;re headed.</h2>
           <div className={styles.priceGrid}>
             {buildPlans.map((p) => (
-              <div className={`${styles.price} ${p.featured ? styles.priceFeat : ""}`} key={p.slug}>
+              <div
+                className={`${styles.price} ${p.featured ? styles.priceFeat : ""}`}
+                key={p.slug}
+                data-anim="card"
+              >
                 {p.badge && <span className={styles.priceBadge}>{p.badge}</span>}
                 <span className={styles.priceName}>{p.name}</span>
                 <span className={styles.priceNum}>{p.priceLabel}</span>
@@ -237,7 +247,7 @@ export default function HomePage() {
       {/* ---------- FAQ (cream) ---------- */}
       <section className={`${styles.sheet} ${styles.cream}`}>
         <div className={`${styles.wrap} ${styles.faqWrap}`}>
-          <h2 className={styles.h2}>Questions, answered straight.</h2>
+          <h2 className={styles.h2} data-anim="heading">Questions, answered straight.</h2>
           <div className={styles.faq}>
             {faq.map((f) => (
               <details key={f.q} name="home-faq">
@@ -255,7 +265,7 @@ export default function HomePage() {
       {/* ---------- FINAL CTA (dark, runs into the footer) ---------- */}
       <section className={`${styles.sheet} ${styles.dark} ${styles.final}`}>
         <div className={styles.wrap}>
-          <h2 className={styles.finalTitle}>
+          <h2 className={styles.finalTitle} data-anim="heading">
             Your competitors are already online.{" "}
             <span className={styles.gradText}>Let&rsquo;s make you the one they call.</span>
           </h2>

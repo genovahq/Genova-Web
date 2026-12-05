@@ -111,7 +111,7 @@ export default function RoiCalculatorPage() {
 
       <section className="statement">
         <div className="wrap">
-          <h2 className="reveal">
+          <h2 data-anim="heading">
             <span className="chrome">If the maths doesn&rsquo;t work, </span>
             <span className="chrome-purple">we&rsquo;ll tell you that too.</span>
           </h2>
