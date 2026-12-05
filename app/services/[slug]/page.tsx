@@ -134,7 +134,7 @@ export default async function ServicePage({ params }: Params) {
       {/* OUTCOMES */}
       <section className="statement">
         <div className="wrap">
-          <h2 className="reveal">
+          <h2 data-anim="heading">
             <span className="chrome">When this is done properly, </span>
             <span className="chrome-purple">here&rsquo;s what changes.</span>
           </h2>

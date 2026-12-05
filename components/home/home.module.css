@@ -134,10 +134,40 @@
 
 /* ---------- Hero ---------- */
 .hero {
+  position: relative;
+  /* Keeps the glow's negative z-index inside the hero. */
+  isolation: isolate;
   max-width: 1400px;
   margin: 0 auto;
   /* clears the fixed site nav */
   padding: calc(84px + clamp(40px, 6vw, 88px)) var(--gut) 0;
+}
+/* Ambient glow behind the hero copy. Static CSS; HeroGlow.tsx drifts it. */
+.heroGlow {
+  position: absolute;
+  inset: 0 -12% auto;
+  height: min(920px, 115vh);
+  z-index: -1;
+  pointer-events: none;
+}
+.glowA,
+.glowB {
+  position: absolute;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  will-change: transform;
+}
+.glowA {
+  top: -18%;
+  right: 4%;
+  width: min(62vw, 820px);
+  background: radial-gradient(circle, rgba(164, 92, 232, 0.2), rgba(164, 92, 232, 0) 66%);
+}
+.glowB {
+  top: 22%;
+  left: 2%;
+  width: min(46vw, 600px);
+  background: radial-gradient(circle, rgba(224, 73, 155, 0.1), rgba(224, 73, 155, 0) 66%);
 }
 .heroTitle {
   font-family: var(--font-michroma), sans-serif;
@@ -2087,7 +2117,11 @@
 .facts > div {
   display: flex;
   flex-direction: column-reverse;
+  /* In column-reverse, flex-end is the TOP: numbers share one top line even
+     when a label wraps to two lines. */
+  justify-content: flex-end;
   gap: 8px;
+  min-width: 0;
   padding: 26px 22px 0 0;
 }
 .facts > div + div {
@@ -2097,8 +2131,13 @@
 .facts dd {
   margin: 0;
   font-family: var(--font-michroma), sans-serif;
-  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
-  line-height: 1;
+  /* Sized so the widest value ("5 days" in wide Michroma) fits a quarter
+     column; the gradient is clipped to the box, so overflow would vanish. */
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  /* Room for the last glyph's overhang inside the gradient's paint box. */
+  padding-right: 0.08em;
   background: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;

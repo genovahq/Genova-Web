@@ -2997,6 +2997,31 @@ html.js .reveal.in {
 }
 
 /* --------------------------------------------------------------------------
+   GSAP motion (components/motion/*)
+   --------------------------------------------------------------------------
+   [data-anim] elements (hero headline, section headings, package cards) are
+   hidden only from first paint until GSAP sets them up and adds .anim-ready;
+   from then on GSAP's inline styles own them. If JS never gets there, the
+   failsafe animation shows them after 2s anyway. With reduced motion nothing
+   is hidden at all.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-anim]:not(.anim-ready) {
+    opacity: 0;
+    animation: anim-failsafe 0s linear 2s forwards;
+  }
+}
+@keyframes anim-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+/* Fixed-width digits so a counting stat doesn't jitter. */
+[data-count] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
    Focus + reduced motion
    -------------------------------------------------------------------------- */
 a:focus-visible,

@@ -20,7 +20,8 @@ export default function PricingTiers({
         <article
           key={plan.slug}
           id={plan.slug}
-          className={`tier reveal${plan.featured ? " feat" : ""}`}
+          className={`tier${plan.featured ? " feat" : ""}`}
+          data-anim="card"
         >
           {plan.badge && <div className="tier-badge">{plan.badge}</div>}
           <h3 className="tier-name">{plan.name}</h3>

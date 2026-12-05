@@ -2,12 +2,13 @@ import { testimonials, portfolio } from "@/lib/data/proof";
 import { BrowserFrame } from "./Frames";
 import Stars from "@/components/Stars";
 import styles from "./home.module.css";
+import { countable } from "@/lib/countable";
 
 /*
  * Reviews + credibility. Only real, permissioned reviews from
  * lib/data/proof.ts — the first is featured beside the client's live site;
  * any further reviews render as smaller cards. The stats row is limited to
- * facts Genova controls or can count (live sites in the portfolio data,
+ * facts Genova controls (ownership, launch speed, reply time, pricing:
  * published policies). Renders nothing if there are no reviews.
  */
 
@@ -27,7 +28,7 @@ export default function Reviews() {
   const project = portfolio.find((p) => p.slug === featured.project);
 
   const facts = [
-    { value: String(portfolio.length), label: "Client sites live right now" },
+    { value: "100%", label: "Yours: the site, code and domain" },
     { value: "5 days", label: "Fastest website launch (business days)" },
     { value: "24 hr", label: "Reply to every inquiry" },
     { value: "$0", label: "Hidden fees. The price is the price" },
@@ -36,8 +37,12 @@ export default function Reviews() {
   return (
     <section className={`${styles.sheet} ${styles.light}`} id="reviews">
       <div className={styles.wrap}>
-        <span className={styles.kicker}>Reviews</span>
-        <h2 className={styles.h2}>Don&rsquo;t take our word for it.</h2>
+        <span className={styles.kicker} data-anim="heading">
+          Reviews
+        </span>
+        <h2 className={styles.h2} data-anim="heading">
+          Don&rsquo;t take our word for it.
+        </h2>
 
         <div className={`${styles.reviewFeature} ${project ? "" : styles.reviewSolo}`}>
           <figure className={styles.reviewCard}>
@@ -102,7 +107,7 @@ export default function Reviews() {
           {facts.map((f) => (
             <div key={f.label}>
               <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
+              <dd data-count={countable(f.value) || undefined}>{f.value}</dd>
             </div>
           ))}
         </dl>
