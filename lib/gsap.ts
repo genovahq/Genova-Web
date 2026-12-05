@@ -18,18 +18,41 @@ if (typeof window !== "undefined") {
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
 
 /**
- * Calls `fallback` if the GSAP ticker hasn't moved after `ms`. That happens when
- * requestAnimationFrame is suspended (a page opened in a background tab, a
- * headless renderer), which would otherwise leave content parked at its hidden
- * start state. Content visibility must never depend on an animation.
+ * Watchdog: calls `fallback` (once) as soon as the browser stops delivering
+ * animation frames, whether that's from the start or later on. Frames stop in
+ * a background tab, in some headless renderers and in embedded webviews, and
+ * often only after a few frames during load. Without frames, ScrollTrigger
+ * never checks scroll positions and tweens never advance, so content would
+ * stay parked at its hidden start state. Content visibility must never depend
+ * on an animation.
+ *
+ * Checks once per `ms` that at least one real requestAnimationFrame callback
+ * ran since the last check (cost: one rAF per second). gsap.ticker.frame is no
+ * good here: GSAP falls back to a timer when frames stop, so its ticker keeps
+ * counting while ScrollTrigger never fires.
  * Returns a cleanup function.
  */
-export function ifFrozen(fallback: () => void, ms = 1500) {
-  const start = gsap.ticker.frame;
-  const id = window.setTimeout(() => {
-    if (gsap.ticker.frame - start < 3) fallback();
+export function ifFrozen(fallback: () => void, ms = 1000) {
+  let ticked = false;
+  let raf = 0;
+  const tick = () => {
+    ticked = true;
+  };
+  raf = window.requestAnimationFrame(tick);
+  const id = window.setInterval(() => {
+    if (!ticked) {
+      stop();
+      fallback();
+      return;
+    }
+    ticked = false;
+    raf = window.requestAnimationFrame(tick);
   }, ms);
-  return () => window.clearTimeout(id);
+  function stop() {
+    window.clearInterval(id);
+    window.cancelAnimationFrame(raf);
+  }
+  return stop;
 }
 
 export { gsap, ScrollTrigger, SplitText, useGSAP };
