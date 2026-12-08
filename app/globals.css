@@ -379,7 +379,7 @@ h3 {
   text-decoration: none;
   background: none;
   border: 0;
-  padding: 0 16px;
+  padding: 0 12px;
   min-height: 40px;
   border-radius: var(--radius-pill);
   cursor: pointer;
@@ -493,6 +493,11 @@ h3 {
   border-radius: 26px;
   box-shadow: 0 30px 70px rgba(14, 13, 18, 0.14);
   animation: panel-in var(--dur) var(--ease-out);
+}
+/* One-column dropdown (Marketing, Websites, Industries). */
+.nav-panel.nav-panel-one {
+  width: min(400px, calc(100vw - 28px));
+  grid-template-columns: 1fr;
 }
 .nav-panel[hidden] {
   display: none;
@@ -800,9 +805,9 @@ h3 {
   font-weight: 700;
 }
 
-/* With four links the bar fits down to ~900px; below that, the menu
+/* Three menus + four links fit down to ~1120px; below that, the menu
    button takes over. The phone icon stays so calling is one tap. */
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .nav-links,
   .nav .nav-cta {
     display: none;
@@ -2747,7 +2752,7 @@ footer {
 }
 .footer-cols {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
   gap: 40px;
   padding-bottom: 44px;
   border-bottom: 1px solid var(--line);
@@ -3308,5 +3313,107 @@ footer .btn-ghost {
 @media print {
   .price-lock {
     display: none;
+  }
+}
+
+/* Sideways card row (marketing packages): same on desktop and phone. */
+.card-scroller {
+  position: relative;
+}
+.card-scroller-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  padding: 6px 2px 22px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.card-scroller-track::-webkit-scrollbar {
+  display: none;
+}
+.card-scroller-track:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 4px;
+  border-radius: 20px;
+}
+.card-scroller-track > * {
+  flex: 0 0 clamp(270px, 30%, 340px);
+  scroll-snap-align: start;
+}
+.card-scroller-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+.card-scroller-nav button {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--line-purple);
+  background: #fff;
+  color: var(--purple);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background var(--dur), color var(--dur), opacity var(--dur);
+}
+.card-scroller-nav button:hover:not(:disabled) {
+  background: var(--purple);
+  color: #fff;
+}
+.card-scroller-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.mkt-scroller {
+  margin-top: 44px;
+}
+.mkt-scroller .tier:hover {
+  transform: none;
+}
+@media (max-width: 760px) {
+  /* One card plus a peek of the next, so it's obvious the row scrolls. */
+  .card-scroller-track > * {
+    flex-basis: 84%;
+  }
+}
+.one-time {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 34px;
+}
+@media (max-width: 760px) {
+  .one-time {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Package pages: illustrative dashboard beside a short explanation. */
+.dash-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+.dash-copy h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.15;
+  margin: 12px 0 14px;
+}
+.dash-copy p {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 46ch;
+}
+.svc-dash {
+  margin-bottom: 18px;
+}
+@media (max-width: 900px) {
+  .dash-split {
+    grid-template-columns: 1fr;
   }
 }

@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
+  async redirects() {
+    return [
+      // AI Lead Capture is no longer part of website builds; Lead Leak Fix replaces it.
+      { source: "/services/ai-lead-capture", destination: "/marketing/lead-leak-fix", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

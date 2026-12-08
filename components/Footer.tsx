@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { services } from "@/lib/data/services";
+import { marketingLinks, websiteLinks } from "@/lib/menu";
 import { industries } from "@/lib/data/industries";
 import { cities, cityPath } from "@/lib/data/cities";
 import Wordmark from "./Wordmark";
@@ -15,8 +15,8 @@ export default function Footer() {
               <Wordmark />
             </Link>
             <p className="footer-blurb">
-              High-converting websites with built-in AI lead capture for local businesses in{" "}
-              {site.city} and across {site.regionName}.
+              Marketing for service businesses: ads, Google and instant follow-up on every lead, plus
+              custom websites. Orlando-based, serving all of {site.regionName}.
             </p>
             <div className="footer-contact">
               <a href={site.phoneHref} className="btn-ghost" style={{ fontSize: "0.82rem" }}>
@@ -29,16 +29,27 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3>Services</h3>
+            <h3>Marketing</h3>
             <ul>
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/services/${s.slug}`}>{s.navLabel}</Link>
+              {marketingLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href}>{l.label}</Link>
                 </li>
               ))}
               <li>
                 <Link href="/pricing">Pricing</Link>
               </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Websites</h3>
+            <ul>
+              {websiteLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href}>{l.label}</Link>
+                </li>
+              ))}
             </ul>
           </div>
 

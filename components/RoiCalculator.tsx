@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { buildPlans } from "@/lib/data/plans";
+import { marketingPackages, usd } from "@/lib/data/plans";
 
 /**
  * ROI calculator.
@@ -72,18 +72,18 @@ export default function RoiCalculator() {
   const [jobValue, setJobValue] = useState(1200);
   const [extraLeads, setExtraLeads] = useState(6);
   const [closeRate, setCloseRate] = useState(35);
-  const [planSlug, setPlanSlug] = useState("growth");
+  const [planSlug, setPlanSlug] = useState("booked-google");
 
-  const plan = buildPlans.find((p) => p.slug === planSlug) ?? buildPlans[1];
+  const plan = marketingPackages.find((p) => p.slug === planSlug) ?? marketingPackages[0];
 
   const result = useMemo(() => {
     const wonPerMonth = extraLeads * (closeRate / 100);
     const monthly = wonPerMonth * jobValue;
     const annual = monthly * 12;
-    // Months until the one-time build cost is covered. Infinity if monthly is 0.
-    const payback = monthly > 0 ? plan.price / monthly : Infinity;
-    return { wonPerMonth, monthly, annual, payback };
-  }, [jobValue, extraLeads, closeRate, plan.price]);
+    // Added revenue for every $1 of management fee (ad spend not included).
+    const multiple = monthly / plan.monthly;
+    return { wonPerMonth, monthly, annual, multiple };
+  }, [jobValue, extraLeads, closeRate, plan.monthly]);
 
   const animatedAnnual = useAnimatedNumber(result.annual);
   const animatedMonthly = useAnimatedNumber(result.monthly);
@@ -129,8 +129,8 @@ export default function RoiCalculator() {
             onChange={(e) => setExtraLeads(Number(e.target.value))}
           />
           <p className="hint">
-            Your estimate: how many more inquiries a site that actually converts would bring in.
-            We don&rsquo;t assume a number for you.
+            Your estimate: how many more inquiries a month you&rsquo;d want from marketing. We
+            don&rsquo;t assume a number for you.
           </p>
         </div>
 
@@ -160,9 +160,9 @@ export default function RoiCalculator() {
               value={planSlug}
               onChange={(e) => setPlanSlug(e.target.value)}
             >
-              {buildPlans.map((p) => (
+              {marketingPackages.map((p) => (
                 <option key={p.slug} value={p.slug}>
-                  {p.name} · {p.priceLabel}
+                  {p.name} · {usd(p.monthly)}/mo
                 </option>
               ))}
             </select>
@@ -190,29 +190,24 @@ export default function RoiCalculator() {
             <b>{currency(animatedMonthly)}</b>
           </li>
           <li>
-            <span>{plan.name} build cost</span>
-            <b>{plan.priceLabel}</b>
+            <span>{plan.name} fee / month{plan.plusAdSpend ? " (+ ad spend)" : ""}</span>
+            <b>{usd(plan.monthly)}</b>
           </li>
           <li>
-            <span>Pays for itself in</span>
-            <b>
-              {result.payback === Infinity
-                ? "N/A"
-                : result.payback < 1
-                  ? "under a month"
-                  : `${result.payback.toFixed(1)} months`}
-            </b>
+            <span>Revenue per $1 of fee</span>
+            <b>{`$${result.multiple.toFixed(2)}`}</b>
           </li>
         </ul>
 
         <Link href={`/contact?plan=${plan.slug}`} className="tier-btn solid">
-          Start with {plan.name}
+          Talk about {plan.name}
         </Link>
 
         <p className="calc-disclaimer" style={{ marginTop: 16 }}>
           This is a planning estimate built entirely from the numbers you entered, not a
           projection, forecast, or guarantee of results. We don&rsquo;t assume a conversion lift on
-          your behalf, because no honest agency can know one in advance.
+          your behalf, because no honest agency can know one in advance. Ad spend is paid to Google
+          or Meta on top of the fee; we recommend a budget on the strategy call.
         </p>
       </div>
     </div>

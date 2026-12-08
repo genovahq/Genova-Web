@@ -7,14 +7,14 @@ import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Website ROI Calculator: What Is a Lead Actually Worth?",
+  title: "Marketing ROI Calculator: What Is a Customer Actually Worth?",
   description:
-    "Free ROI calculator for local businesses. Enter your average job value and close rate to see what extra inquiries are worth per year, and how fast a website pays for itself.",
+    "Free ROI calculator for service businesses. Enter your average job value and close rate to see what extra customers are worth per year, compared with a marketing package fee.",
   alternates: { canonical: "/roi-calculator" },
   openGraph: {
-    title: "Website ROI Calculator | Genova Web",
+    title: "Marketing ROI Calculator | Genova Web",
     description:
-      "Work out what one extra customer a month is worth to your business, and how quickly a website pays for itself.",
+      "Work out what one extra customer a month is worth to your business, compared with what marketing costs.",
     url: "/roi-calculator",
   },
 };
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const faq = [
   {
     q: "How does this calculator work?",
-    a: "It multiplies the extra monthly inquiries you enter by your close rate to get new customers per month, multiplies that by your average job value to get added revenue, then divides the build cost by that monthly figure to get a payback period. That's the whole calculation. No hidden multipliers.",
+    a: "It multiplies the extra monthly inquiries you enter by your close rate to get new customers per month, multiplies that by your average job value to get added revenue, then compares it with the package fee (before ad spend). That's the whole calculation. No hidden multipliers.",
   },
   {
     q: "Why don't you estimate the extra leads for me?",
@@ -34,11 +34,11 @@ const faq = [
   },
   {
     q: "Is this a guarantee of results?",
-    a: "No. It's a planning tool built entirely from figures you supply, an arithmetic model, not a forecast. No one can guarantee website performance, and we don't.",
+    a: "No. It's a planning tool built entirely from figures you supply, an arithmetic model, not a forecast. No one can guarantee marketing results, and we don't.",
   },
   {
     q: "What should I do with the result?",
-    a: "Use it to sanity-check any website quote, including ours. If a build costs less than a couple of extra jobs, the decision is usually straightforward. If it doesn't, that's worth knowing before you spend.",
+    a: "Use it to sanity-check any marketing quote, including ours. If the monthly fee and ad spend cost less than a couple of extra jobs, the decision is usually straightforward. If they don't, that's worth knowing before you spend.",
   },
 ];
 
@@ -61,7 +61,7 @@ export default function RoiCalculatorPage() {
           </h1>
           <p className="sub">
             Set your own numbers below. This is the calculation worth doing before you accept any
-            website quote, including ours.
+            marketing quote, including ours.
           </p>
         </div>
       </section>
@@ -77,31 +77,31 @@ export default function RoiCalculatorPage() {
         <div className="wrap">
           <SectionHead
             kicker="How to read this"
-            title="Three numbers that decide whether a website is worth it."
-            lead="Most website conversations skip straight to price. These are the figures that actually determine whether the price is a good one."
+            title="Three numbers that decide whether marketing is worth it."
+            lead="Most marketing conversations skip straight to price. These are the figures that actually determine whether the price is a good one."
           />
           <div className="grid-3">
             <div className="svc reveal">
               <h3>Average job value</h3>
               <p>
                 A $150 drain clear and a $22,000 roof replacement justify completely different
-                budgets. The higher your job value, the less a site has to do before it pays for
-                itself.
+                budgets. The higher your job value, the fewer extra customers it takes to cover the
+                cost.
               </p>
             </div>
             <div className="svc reveal">
               <h3>Close rate</h3>
               <p>
                 Of the people who contact you, how many book. If this is low, more traffic
-                won&rsquo;t fix it. The bottleneck is response speed or the conversation, not the
-                website.
+                won&rsquo;t fix it. The bottleneck is response speed, which is exactly what Lead
+                Leak Fix is for.
               </p>
             </div>
             <div className="svc reveal">
-              <h3>Payback period</h3>
+              <h3>Revenue per $1 of fee</h3>
               <p>
-                How many months of added revenue it takes to cover the build. Under three months is
-                usually an easy decision. Over twelve, and the honest answer may be that you
+                What a month of added revenue looks like next to the monthly fee. Remember to add
+                your ad spend on top. If the numbers are thin, the honest answer may be that you
                 don&rsquo;t need this yet.
               </p>
             </div>
@@ -124,8 +124,8 @@ export default function RoiCalculatorPage() {
               position: "relative",
             }}
           >
-            We&rsquo;d rather turn down a project than sell a $3,500 site to a business that
-            can&rsquo;t recover it. Send us your numbers and we&rsquo;ll give you a straight read.
+            We&rsquo;d rather turn down a client than sell marketing to a business that can&rsquo;t
+            recover the cost. Send us your numbers and we&rsquo;ll give you a straight read.
           </p>
         </div>
       </section>
@@ -136,7 +136,7 @@ export default function RoiCalculatorPage() {
           <FaqList items={faq} />
           <div className="actions" style={{ marginTop: 40 }}>
             <Link href="/pricing" className="btn-ghost">
-              See what each plan costs <span className="arw">→</span>
+              See what each package costs <span className="arw">→</span>
             </Link>
           </div>
         </div>
@@ -146,12 +146,13 @@ export default function RoiCalculatorPage() {
         title={
           <>
             <span className="chrome">Numbers look good? </span>
-            <span className="chrome-purple">Let&rsquo;s build it.</span>
+            <span className="chrome-purple">Let&rsquo;s talk.</span>
           </>
         }
         sub={`Free quote, no obligation, reply within 24 hours. Serving ${site.city} and all of ${site.regionName}.`}
-        cta="Start a Project"
-        secondary={{ label: "See pricing", href: "/pricing" }}
+        cta="Get a free Lead Leak Audit"
+        href="/contact?plan=lead-leak-audit"
+        secondary={{ label: "See pricing", href: "/pricing#marketing" }}
       />
     </>
   );

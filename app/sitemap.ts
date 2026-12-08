@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site, absolute } from "@/lib/site";
 import { services } from "@/lib/data/services";
+import { marketingPackages } from "@/lib/data/plans";
 import { industries } from "@/lib/data/industries";
 import { cities, cityPath } from "@/lib/data/cities";
 
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: { path: string; priority: number; freq: MetadataRoute.Sitemap[0]["changeFrequency"] }[] = [
     { path: "/", priority: 1.0, freq: "weekly" },
     { path: "/pricing", priority: 0.95, freq: "weekly" },
+    { path: "/marketing", priority: 0.95, freq: "monthly" },
     { path: "/services", priority: 0.9, freq: "monthly" },
     { path: "/roi-calculator", priority: 0.9, freq: "monthly" },
     { path: "/orlando-web-design", priority: 0.9, freq: "monthly" },
@@ -32,6 +34,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: p.freq,
       priority: p.priority,
+    })),
+    ...marketingPackages.map((p) => ({
+      url: absolute(`/marketing/${p.slug}`),
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
     })),
     ...services.map((s) => ({
       url: absolute(`/services/${s.slug}`),

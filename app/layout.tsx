@@ -43,7 +43,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Genova Web | AI-Powered Websites That Grow Your Business",
+    default: "Genova Web | Get Found. Get Seen. Get Booked.",
     // Every child page gets the brand appended automatically.
     template: "%s | Genova Web",
   },
@@ -54,24 +54,25 @@ export const metadata: Metadata = {
   publisher: site.name,
   alternates: { canonical: "/" },
   keywords: [
-    "website design Orlando",
-    "small business website",
-    "AI lead capture",
-    "local SEO Orlando",
-    "web design Florida",
-    "lead generation website",
+    "marketing agency Orlando",
+    "service business marketing Florida",
+    "Google Ads management",
+    "Facebook ads for service businesses",
+    "Local Services Ads",
+    "local SEO Florida",
+    "custom website design Orlando",
   ],
   openGraph: {
     type: "website",
     locale: "en_US",
     url: site.url,
     siteName: site.name,
-    title: "Genova Web | AI-Powered Websites That Grow Your Business",
+    title: "Genova Web | Get Found. Get Seen. Get Booked.",
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Genova Web | AI-Powered Websites That Grow Your Business",
+    title: "Genova Web | Get Found. Get Seen. Get Booked.",
     description: site.description,
   },
   robots: {

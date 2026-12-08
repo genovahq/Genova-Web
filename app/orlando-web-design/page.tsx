@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SectionHead, Crumbs, FaqList, FinalCta, SpecStrip } from "@/components/ui";
 import PricingTiers from "@/components/PricingTiers";
 import JsonLd from "@/components/JsonLd";
-import { buildPlans } from "@/lib/data/plans";
+import { buildPlans, buildRange, agencyBuildRange } from "@/lib/data/plans";
 import { industries } from "@/lib/data/industries";
 import { specs } from "@/lib/data/proof";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
@@ -19,14 +19,14 @@ import { site } from "@/lib/site";
  */
 
 export const metadata: Metadata = {
-  title: { absolute: "Orlando Web Design | Websites Built to Get You Customers" },
+  title: { absolute: "Orlando Web Design | Custom Websites | Genova Web" },
   description:
-    "Web design in Orlando, FL for local service businesses. High-converting sites with AI lead capture and local SEO, live in as little as 5 business days. From $750.",
+    `Custom web design in Orlando, FL for service businesses: designed and coded from scratch, never a template. Live in as little as 5 business days, from ${buildPlans[0].priceLabel}.`,
   alternates: { canonical: "/orlando-web-design" },
   openGraph: {
     title: "Orlando Web Design | Genova Web",
     description:
-      "Websites for Orlando local businesses, built to convert, found on Google, live in as little as 5 business days.",
+      "Custom websites for Orlando service businesses: professional, fast and built to look established.",
     url: "/orlando-web-design",
   },
 };
@@ -50,7 +50,7 @@ const faq = [
   },
   {
     q: "How much does a website cost in Orlando?",
-    a: "Our packages run $750 to $3,500 as a one-time build cost, split 50% up front and 50% on delivery. Local agencies typically quote $5,000 to $15,000 for comparable scope with a longer timeline.",
+    a: `Our custom website packages run ${buildRange} as a one-time build, split 50% up front and 50% on delivery. Local agencies typically quote ${agencyBuildRange} for comparable scope with a longer timeline.`,
   },
 ];
 
@@ -63,7 +63,7 @@ export default function OrlandoPage() {
         data={serviceSchema({
           name: `Web design in ${site.city}, ${site.region}`,
           description:
-            "Website design, AI lead capture, and local SEO for Orlando service businesses.",
+            "Custom website design for Orlando service businesses.",
           path: "/orlando-web-design",
           serviceType: "Web design",
         })}
@@ -80,13 +80,13 @@ export default function OrlandoPage() {
             {site.city}, {site.region}
           </span>
           <h1>
-            <span className="chrome">Web design in Orlando for businesses that </span>
-            <span className="chrome-purple">need the phone to ring.</span>
+            <span className="chrome">Custom web design in Orlando for businesses that </span>
+            <span className="chrome-purple">want to look established.</span>
           </h1>
           <p className="sub">
-            Central Florida is a crowded market with a lot of tourist-facing noise. If you serve
-            locals, your site has to win a specific search from a specific neighbourhood, not just
-            look good.
+            Central Florida is a crowded market. Your website is often the first thing a customer
+            sees, so it has to look as good as your work: custom made, fast, and clear about what
+            you do and where.
           </p>
           <div className="actions">
             <Link href="/contact" className="btn-primary">
@@ -114,13 +114,12 @@ export default function OrlandoPage() {
             </p>
             <p>
               That&rsquo;s why a single homepage that says &ldquo;serving Central Florida&rdquo;
-              underperforms. Google ranks on proximity and relevance, so the business with a genuine
-              page for the suburb someone is standing in wins the click, even against a bigger
-              competitor downtown.
+              isn&rsquo;t enough. Google weighs proximity and relevance, so a genuine page for each
+              area you serve gives it a clearer picture of where you work.
             </p>
             <p>
-              We build the structure that lets you compete area by area and service by service,
-              instead of hoping one page carries all of it.
+              We build custom sites with that structure from day one. When you&rsquo;re ready to be
+              found more often, our Found and Booked marketing packages take it from there.
             </p>
           </div>
           <SpecStrip items={specs} />
