@@ -569,23 +569,11 @@ export const adSpendTier = { flatUpTo: 10000, percentAbove: 10 };
 
 export const marketingFinePrint: { q: string; a: string }[] = [
   {
-    q: "Who pays for the ads?",
-    a: "You do, directly to Google or Meta, on your own card. We never mark up ad spend, and we recommend a budget on the strategy call.",
-  },
-  {
-    q: "Is the management fee flat?",
-    a: `Yes, up to ${usd(adSpendTier.flatUpTo)}/mo in ad spend. Above that, it's ${adSpendTier.percentAbove}% of the spend over ${usd(adSpendTier.flatUpTo)}.`,
-  },
-  {
-    q: "Who owns the ad accounts?",
-    a: "You do: the ad accounts, the landing pages and the data. If you ever leave, all of it stays with you.",
+    q: "Who pays for the ads? Is there a markup?",
+    a: `You pay Google or Meta directly, and we never mark it up. Our fee is flat up to ${usd(adSpendTier.flatUpTo)}/mo in ad spend; above that, it's ${adSpendTier.percentAbove}% of the spend over ${usd(adSpendTier.flatUpTo)}.`,
   },
   {
     q: "Is there a contract?",
-    a: "Marketing packages have a 3-month minimum (6 on Found), then they go month to month.",
+    a: "A 3-month minimum on marketing (6 on Found), then month to month. You own your ad accounts, landing pages and data.",
   },
-  {
-    q: "Booked Meta or Booked Google?",
-    a: "They're the same price. On the strategy call we recommend the platform that fits your business: Google when people search for what you do right when they need it, Meta when your work sells itself in photos and video.",
-  },
-];
+]

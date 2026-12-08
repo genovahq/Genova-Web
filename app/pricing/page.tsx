@@ -11,7 +11,6 @@ import {
   carePlans,
   rushOptions,
   comparisonRows,
-  storeStartingPrice,
   marketingPackages,
   marketingFinePrint,
   oneTimeServices,
@@ -35,47 +34,20 @@ export const metadata: Metadata = {
   },
 };
 
+/* Kept short on purpose: the five questions people actually ask. */
 const faq = [
   ...marketingFinePrint,
   {
-    q: "What does a website build include?",
-    a: "Custom design, copywriting, build, launch, and the AI Lead Capture Assistant. Every site is designed and coded from scratch, never a template. There's no separate setup fee or launch charge. The number on the card is the number you pay, plus rush delivery only if you choose it.",
+    q: "What does a website include?",
+    a: "Custom design, copy, build and launch, never a template. 50% up front, 50% once you've approved the finished site. No setup or launch fees.",
   },
   {
-    q: "How does the 50/50 payment split work?",
-    a: "Half when you book, which reserves your build slot and starts the work. The other half when the site is finished and you've approved it, not before you've seen it.",
+    q: "Do I need a care plan?",
+    a: `No. Hosting is ${carePlans[0].priceLabel}/mo on its own. Genova Care at ${carePlans[1].priceLabel}/mo adds monitoring, unlimited edits and a quarterly check-in. Both are month to month.`,
   },
   {
-    q: "Do I have to take a care plan with a website?",
-    a: "No. Every website plan is a one-time build. Genova Care is optional, month to month, and cancellable any time. Pro includes three months of Genova Care so you can judge it before deciding.",
-  },
-  {
-    q: "What if I need more than the Pro plan covers?",
-    a: `Then it's a custom quote rather than a package. Online stores start at $${storeStartingPrice.toLocaleString("en-US")} with three packages. See the Online Stores page. Booking systems, memberships, and multi-brand builds also sit outside these tiers. Tell us what you need and we'll price it honestly.`,
-  },
-  {
-    q: "Are there ongoing costs I should expect?",
-    a: `For a website, two: your domain (typically $12–20/year, paid to the registrar in your own name) and hosting. Hosting is ${carePlans[0].priceLabel}/mo on its own, or included in Genova Care at ${carePlans[1].priceLabel}/mo. Nothing else is billed unless you ask for it.`,
-  },
-  {
-    q: `What's the difference between ${carePlans[0].priceLabel} hosting and the ${carePlans[1].priceLabel} care plan?`,
-    a: "Hosting on its own keeps your site online and secure: managed hosting, SSL, daily backups, and uptime monitoring, nothing more. Genova Care includes all of that plus lead-system monitoring, unlimited content edits, and a quarterly check-in on what's working and what to fix next. Both are month to month.",
-  },
-  {
-    q: "How many pages do I get?",
-    a: `Starter covers ${starter.scope?.toLowerCase()}. Growth covers ${growth.scope?.toLowerCase()}, including a dedicated page per service. Pro covers ${pro.scope?.toLowerCase()}, which is what multi-location and service-area coverage needs. If you need more, we'll quote it.`,
-  },
-  {
-    q: "Who owns the website when it's done?",
-    a: "You do: the site, the code, the content, and the domain. There's no proprietary platform to stay subscribed to and nothing held back as leverage.",
-  },
-  {
-    q: "What happens if I want changes after launch?",
-    a: "Post-launch support covers fixes and tweaks for 14 days on Starter, 30 on Growth, priority on Pro. After that, edits are included in a care plan or quoted individually.",
-  },
-  {
-    q: "Can you work with my existing domain and content?",
-    a: "Yes. We can build on the domain you already have and preserve URLs that already rank so you don't lose existing search traffic.",
+    q: "Who owns the website?",
+    a: "You do: the site, the code, the content and the domain.",
   },
 ];
 

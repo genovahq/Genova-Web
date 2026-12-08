@@ -14,6 +14,7 @@ import { site } from "@/lib/site";
 import { ServicesScroll, type ServicePanel } from "@/components/home/HomeClient";
 import { BrowserFrame, LeadAlertMock, CareMock } from "@/components/home/Frames";
 import Reviews from "@/components/home/Reviews";
+import CardScroller from "@/components/CardScroller";
 import styles from "@/components/home/home.module.css";
 import HeroHeadline from "@/components/motion/HeroHeadline";
 import HeroGlow from "@/components/motion/HeroGlow";
@@ -167,7 +168,7 @@ export default function HomePage() {
           <h2 className={styles.h2} data-anim="heading">
             More customers, from the channels they already use.
           </h2>
-          <div className={styles.mktGrid}>
+          <CardScroller label="Marketing packages" className={styles.mktGrid}>
             {homeMarketing.map((p) => (
               <Link href={`/marketing/${p.slug}`} className={styles.price} key={p.slug} data-anim="card">
                 <span className={styles.priceName}>{p.name}</span>
@@ -180,7 +181,7 @@ export default function HomePage() {
                 </span>
               </Link>
             ))}
-          </div>
+          </CardScroller>
 
           <div className={styles.auditBand} data-anim="card">
             <div>

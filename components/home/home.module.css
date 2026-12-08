@@ -2181,20 +2181,18 @@
 
 /* ---------- Marketing cards + free audit band (Release A) ---------- */
 .mktGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  /* layout comes from .card-scroller in globals.css */
 }
-.mktGrid > a {
+.mktGrid .price {
   text-decoration: none;
   color: inherit;
   transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur);
 }
-.mktGrid > a:hover {
+.mktGrid .price:hover {
   transform: translateY(-3px);
   box-shadow: 0 26px 50px rgba(14, 13, 18, 0.1);
 }
-.mktGrid > a p {
+.mktGrid .price p {
   flex: 1;
 }
 .mktFrom {
@@ -2232,15 +2230,7 @@
   margin: -8px 0 36px;
   font-size: 1.05rem;
 }
-@media (max-width: 1100px) {
-  .mktGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
 @media (max-width: 860px) {
-  .mktGrid {
-    grid-template-columns: 1fr;
-  }
   .auditBand {
     flex-direction: column;
     align-items: flex-start;

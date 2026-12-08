@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CardScroller from "./CardScroller";
 import {
   type MarketingPackage,
   usd,
@@ -13,7 +14,7 @@ import {
  */
 export default function MarketingTiers({ packages }: { packages: MarketingPackage[] }) {
   return (
-    <div className="pricing mkt-tiers">
+    <CardScroller label="Marketing packages" className="mkt-scroller">
       {packages.map((p) => (
         <article key={p.slug} id={p.slug} className="tier" data-anim="card">
           <h3 className="tier-name">{p.name}</h3>
@@ -44,6 +45,6 @@ export default function MarketingTiers({ packages }: { packages: MarketingPackag
           </Link>
         </article>
       ))}
-    </div>
+    </CardScroller>
   );
 }
