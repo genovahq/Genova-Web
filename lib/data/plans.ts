@@ -21,25 +21,25 @@ export type Plan = {
 /** "$1,250" style money label, used everywhere a price is printed. */
 export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
-/** Build packages. */
+/** Build packages (2027 pricing). */
 export const buildPlans: Plan[] = [
   {
     slug: "starter",
     name: "Starter",
-    price: 750,
-    priceLabel: "$750",
+    price: 1250,
+    priceLabel: "$1,250",
     timeline: "Live in 5–7 business days",
-    scope: "2 pages",
+    scope: "3 pages",
     pitch: "A custom site for businesses that need to look professional online, fast.",
     cta: "Start with Starter",
     footnote:
       "Keep it running smoothly. Add Genova Care for $149/mo. Hosting, security, and peace of mind so your site's always working. Cancel anytime.",
     features: [
-      { text: "Custom-designed, professional website (never a template)" },
-      { text: "Optimized for every device" },
+      { text: "Custom-designed, mobile-first website (never a template)" },
+      { text: "Copy written for your customers" },
       { text: "Instant lead alerts by email" },
       { text: "Click-to-call & Google Maps" },
-      { text: "SEO foundation, built to be found on Google" },
+      { text: "SEO foundation" },
       { text: "Website visitor analytics" },
       { text: "14 days of post-launch support" },
     ],
@@ -47,10 +47,10 @@ export const buildPlans: Plan[] = [
   {
     slug: "growth",
     name: "Growth",
-    price: 2000,
-    priceLabel: "$2,000",
-    timeline: "Live in 7–10 business days",
-    scope: "Up to 5 pages",
+    price: 2950,
+    priceLabel: "$2,950",
+    timeline: "Live in 10–14 business days",
+    scope: "Up to 7 pages",
     pitch: "A custom site that covers every service you offer, set up properly on Google.",
     featured: true,
     badge: "Most Popular",
@@ -59,37 +59,40 @@ export const buildPlans: Plan[] = [
       { text: "Everything in Starter" },
       { text: "A dedicated page for each service you offer" },
       { text: "Google Business Profile setup" },
-      { text: 'Local search setup, designed to win "near me" searches' },
-      { text: "Professional copywriting for every page" },
-      { text: "Customer reviews section" },
+      { text: '"Near me" local search setup' },
+      { text: "Reviews section and review request system" },
       { text: "Organized lead inbox" },
+      { text: "Google Search Console setup" },
       { text: "30 days of support" },
     ],
   },
   {
     slug: "pro",
     name: "Pro",
-    price: 3500,
-    priceLabel: "$3,500",
-    timeline: "Live in 10–14 business days",
-    scope: "Up to 10 pages",
+    price: 4950,
+    priceLabel: "$4,950",
+    timeline: "Live in 14–21 business days",
+    scope: "Up to 12 pages",
     pitch:
       "Premium custom design, built, optimized and looked after for you, so you never have to touch it.",
     cta: "Go Pro",
     features: [
       { text: "Everything in Growth" },
       { text: "Premium custom design & brand polish" },
-      { text: "Multi-location & service-area pages" },
-      { text: "Advanced SEO foundation: technical, local & on-page setup" },
-      { text: "Google Search Console setup & connection" },
-      {
-        text: "3 months of Genova Care included (a $447 value)",
-        ai: true,
-      },
-      { text: "Priority delivery & launch support" },
+      { text: "About 4 service-area pages" },
+      { text: "Advanced SEO: technical, local & on-page" },
+      { text: "3 months of Genova Care included (a $447 value)" },
+      { text: "Day-14 check-in call" },
     ],
   },
 ];
+
+/**
+ * Lead Leak Fix as an add-on to any website build, for anyone who wants
+ * every lead answered instantly.
+ */
+export const websiteAddOnNote =
+  "Want every lead answered instantly? Add Lead Leak Fix to any build: instant text and email replies, missed-call text-back, booking and follow-ups.";
 
 /** Monthly options: hosting on its own, or full care. Both month to month. */
 export const carePlans: Plan[] = [
@@ -216,10 +219,10 @@ export const catalogImport = { perProduct: 1, minimum: 150 };
  */
 export const storeCare = { price: 299, hours: 3 };
 
-export const rushOptions = [
-  { plan: "Starter", surcharge: "+$200", timeline: "3–4 days" },
-  { plan: "Growth", surcharge: "+$300", timeline: "5–6 days" },
-  { plan: "Pro", surcharge: "+$500", timeline: "7 days" },
+export const rushOptions: { plan: string; surcharge: string; timeline?: string }[] = [
+  { plan: "Starter", surcharge: "+$250" },
+  { plan: "Growth", surcharge: "+$600" },
+  { plan: "Pro", surcharge: "+$1,000" },
 ];
 
 /**
@@ -235,9 +238,9 @@ export const comparisonRows: {
     rows: [
       { label: "Custom-built, mobile-first site", starter: true, growth: true, pro: true },
       { label: "Designed from scratch, never a template", starter: true, growth: true, pro: true },
-      { label: "Pages included", starter: "2 pages", growth: "Up to 5 pages", pro: "Up to 10 pages" },
+      { label: "Pages included", starter: "3 pages", growth: "Up to 7 pages", pro: "Up to 12 pages" },
+      { label: "Copy written for your customers", starter: true, growth: true, pro: true },
       { label: "A page per service you offer", starter: false, growth: true, pro: true },
-      { label: "Professional copywriting", starter: false, growth: true, pro: true },
       { label: "Premium custom design & brand polish", starter: false, growth: false, pro: true },
     ],
   },
@@ -247,8 +250,9 @@ export const comparisonRows: {
       { label: "SEO foundation (titles, schema, sitemap)", starter: true, growth: true, pro: true },
       { label: "Google Business Profile setup", starter: false, growth: true, pro: true },
       { label: '"Near me" local search setup', starter: false, growth: true, pro: true },
-      { label: "Multi-location & service-area pages", starter: false, growth: false, pro: true },
-      { label: "Google Search Console setup & connection", starter: false, growth: false, pro: true },
+      { label: "Google Search Console setup", starter: false, growth: true, pro: true },
+      { label: "Service-area pages", starter: false, growth: false, pro: "About 4" },
+      { label: "Advanced SEO", starter: false, growth: false, pro: true },
     ],
   },
   {
@@ -257,18 +261,16 @@ export const comparisonRows: {
       { label: "Instant lead alerts by email", starter: true, growth: true, pro: true },
       { label: "Click-to-call & Google Maps", starter: true, growth: true, pro: true },
       { label: "Organized lead inbox", starter: false, growth: true, pro: true },
-      { label: "Customer reviews section", starter: false, growth: true, pro: true },
+      { label: "Reviews section and review request system", starter: false, growth: true, pro: true },
     ],
   },
   {
     group: "After launch",
     rows: [
-      { label: "Post-launch support", starter: "14 days", growth: "30 days", pro: "Priority" },
+      { label: "Post-launch support", starter: "14 days", growth: "30 days", pro: "30 days" },
+      { label: "Day-14 check-in call", starter: false, growth: false, pro: true },
       { label: "Visitor analytics", starter: true, growth: true, pro: true },
       { label: "Genova Care included", starter: false, growth: false, pro: "3 months" },
-      // Ongoing monitoring and content edits reach Pro clients through the
-      // included 3 months of Genova Care, not as separate Pro line items.
-      { label: "Lead-system monitoring", starter: false, growth: false, pro: "Via Care" },
       { label: "Hosting after launch", starter: "$50/mo or Care", growth: "$50/mo or Care", pro: "Included 3 mo" },
     ],
   },

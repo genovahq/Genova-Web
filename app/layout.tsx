@@ -3,7 +3,6 @@ import Script from "next/script";
 import { Michroma, Sora, Inter } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import PriceLockBanner from "@/components/PriceLockBanner";
 import RevealProvider from "@/components/RevealProvider";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { ContactTracking } from "@/components/ContactTracking";
@@ -143,7 +142,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <main id="main">{children}</main>
         <Footer />
-        <PriceLockBanner />
         <RevealProvider />
         <MotionProvider />
         <ContactTracking />
