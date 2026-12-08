@@ -45,7 +45,7 @@ export default async function ServicePage({ params }: Params) {
     ? portfolio.find((p) => p.slug === service.featuredWork!.slug)
     : undefined;
   const crumbs = [
-    { name: "Services", path: "/services" },
+    { name: "Websites", path: "/services" },
     { name: service.navLabel, path: `/services/${service.slug}` },
   ];
 

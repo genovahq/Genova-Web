@@ -5,7 +5,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { track } from "@/lib/track";
 import { industries } from "@/lib/data/industries";
-import { storePlans } from "@/lib/data/plans";
+import {
+  buildPlans,
+  storePlans,
+  marketingPackages,
+  fullPriceLabel,
+  leadLeakAudit,
+} from "@/lib/data/plans";
 
 /**
  * Multi-step intake questionnaire.
@@ -36,10 +42,19 @@ type Step = {
   placeholder?: string;
 };
 
+/** Every option reads its price from lib/data/plans.ts. */
 const PLAN_OPTIONS = [
-  { value: "starter", label: "Starter · $750", hint: "2 pages, live in 5–7 days" },
-  { value: "growth", label: "Growth · $2,000", hint: "Up to 5 pages, local SEO" },
-  { value: "pro", label: "Pro · $3,500", hint: "Up to 10 pages, 3 months Care" },
+  { value: leadLeakAudit.slug, label: leadLeakAudit.name, hint: "Free · we test how fast you respond to a new lead" },
+  ...marketingPackages.map((p) => ({
+    value: p.slug,
+    label: `${p.name} · ${fullPriceLabel(p)}`,
+    hint: `Marketing · ${p.promise}`,
+  })),
+  ...buildPlans.map((p) => ({
+    value: p.slug,
+    label: `${p.name} website · ${p.priceLabel}`,
+    hint: `Custom website · ${p.scope?.toLowerCase()}`,
+  })),
   ...storePlans.map((p) => ({
     value: p.slug,
     label: `${p.name} · ${p.priceLabel}`,
@@ -48,6 +63,19 @@ const PLAN_OPTIONS = [
 ];
 
 const steps: Step[] = [
+  {
+    id: "help_with",
+    kind: "choice",
+    question: "What can we help with?",
+    help: "Pick the closest. We'll sort out the details on the call.",
+    options: [
+      { value: "audit", label: leadLeakAudit.name, hint: "See where your leads slip through" },
+      { value: "marketing", label: "Marketing", hint: "Ads, Google, reviews and follow-up" },
+      { value: "website", label: "A custom website", hint: "Designed and built for your business" },
+      { value: "store", label: "An online store", hint: "Custom-coded on Shopify" },
+      { value: "unsure", label: "Not sure yet", hint: "Tell us the problem, we'll recommend" },
+    ],
+  },
   {
     id: "industry",
     kind: "choice",
@@ -65,17 +93,17 @@ const steps: Step[] = [
     options: [
       { value: "none", label: "No website yet", hint: "Starting from scratch" },
       { value: "outdated", label: "Yes, but it's outdated", hint: "Needs a rebuild" },
-      { value: "works", label: "Yes, it just isn't getting leads", hint: "Looks fine, doesn't convert" },
+      { value: "works", label: "Yes, and it's fine", hint: "We just need more customers" },
       { value: "diy", label: "Yes, I built it myself", hint: "Wix, Squarespace, GoDaddy" },
     ],
   },
   {
     id: "goal",
     kind: "multi",
-    question: "What do you most need it to do?",
+    question: "What do you most need help with?",
     help: "Pick as many as apply.",
     options: [
-      { value: "more_calls", label: "Get the phone ringing" },
+      { value: "more_calls", label: "Get more customers" },
       { value: "look_credible", label: "Look credible and professional" },
       { value: "rank_local", label: 'Show up in "near me" searches' },
       { value: "bookings", label: "Take bookings or quote requests" },
@@ -85,9 +113,9 @@ const steps: Step[] = [
   {
     id: "timing",
     kind: "choice",
-    question: "How soon do you need it live?",
+    question: "How soon do you want to get started?",
     options: [
-      { value: "asap", label: "As soon as possible", hint: "Rush delivery available" },
+      { value: "asap", label: "As soon as possible" },
       { value: "few_weeks", label: "Within the next few weeks" },
       { value: "no_rush", label: "No firm deadline" },
       { value: "exploring", label: "Just exploring options" },
@@ -96,7 +124,7 @@ const steps: Step[] = [
   {
     id: "package",
     kind: "choice",
-    question: "Which plan looks closest to what you need?",
+    question: "Which package looks closest to what you need?",
     help: "Not sure? Skip this one. We'll recommend the right fit.",
     optional: true,
     options: PLAN_OPTIONS,
@@ -162,7 +190,14 @@ export default function Questionnaire() {
       /* sessionStorage can throw in private mode — not worth failing over */
     }
     const plan = params.get("plan");
-    if (plan && PLAN_OPTIONS.some((p) => p.value === plan)) initial.package = plan;
+    if (plan && PLAN_OPTIONS.some((p) => p.value === plan)) {
+      initial.package = plan;
+      // Preselect the first question from the link the visitor came through.
+      if (plan === leadLeakAudit.slug) initial.help_with = "audit";
+      else if (marketingPackages.some((m) => m.slug === plan)) initial.help_with = "marketing";
+      else if (storePlans.some((m) => m.slug === plan)) initial.help_with = "store";
+      else initial.help_with = "website";
+    }
     setAnswers(initial);
     setRestored(true);
   }, [params]);

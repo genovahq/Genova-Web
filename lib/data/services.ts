@@ -3,8 +3,12 @@ import {
   storePlans,
   catalogImport,
   storeCare,
+  carePlans,
   type Plan,
 } from "./plans";
+
+const hostingPrice = `${carePlans[0].priceLabel}/mo`;
+const carePrice = `${carePlans[1].priceLabel}/mo`;
 
 export type Service = {
   slug: string;
@@ -37,23 +41,23 @@ export const services: Service[] = [
     slug: "website-design",
     navLabel: "Website Design",
     title: "Website Design & Development",
-    metaTitle: "Small Business Website Design | Orlando, FL",
+    metaTitle: "Custom Website Design | Orlando, FL",
     metaDescription:
-      "Custom small-business website design built to convert, not just look good. Mobile-first, fast, and live in as little as 5 business days. Orlando, FL and across Florida.",
-    kicker: "Website design",
-    h1: "Websites built to sell, not just to sit there.",
+      "Custom website design for service businesses: designed and coded from scratch, never a template. Mobile-first, fast, and live in as little as 5 business days. Orlando-based, serving all of Florida.",
+    kicker: "Custom website design",
+    h1: "Custom made, never a template.",
     lead:
-      "Most small-business sites are digital business cards. Yours should be a salesperson, one that works every hour you're asleep, on the road, or under a sink.",
+      "Your website is often the first thing a customer sees. We design and code every site from scratch around your business, so it looks as good as your work and makes you look established from the first click.",
     problem: {
-      heading: "The problem with a pretty website",
+      heading: "The problem with templates",
       body:
-        "A site can look modern and still lose you work. If a visitor lands on your homepage and can't tell in five seconds what you do, where you do it, and how to reach you, they leave and call the next result. Design that doesn't drive an action is decoration you paid for.",
+        "A template site looks like thousands of others, because it is. Page builders add weight that slows you down on a phone, and a theme with your logo swapped in tells customers nothing about you. A custom site is built around what you do, where you do it and how to reach you, and nothing else.",
     },
     included: [
       {
-        title: "One page, one job",
+        title: "Designed from scratch",
         body:
-          "Every page is structured around a single action: contacting you. Clear hierarchy, obvious calls to action, nothing competing for attention.",
+          "No templates, no page builders, no stock theme. Layout, type and color are designed around your brand and your customers, then hand-coded.",
       },
       {
         title: "Mobile-first, genuinely",
@@ -63,10 +67,10 @@ export const services: Service[] = [
       {
         title: "Fast by construction",
         body:
-          "Static rendering, optimized images, and self-hosted fonts. Speed is a ranking factor and a conversion factor, so it isn't something we bolt on at the end.",
+          "Static rendering, optimized images, and self-hosted fonts. Custom code means no page-builder bloat, so speed is built in, not bolted on at the end.",
       },
       {
-        title: "Copy that does work",
+        title: "Copy written for you",
         body:
           "We write the page around what your customer is actually worried about (price, timeline, whether you'll show up) instead of filling space with industry adjectives.",
       },
@@ -82,8 +86,8 @@ export const services: Service[] = [
       },
     ],
     outcomes: [
+      "A site that looks like your business, not a template",
       "A visitor can tell what you do and where within five seconds",
-      "Every screen has one obvious next step",
       "Loads fast on a phone with two bars",
       "Reads and ranks properly in Google",
     ],
@@ -101,7 +105,7 @@ export const services: Service[] = [
         a: "We can rebuild on your existing domain and keep the URLs that already rank, so you don't lose the search traffic you've built up.",
       },
     ],
-    inPlans: "Included in every plan, from Starter up.",
+    inPlans: "Every plan is custom designed and coded, from Starter up.",
   },
   {
     slug: "online-stores",
@@ -353,7 +357,7 @@ export const services: Service[] = [
     title: "Website Care Plans",
     metaTitle: "Website Maintenance & Care Plans | Genova Web",
     metaDescription:
-      "Managed hosting, SSL, daily backups, uptime and lead-system monitoring, and unlimited content edits. Hosting from $50/mo, Genova Care from $149/mo, month to month.",
+      `Managed hosting, SSL, daily backups, uptime and lead-system monitoring, and unlimited content edits. Hosting from ${hostingPrice}, Genova Care from ${carePrice}, month to month.`,
     kicker: "Ongoing care",
     h1: "Launch is day one. Care is every day after.",
     lead:
@@ -367,7 +371,7 @@ export const services: Service[] = [
       {
         title: "Managed hosting & backups",
         body:
-          "Fast managed hosting, SSL, daily backups, and security patching handled, not your problem. Available on its own for $50/mo, or included in Genova Care.",
+          `Fast managed hosting, SSL, daily backups, and security patching handled, not your problem. Available on its own for ${hostingPrice}, or included in Genova Care.`,
       },
       {
         title: "Uptime & lead monitoring",
@@ -398,11 +402,11 @@ export const services: Service[] = [
       },
       {
         q: "Do I have to take a care plan?",
-        a: "No. It's optional on every build. If you just need the site online, hosting on its own is $50/mo. Genova Care at $149/mo adds lead-system monitoring, unlimited content edits, and a quarterly check-in. Pro includes three months of Genova Care so you can judge it before deciding.",
+        a: `No. It's optional on every build. If you just need the site online, hosting on its own is ${hostingPrice}. Genova Care at ${carePrice} adds lead-system monitoring, unlimited content edits, and a quarterly check-in. Pro includes three months of Genova Care so you can judge it before deciding.`,
       },
       {
         q: "What does hosting cost if I don't want a care plan?",
-        a: "$50/mo for managed hosting and SSL. The site stays online and secure, and that's it. You can move up to a care plan later, or move the site elsewhere entirely; you own it either way.",
+        a: `${hostingPrice} for managed hosting and SSL. The site stays online and secure, and that's it. You can move up to a care plan later, or move the site elsewhere entirely; you own it either way.`,
       },
       {
         q: "What counts as a content edit?",

@@ -379,7 +379,7 @@ h3 {
   text-decoration: none;
   background: none;
   border: 0;
-  padding: 0 16px;
+  padding: 0 12px;
   min-height: 40px;
   border-radius: var(--radius-pill);
   cursor: pointer;
@@ -493,6 +493,11 @@ h3 {
   border-radius: 26px;
   box-shadow: 0 30px 70px rgba(14, 13, 18, 0.14);
   animation: panel-in var(--dur) var(--ease-out);
+}
+/* One-column dropdown (Marketing, Websites, Industries). */
+.nav-panel.nav-panel-one {
+  width: min(400px, calc(100vw - 28px));
+  grid-template-columns: 1fr;
 }
 .nav-panel[hidden] {
   display: none;
@@ -800,9 +805,9 @@ h3 {
   font-weight: 700;
 }
 
-/* With four links the bar fits down to ~900px; below that, the menu
+/* Three menus + four links fit down to ~1120px; below that, the menu
    button takes over. The phone icon stays so calling is one tap. */
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .nav-links,
   .nav .nav-cta {
     display: none;
@@ -2747,7 +2752,7 @@ footer {
 }
 .footer-cols {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
   gap: 40px;
   padding-bottom: 44px;
   border-bottom: 1px solid var(--line);
@@ -3308,5 +3313,21 @@ footer .btn-ghost {
 @media print {
   .price-lock {
     display: none;
+  }
+}
+
+/* Marketing package cards on /pricing (Release A). */
+.mkt-tiers {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.one-time {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 34px;
+}
+@media (max-width: 760px) {
+  .one-time {
+    grid-template-columns: 1fr;
   }
 }

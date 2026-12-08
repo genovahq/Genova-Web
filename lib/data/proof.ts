@@ -1,3 +1,4 @@
+import { buildPlans } from "./plans";
 /**
  * PROOF / SOCIAL PROOF
  * ---------------------------------------------------------------------------
@@ -144,10 +145,10 @@ export const commitments: { title: string; body: string }[] = [
   {
     title: "You own everything",
     body:
-      "The site, the domain, the content, the code. No proprietary builder, no platform you have to keep renting. If you ever leave, you leave with all of it.",
+      "Your website, domain, content and code. Your ad accounts, landing pages and lead data. If you ever leave, you leave with all of it.",
   },
   {
-    title: "50% up front, 50% on delivery",
+    title: "Websites: 50% up front, 50% on delivery",
     body:
       "You don't pay the balance until you've seen the finished site and signed off on it. The risk is split, not stacked on you.",
   },
@@ -162,9 +163,9 @@ export const commitments: { title: string; body: string }[] = [
       "The review round isn't a formality with a change limit. We adjust until the site is one you'd actually send someone to.",
   },
   {
-    title: "No lock-in on care plans",
+    title: "No long contracts",
     body:
-      "Genova Care is month to month. Cancel any time and keep the website. Retainers should be earned monthly, not enforced by contract.",
+      "Care plans are month to month. Marketing has a 3-month minimum (6 on Found), then goes month to month. We'd rather earn your business every month.",
   },
   {
     title: "No ranking guarantees",
@@ -181,5 +182,5 @@ export const specs = [
   { value: "5 days", label: "Fastest launch (business days)" },
   { value: "24 hr", label: "Reply to every inquiry" },
   { value: "50/50", label: "Payment split" },
-  { value: "$750", label: "Starting price" },
+  { value: buildPlans[0].priceLabel, label: "Website builds from" },
 ];

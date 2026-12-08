@@ -2178,3 +2178,72 @@
   width: 26px;
   height: 26px;
 }
+
+/* ---------- Marketing cards + free audit band (Release A) ---------- */
+.mktGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.mktGrid > a {
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur);
+}
+.mktGrid > a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 26px 50px rgba(14, 13, 18, 0.1);
+}
+.mktGrid > a p {
+  flex: 1;
+}
+.mktFrom {
+  font-family: var(--font-sora), sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+.auditBand {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 34px 36px;
+  border-radius: 28px;
+  background: var(--night);
+  color: #fff;
+}
+.auditBand h3 {
+  font-family: var(--font-sora), sans-serif;
+  font-size: 1.5rem;
+  margin: 0 0 8px;
+}
+.auditBand p {
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 60ch;
+}
+.auditBand .kickerLight {
+  margin-bottom: 10px;
+}
+.sectionLeadDark {
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 62ch;
+  margin: -8px 0 36px;
+  font-size: 1.05rem;
+}
+@media (max-width: 1100px) {
+  .mktGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 860px) {
+  .mktGrid {
+    grid-template-columns: 1fr;
+  }
+  .auditBand {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 24px;
+  }
+}

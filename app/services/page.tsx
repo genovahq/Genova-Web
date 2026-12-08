@@ -8,33 +8,34 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Services: Web Design, AI Lead Capture & Local SEO",
+  title: "Website Services: Custom Web Design, Online Stores & Care",
   description:
-    "Website design, online stores, AI lead capture, local SEO, and ongoing care plans for local businesses in Orlando and across Florida.",
+    "Custom website design, online stores and care plans for service businesses. Designed and coded from scratch, never a template. Orlando-based, serving all of Florida.",
   alternates: { canonical: "/services" },
-  openGraph: { url: "/services", title: "Services | Genova Web" },
+  openGraph: { url: "/services", title: "Website Services | Genova Web" },
 };
 
 export default function ServicesPage() {
   return (
     <>
       <JsonLd
-        data={breadcrumbSchema([{ name: "Services", path: "/services" }])}
+        data={breadcrumbSchema([{ name: "Websites", path: "/services" }])}
         id="schema-services-crumbs"
       />
 
       <section className="hero hero-sm">
         <div className="hero-ring" aria-hidden="true" />
         <div className="wrap">
-          <Crumbs items={[{ name: "Services", path: "/services" }]} />
-          <span className="eyebrow">Services</span>
+          <Crumbs items={[{ name: "Websites", path: "/services" }]} />
+          <span className="eyebrow">Websites</span>
           <h1>
-            <span className="chrome">A website is four jobs </span>
-            <span className="chrome-purple">pretending to be one.</span>
+            <span className="chrome">A website that makes you look </span>
+            <span className="chrome-purple">as good as your work.</span>
           </h1>
           <p className="sub">
-            Getting found, converting the visit, capturing the lead, and staying alive afterwards.
-            Most sites do one of those well and quietly fail the other three.
+            Every site is custom made: designed and coded from scratch for your business, never a
+            template. Professional, fast and built to make a strong first impression. Looking for
+            more customers? That&rsquo;s our <Link href="/marketing">marketing</Link>.
           </p>
           <div className="actions">
             <Link href="/contact" className="btn-primary">
@@ -50,9 +51,9 @@ export default function ServicesPage() {
       <section className="block">
         <div className="wrap">
           <SectionHead
-            kicker="What we do"
-            title="Everything that adds up to one working system."
-            lead={`Every Genova build covers getting found, converting the visit, capturing the lead, and staying healthy after launch. Selling products? We build the store too, for businesses across ${site.regionName}.`}
+            kicker="Website services"
+            title="Custom built, start to finish."
+            lead={`Design, copy, build, launch and care after. Selling products? We build the store too, for businesses across ${site.regionName}.`}
           />
           <div className="grid-2">
             {services.map((s) => (

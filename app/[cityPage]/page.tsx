@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { SectionHead, Crumbs, FaqList, FinalCta, SpecStrip } from "@/components/ui";
 import PricingTiers from "@/components/PricingTiers";
 import JsonLd from "@/components/JsonLd";
-import { buildPlans } from "@/lib/data/plans";
+import { buildPlans, buildRange, agencyBuildRange } from "@/lib/data/plans";
 import { industries } from "@/lib/data/industries";
 import { specs } from "@/lib/data/proof";
 import { cities, getCity, cityPath } from "@/lib/data/cities";
@@ -74,7 +74,7 @@ export default async function CityPage({ params }: Params) {
     ...city.faq,
     {
       q: `How much does a website cost in ${city.name}?`,
-      a: "Our packages run $750 to $3,500 as a one-time build, split 50% up front and 50% on delivery. Local agencies typically quote $5,000 to $15,000 for comparable scope with a longer timeline.",
+      a: `Our custom website packages run ${buildRange} as a one-time build, split 50% up front and 50% on delivery. Local agencies typically quote ${agencyBuildRange} for comparable scope with a longer timeline.`,
     },
     {
       q: `How do I show up in ${city.name} on Google?`,
@@ -105,8 +105,8 @@ export default async function CityPage({ params }: Params) {
             {city.name}, {site.region} · {city.county}
           </span>
           <h1>
-            <span className="chrome">Web design in {city.name} for businesses that </span>
-            <span className="chrome-purple">need the phone to ring.</span>
+            <span className="chrome">Custom web design in {city.name} for businesses that </span>
+            <span className="chrome-purple">want to look established.</span>
           </h1>
           <p className="sub">{city.heroLead}</p>
           <div className="actions">

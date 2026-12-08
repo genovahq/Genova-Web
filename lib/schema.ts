@@ -1,5 +1,5 @@
 import { site, absolute } from "./site";
-import { buildPlans, carePlans } from "./data/plans";
+import { buildPlans, carePlans, marketingPackages } from "./data/plans";
 
 /*
  * Structured data. The current site has none at all, which is the single
@@ -27,16 +27,18 @@ export function organizationSchema() {
     email: site.email,
     telephone: site.phoneHref.replace("tel:", ""),
     description: site.description,
-    slogan: "Turn more visitors into paying customers.",
+    slogan: "Get found. Get booked. Get seen.",
     foundingDate: site.founded,
-    priceRange: "$750–$3,500",
+    priceRange: "$$",
     knowsAbout: [
-      "Website design",
-      "Conversion rate optimization",
+      "Digital marketing",
+      "Google Ads",
+      "Meta advertising",
+      "Google Local Services Ads",
       "Local SEO",
-      "Google Business Profile optimization",
-      "Lead generation",
-      "AI lead capture",
+      "Google Business Profile management",
+      "Lead response automation",
+      "Custom website design",
     ],
     areaServed: [
       {
@@ -177,6 +179,33 @@ export function pricingSchema() {
           priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
         },
       },
-    })),
+    })).concat(
+      marketingPackages.map((p, i) => ({
+        "@type": "ListItem",
+        position: buildPlans.length + i + 1,
+        item: {
+          "@type": "Product",
+          name: `${p.name} marketing package`,
+          description: p.promise,
+          brand: { "@type": "Brand", name: site.name },
+          url: absolute(`/marketing/${p.slug}`),
+          offers: {
+            "@type": "Offer",
+            price: p.monthly,
+            priceCurrency: "USD",
+            availability: "https://schema.org/InStock",
+            url: absolute("/contact"),
+            seller: { "@id": ORG_ID },
+            priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price: p.monthly,
+              priceCurrency: "USD",
+              unitText: "MONTH",
+            },
+          },
+        },
+      })) as never[],
+    ),
   };
 }

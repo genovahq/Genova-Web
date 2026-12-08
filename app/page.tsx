@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { buildPlans } from "@/lib/data/plans";
+import {
+  buildPlans,
+  carePlans,
+  storePlans,
+  marketingPackages,
+  leadLeakAudit,
+  usd,
+  fullPriceLabel,
+} from "@/lib/data/plans";
 import { commitments, portfolio } from "@/lib/data/proof";
 import { site } from "@/lib/site";
 import { ServicesScroll, type ServicePanel } from "@/components/home/HomeClient";
-import { BrowserFrame, LeadAlertMock, MapPackMock, CareMock } from "@/components/home/Frames";
-import TradeDemo from "@/components/home/TradeDemo";
+import { BrowserFrame, LeadAlertMock, CareMock } from "@/components/home/Frames";
 import Reviews from "@/components/home/Reviews";
 import styles from "@/components/home/home.module.css";
 import HeroHeadline from "@/components/motion/HeroHeadline";
@@ -22,15 +29,35 @@ const work = portfolio;
 const showcase = work.find((p) => p.slug === "ss-equipment-solutions") ?? work[0];
 const starter = buildPlans[0];
 
+const madeFor = work.find((p) => p.slug === "showroom-shine") ?? work[0];
+const hosting = carePlans[0];
+const care = carePlans[1];
+
+/*
+ * Websites, framed as "get seen": custom-built sites that make a business look
+ * established. No claim here that a website on its own brings in leads.
+ */
 const panels: ServicePanel[] = [
   {
     id: "website",
     name: "Website Design",
-    kicker: "Built to sell",
+    kicker: "Custom-built, never a template",
     price: `From ${starter.priceLabel}`,
-    body: "A site that tells a visitor in five seconds what you do, where you do it and how to reach you, then makes contacting you the obvious next step.",
-    points: ["Custom-built, mobile-first", "Conversion-focused copy", "Live in as little as 5 business days"],
+    body: "Designed and coded from scratch around your business, your brand and your customers. No templates, no page builders, no theme with your logo swapped in. Fast, professional and built to make a strong first impression.",
+    points: ["Custom design and code", "Mobile-first and fast", "Live in as little as 5 business days"],
     href: "/services/website-design",
+    visual: madeFor ? (
+      <BrowserFrame src={madeFor.image} alt={madeFor.alt} domain={domain(madeFor.url)} />
+    ) : null,
+  },
+  {
+    id: "stores",
+    name: "Online Stores",
+    kicker: "Custom-coded on Shopify",
+    price: `From ${storePlans[0].priceLabel}`,
+    body: "A store designed around your brand, not a theme everyone else is using. Secure checkout, shipping and tax set up, and a catalog that's easy to run.",
+    points: ["Custom-coded Shopify theme", "Cards, Apple Pay & Google Pay", "Product SEO built in"],
+    href: "/services/online-stores",
     visual: showcase ? (
       <BrowserFrame src={showcase.image} alt={showcase.alt} domain={domain(showcase.url)} />
     ) : null,
@@ -38,54 +65,51 @@ const panels: ServicePanel[] = [
   {
     id: "leads",
     name: "AI Lead Capture",
-    kicker: "Included in every plan",
+    kicker: "Included in every 2026 build",
     price: "Every plan, from Starter",
-    body: "The moment someone reaches out, the details land in your inbox, organized and ready to call back, so you answer before they call the next company.",
+    body: "Every inquiry from your site lands in your inbox the moment it's sent, organized and ready to call back.",
     points: ["Instant lead alerts", "Clean, structured details", "Spam filtered out"],
     href: "/services/ai-lead-capture",
     visual: <LeadAlertMock />,
   },
   {
-    id: "seo",
-    name: "Local SEO",
-    kicker: "Get found nearby",
-    price: "Built in from Growth",
-    body: "Google Business Profile setup, a page for each service and area, and the structure Google needs to put you in front of people searching near you.",
-    points: ["Google Business Profile setup", "Service & area pages", "“Near me” search setup"],
-    href: "/services/local-seo",
-    visual: <MapPackMock />,
-  },
-  {
     id: "care",
     name: "Care Plans",
     kicker: "After launch",
-    price: "Hosting $50/mo · Care $149/mo",
-    body: "Hosting, backups, security and lead-form monitoring handled, plus unlimited content edits on Genova Care. Month to month, cancel any time.",
-    points: ["Managed hosting & backups", "Lead-system monitoring", "Unlimited content edits"],
+    price: `Hosting ${hosting.priceLabel}/mo · Care ${care.priceLabel}/mo`,
+    body: "Hosting, backups, security and monitoring handled, plus unlimited content edits on Genova Care. Month to month, cancel any time.",
+    points: ["Managed hosting & backups", "Site monitoring", "Unlimited content edits"],
     href: "/services/care-plans",
     visual: <CareMock />,
   },
 ];
 
+/** Homepage marketing cards: name, promise, "from" price. No bullet lists. Found stays off. */
+const homeMarketing = marketingPackages.filter((p) => p.onHomepage);
+
 const steps = [
-  { n: "01", t: "Quick intake", b: "A short 10-question form. Ten minutes of your time gives us everything we need to build." },
-  { n: "02", t: "We build", b: "You run your business. We design, write, and build your site around your brand and your customers." },
+  { n: "01", t: "Quick intake", b: "A short 10-question form. Ten minutes of your time gives us everything we need to design your site." },
+  { n: "02", t: "We build", b: "You run your business. We design, write and code your site from scratch around your brand. No templates." },
   { n: "03", t: "You review", b: "We send a preview link. You tell us what to change. We make it exactly right." },
-  { n: "04", t: "Go live", b: "We launch your site and switch on your AI lead capture. Now it's working for you around the clock." },
+  { n: "04", t: "Go live", b: "We launch your site and switch on your AI lead capture. You own all of it." },
 ];
 
 const faq = [
   {
-    q: "What does the price actually include?",
-    a: "Design, copywriting, build, launch, and the AI Lead Capture Assistant. No separate setup fee, template licence, or launch charge.",
+    q: "Who pays for the ads?",
+    a: "You do, directly to Google or Meta, on your own card. We never mark up ad spend, and you own your ad accounts, landing pages and data.",
   },
   {
-    q: "How does the 50/50 payment split work?",
-    a: "Half when you book, which reserves your build slot. The other half when the site is finished and you've approved it, not before you've seen it.",
+    q: "Is there a contract on marketing?",
+    a: "Marketing packages have a 3-month minimum (6 on Found), then they go month to month.",
   },
   {
-    q: "Do I have to take a care plan?",
-    a: "No. Every plan works as a one-time build. Hosting on its own is $50/mo; Genova Care at $149/mo adds monitoring, unlimited edits and a quarterly check-in.",
+    q: "What does a website build include?",
+    a: "Custom design, copywriting, build, launch, and the AI Lead Capture Assistant. No templates, no setup fee, no launch charge.",
+  },
+  {
+    q: "Do I have to take a care plan with my website?",
+    a: `No. Every website plan is a one-time build. Hosting on its own is ${hosting.priceLabel}/mo; Genova Care at ${care.priceLabel}/mo adds monitoring, unlimited edits and a quarterly check-in.`,
   },
   {
     q: "Who owns the website when it's done?",
@@ -96,33 +120,32 @@ const faq = [
 export default function HomePage() {
   return (
     <div className={styles.root}>
-      {/* ---------- HERO (light) + "pick your trade" demo ---------- */}
+      {/* ---------- HERO (light): the brand line ---------- */}
       <section className={styles.hero}>
         <HeroGlow />
-        <span className={styles.eyebrow}>{site.tagline} · {site.city}</span>
+        <span className={styles.eyebrow}>
+          Marketing for service businesses · Orlando-based, serving all of {site.regionName}
+        </span>
         <HeroHeadline
           className={styles.heroTitle}
           accentClassName={styles.gradText}
-          lead="Turn more visitors into"
-          accent="paying customers."
+          lead="Get found. Get booked."
+          accent="Get seen."
         />
         <div className={styles.heroRow}>
           <p className={styles.heroSub}>
-            High-converting websites with built-in AI lead capture, so more of the people who find
-            you become calls, leads and booked jobs. Live in as little as 5 business days, from{" "}
-            {starter.priceLabel}.
+            Marketing for {site.regionName} service businesses: ads, Google and instant follow-up on
+            every lead, run by one team in {site.city}.
           </p>
           <div className={styles.heroActions}>
-            <Link href="/contact" className={styles.btnGrad}>
-              Start a Project <span aria-hidden="true">→</span>
+            <Link href={`/contact?plan=${leadLeakAudit.slug}`} className={styles.btnGrad}>
+              {leadLeakAudit.cta} <span aria-hidden="true">→</span>
             </Link>
             <Link href="/pricing" className={styles.btnLine}>
               See pricing
             </Link>
           </div>
         </div>
-
-        <TradeDemo />
       </section>
 
       {/* ---------- MARQUEE (dark) ---------- */}
@@ -130,12 +153,56 @@ export default function HomePage() {
         <div className={styles.marqueeTrack}>
           {[0, 1].map((k) => (
             <span key={k}>
-              MORE LEADS <i>✦</i> HIGHER CONVERSIONS <i>✦</i> INSTANT LEAD ALERTS <i>✦</i> MOBILE
-              FIRST <i>✦</i> LOCAL SEO <i>✦</i> BUILT TO SELL <i>✦</i>{" "}
+              GET FOUND <i>✦</i> GET BOOKED <i>✦</i> GET SEEN <i>✦</i> GOOGLE ADS <i>✦</i> META ADS{" "}
+              <i>✦</i> INSTANT FOLLOW-UP <i>✦</i> REVIEWS <i>✦</i> CUSTOM WEBSITES <i>✦</i>{" "}
             </span>
           ))}
         </div>
       </div>
+
+      {/* ---------- MARKETING: "Get booked" (light) ---------- */}
+      <section className={`${styles.sheet} ${styles.light}`} id="marketing">
+        <div className={styles.wrap}>
+          <span className={styles.kicker} data-anim="heading">Get booked</span>
+          <h2 className={styles.h2} data-anim="heading">
+            More customers, from the channels they already use.
+          </h2>
+          <div className={styles.mktGrid}>
+            {homeMarketing.map((p) => (
+              <Link href={`/marketing/${p.slug}`} className={styles.price} key={p.slug} data-anim="card">
+                <span className={styles.priceName}>{p.name}</span>
+                <span className={styles.mktFrom}>
+                  {p.plusAdSpend ? `From ${usd(p.monthly)}/mo + ad spend` : fullPriceLabel(p)}
+                </span>
+                <p>{p.promise}</p>
+                <span className={styles.textLink}>
+                  See what&rsquo;s included <span aria-hidden="true">→</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className={styles.auditBand} data-anim="card">
+            <div>
+              <span className={styles.kickerLight}>Free</span>
+              <h3>{leadLeakAudit.name}</h3>
+              <p>{leadLeakAudit.body}</p>
+            </div>
+            <Link href={`/contact?plan=${leadLeakAudit.slug}`} className={styles.btnGrad}>
+              {leadLeakAudit.cta} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
+          <div className={styles.textLinks}>
+            <Link href="/marketing" className={styles.textLink}>
+              All marketing packages <span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/pricing#marketing" className={styles.textLink}>
+              Marketing pricing and fine print <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* ---------- REAL WORK (cream, rounded top) ---------- */}
       <section className={`${styles.sheet} ${styles.cream}`}>
@@ -163,12 +230,17 @@ export default function HomePage() {
       <Reviews />
 
       {/* ---------- SERVICES, SCROLL-SYNCED (dark) ---------- */}
-      <section className={`${styles.sheet} ${styles.dark}`} id="services">
+      <section className={`${styles.sheet} ${styles.dark}`} id="websites">
         <div className={styles.wrap}>
-          <span className={styles.kickerLight} data-anim="heading">What you get</span>
+          <span className={styles.kickerLight} data-anim="heading">Get seen</span>
           <h2 className={`${styles.h2} ${styles.onDark}`} data-anim="heading">
-            A website that works like your <span className={styles.gradText}>best salesperson.</span>
+            A website that makes you look{" "}
+            <span className={styles.gradText}>as good as your work.</span>
           </h2>
+          <p className={styles.sectionLeadDark}>
+            Every site is custom made: designed and coded from scratch for your business, never a
+            template. Professional, fast and built to make a strong first impression.
+          </p>
           <ServicesScroll panels={panels} />
         </div>
       </section>
@@ -191,8 +263,8 @@ export default function HomePage() {
       {/* ---------- PROCESS (light) ---------- */}
       <section className={`${styles.sheet} ${styles.light}`}>
         <div className={styles.wrap}>
-          <span className={styles.kicker} data-anim="heading">How it works</span>
-          <h2 className={styles.h2} data-anim="heading">From first call to a site that sells, in as little as 5 business days.</h2>
+          <span className={styles.kicker} data-anim="heading">How a website build works</span>
+          <h2 className={styles.h2} data-anim="heading">From first call to a custom site, in as little as 5 business days.</h2>
           <div className={styles.steps}>
             {steps.map((s) => (
               <div className={styles.step} key={s.n}>
@@ -208,8 +280,8 @@ export default function HomePage() {
       {/* ---------- PRICING (cream) ---------- */}
       <section className={`${styles.sheet} ${styles.cream}`}>
         <div className={styles.wrap}>
-          <span className={styles.kicker} data-anim="heading">Published prices</span>
-          <h2 className={styles.h2} data-anim="heading">Pick the plan built for where you&rsquo;re headed.</h2>
+          <span className={styles.kicker} data-anim="heading">Website packages</span>
+          <h2 className={styles.h2} data-anim="heading">Custom websites, published prices.</h2>
           <div className={styles.priceGrid}>
             {buildPlans.map((p) => (
               <div
@@ -235,7 +307,7 @@ export default function HomePage() {
           </div>
           <div className={styles.textLinks}>
             <Link href="/pricing" className={styles.textLink}>
-              Compare every feature, care plans and rush delivery <span aria-hidden="true">→</span>
+              Compare website features, care plans and rush delivery <span aria-hidden="true">→</span>
             </Link>
             <Link href="/pricing#alternatives" className={styles.textLink}>
               See how we compare to DIY builders and agencies <span aria-hidden="true">→</span>
@@ -266,16 +338,16 @@ export default function HomePage() {
       <section className={`${styles.sheet} ${styles.dark} ${styles.final}`}>
         <div className={styles.wrap}>
           <h2 className={styles.finalTitle} data-anim="heading">
-            Your competitors are already online.{" "}
-            <span className={styles.gradText}>Let&rsquo;s make you the one they call.</span>
+            Get found. Get booked.{" "}
+            <span className={styles.gradText}>Get seen.</span>
           </h2>
           <p className={styles.finalSub}>
-            A website that turns visitors into customers, starting at {starter.priceLabel}. Built in{" "}
-            {site.city}, for businesses across {site.regionName}.
+            Find out where your leads are slipping through. The audit is free and takes us about 15
+            minutes. Orlando-based, serving all of {site.regionName}.
           </p>
           <div className={styles.heroActions}>
-            <Link href="/contact" className={styles.btnGrad}>
-              Start a Project <span aria-hidden="true">→</span>
+            <Link href={`/contact?plan=${leadLeakAudit.slug}`} className={styles.btnGrad}>
+              {leadLeakAudit.cta} <span aria-hidden="true">→</span>
             </Link>
             <a href={site.phoneHref} className={styles.btnGhostDark}>
               Call {site.phone}

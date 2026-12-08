@@ -20,9 +20,9 @@ export const site = {
   regionName: "Florida",
   country: "US",
   founded: "2026",
-  tagline: "AI-Powered Websites for Local Business",
+  tagline: "Marketing for Service Businesses",
   description:
-    "Genova Web builds high-converting websites with built-in AI lead capture for local businesses in Orlando and across Florida. Live in as little as 5 business days, starting at $750.",
+    "Genova Web is a marketing agency for service businesses: Google and Meta ads, Local Services Ads, local SEO and instant follow-up on every lead, plus custom websites. Orlando-based, serving all of Florida.",
   /*
    * NOTE: the n8n webhook URL deliberately does NOT live here any more.
    * Anything in this file is imported by client components and therefore ends

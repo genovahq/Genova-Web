@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { SectionHead, Crumbs, FaqList, FinalCta } from "@/components/ui";
 import PricingTiers from "@/components/PricingTiers";
+import MarketingTiers from "@/components/MarketingTiers";
 import JsonLd from "@/components/JsonLd";
 import Comparison from "@/components/Comparison";
 import {
@@ -11,34 +12,42 @@ import {
   rushOptions,
   comparisonRows,
   storeStartingPrice,
+  marketingPackages,
+  marketingFinePrint,
+  oneTimeServices,
+  leadLeakAudit,
+  marketingFrom,
+  usd,
 } from "@/lib/data/plans";
 import { pricingSchema, faqSchema, breadcrumbSchema } from "@/lib/schema";
 
+const [starter, growth, pro] = buildPlans;
+const planHeads = buildPlans.map((p) => `${p.name} · ${p.priceLabel}`);
+
 export const metadata: Metadata = {
-  title: "Pricing: Website Packages from $750",
-  description:
-    "Transparent website pricing: Starter $750, Growth $2,000, Pro $3,500. 50% up front, 50% on delivery. AI lead capture included in every plan. Care plans from $149/mo.",
+  title: `Pricing: Marketing from ${usd(marketingFrom)}/mo, Custom Websites from ${starter.priceLabel}`,
+  description: `Published prices. Marketing packages from ${usd(marketingFrom)}/mo, ad spend never marked up. Custom websites: Starter ${starter.priceLabel}, Growth ${growth.priceLabel}, Pro ${pro.priceLabel}. Care plans from ${carePlans[0].priceLabel}/mo.`,
   alternates: { canonical: "/pricing" },
   openGraph: {
-    title: "Pricing: Website Packages from $750 | Genova Web",
-    description:
-      "Starter $750 · Growth $2,000 · Pro $3,500. AI lead capture in every plan. No hidden fees, no lock-in.",
+    title: "Pricing | Genova Web",
+    description: `Marketing from ${usd(marketingFrom)}/mo. Custom websites from ${starter.priceLabel}. No hidden fees, ad spend never marked up.`,
     url: "/pricing",
   },
 };
 
 const faq = [
+  ...marketingFinePrint,
   {
-    q: "What does the price actually include?",
-    a: "Design, copywriting, build, launch, and the AI Lead Capture Assistant. There's no separate setup fee, template licence, or launch charge. The number on the card is the number you pay, plus rush delivery only if you choose it.",
+    q: "What does a website build include?",
+    a: "Custom design, copywriting, build, launch, and the AI Lead Capture Assistant. Every site is designed and coded from scratch, never a template. There's no separate setup fee or launch charge. The number on the card is the number you pay, plus rush delivery only if you choose it.",
   },
   {
     q: "How does the 50/50 payment split work?",
     a: "Half when you book, which reserves your build slot and starts the work. The other half when the site is finished and you've approved it, not before you've seen it.",
   },
   {
-    q: "Do I have to take a care plan?",
-    a: "No. Every plan works as a one-time build. Genova Care is optional, month to month, and cancellable any time. Pro includes three months of Genova Care so you can judge it before deciding.",
+    q: "Do I have to take a care plan with a website?",
+    a: "No. Every website plan is a one-time build. Genova Care is optional, month to month, and cancellable any time. Pro includes three months of Genova Care so you can judge it before deciding.",
   },
   {
     q: "What if I need more than the Pro plan covers?",
@@ -46,15 +55,15 @@ const faq = [
   },
   {
     q: "Are there ongoing costs I should expect?",
-    a: "Two: your domain (typically $12–20/year, paid to the registrar in your own name) and hosting. Hosting is $50/mo on its own, or included free in Genova Care at $149/mo. Nothing else is billed unless you ask for it.",
+    a: `For a website, two: your domain (typically $12–20/year, paid to the registrar in your own name) and hosting. Hosting is ${carePlans[0].priceLabel}/mo on its own, or included in Genova Care at ${carePlans[1].priceLabel}/mo. Nothing else is billed unless you ask for it.`,
   },
   {
-    q: "What's the difference between $50 hosting and the $149 care plan?",
-    a: "The $50 keeps your site online and secure: managed hosting, SSL, daily backups, and uptime monitoring, nothing more. Genova Care includes all of that plus lead-system monitoring, unlimited content edits, and a quarterly check-in on what's working and what to fix next. Both are month to month.",
+    q: `What's the difference between ${carePlans[0].priceLabel} hosting and the ${carePlans[1].priceLabel} care plan?`,
+    a: "Hosting on its own keeps your site online and secure: managed hosting, SSL, daily backups, and uptime monitoring, nothing more. Genova Care includes all of that plus lead-system monitoring, unlimited content edits, and a quarterly check-in on what's working and what to fix next. Both are month to month.",
   },
   {
     q: "How many pages do I get?",
-    a: "Starter covers two pages. Growth covers up to 5 pages, including a dedicated page per service. Pro covers up to 10, which is what multi-location and service-area coverage needs. If you need more, we'll quote it.",
+    a: `Starter covers ${starter.scope?.toLowerCase()}. Growth covers ${growth.scope?.toLowerCase()}, including a dedicated page per service. Pro covers ${pro.scope?.toLowerCase()}, which is what multi-location and service-area coverage needs. If you need more, we'll quote it.`,
   },
   {
     q: "Who owns the website when it's done?",
@@ -106,16 +115,58 @@ export default function PricingPage() {
             <span className="chrome-purple">No surprises on the invoice.</span>
           </h1>
           <p className="sub">
-            One-time build cost, split 50% up front and 50% on delivery. AI lead capture is included
-            in every plan, not sold back to you as an upgrade.
+            Marketing packages billed monthly, with ad spend paid straight to Google or Meta and
+            never marked up. Custom websites as a one-time build, 50% up front and 50% on delivery.
           </p>
           <div className="actions">
-            <Link href="#packages" className="btn-primary">
-              See the packages
+            <Link href="#marketing" className="btn-primary">
+              Marketing packages
             </Link>
-            <Link href="/roi-calculator" className="btn-ghost">
-              What&rsquo;s a lead worth to you? <span className="arw">→</span>
+            <Link href="#packages" className="btn-ghost">
+              Website packages <span className="arw">→</span>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* MARKETING */}
+      <section className="block" id="marketing">
+        <div className="wrap">
+          <SectionHead
+            kicker="Get booked"
+            title="Marketing packages."
+            lead="Booked Meta and Booked Google are the same price; on the strategy call we recommend the platform that fits your business. Ad spend is paid directly to Google or Meta, never marked up."
+          />
+          <MarketingTiers packages={marketingPackages} />
+          <div className="pricing-notes reveal">
+            <div className="rush">
+              <b>Not sure where leads are slipping?</b> {leadLeakAudit.body}{" "}
+              <Link href={`/contact?plan=${leadLeakAudit.slug}`} style={{ color: "var(--accent)" }}>
+                {leadLeakAudit.cta} <span className="arw">→</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ONE-TIME SERVICES */}
+      <section className="block block-tight band-cream" id="one-time">
+        <div className="wrap">
+          <SectionHead kicker="One-time" title="Start with a single project." />
+          <div className="one-time">
+            {oneTimeServices.map((o) => (
+              <div className="svc reveal" key={o.slug} id={o.slug}>
+                <h3>
+                  {o.name} · {o.priceLabel}
+                </h3>
+                <p>{o.body}</p>
+                {"credit" in o && o.credit && (
+                  <p>
+                    <b>{o.credit}</b>
+                  </p>
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -124,9 +175,9 @@ export default function PricingPage() {
       <section className="block" id="packages">
         <div className="wrap">
           <SectionHead
-            kicker="Build packages"
-            title="Pick the plan built for where your business is headed."
-            lead="Every plan is a complete, finished website. The difference is how much ground it covers and how hard it works to get you found."
+            kicker="Get seen"
+            title="Custom websites."
+            lead="Every site is custom made: designed and coded from scratch for your business, never a template. Every plan is a complete, finished website; the difference is how much ground it covers."
           />
           <PricingTiers plans={buildPlans} />
 
@@ -154,7 +205,7 @@ export default function PricingPage() {
         <div className="wrap">
           <SectionHead
             kicker="Line by line"
-            title="Exactly what's in each plan."
+            title="Exactly what's in each website plan."
             lead="No asterisks. If it's in the table, it's in the price."
           />
           <div className="table-scroll reveal">
@@ -165,11 +216,11 @@ export default function PricingPage() {
               <thead>
                 <tr>
                   <th scope="col">Feature</th>
-                  <th scope="col">Starter · $750</th>
+                  <th scope="col">{planHeads[0]}</th>
                   <th scope="col" className="hi">
-                    Growth · $2,000
+                    {planHeads[1]}
                   </th>
-                  <th scope="col">Pro · $3,500</th>
+                  <th scope="col">{planHeads[2]}</th>
                 </tr>
               </thead>
               <tbody>
@@ -210,9 +261,8 @@ export default function PricingPage() {
               <span className="kicker">Work out the maths</span>
               <h2>What is one extra customer a month worth to you?</h2>
               <p>
-                Enter your average job value and close rate, and see what extra inquiries are worth
-                per year, plus how quickly a build pays for itself. Your numbers, no assumptions
-                from us.
+                Enter your average job value and close rate, and see what a few extra booked jobs
+                are worth per year. Your numbers, no assumptions from us.
               </p>
               <Link href="/roi-calculator" className="btn-primary">
                 Open the ROI calculator
@@ -252,7 +302,7 @@ export default function PricingPage() {
         <div className="wrap">
           <SectionHead
             kicker="The alternatives"
-            title="Build it yourself, hire an agency, or Genova Web."
+            title="Websites: build it yourself, hire an agency, or Genova Web."
             lead="If you have time and patience but no budget, a DIY builder is a reasonable start. If you need enterprise systems, hire an agency. Here's where we actually fit."
           />
           <Comparison />
@@ -274,9 +324,10 @@ export default function PricingPage() {
             <span className="chrome-purple">Now find out what it&rsquo;s worth.</span>
           </>
         }
-        sub="Tell us about your business and we'll come back within 24 hours with a straight quote and an honest recommendation on which plan you actually need."
-        cta="Get my quote"
-        secondary={{ label: "See our services", href: "/services" }}
+        sub="Tell us about your business and we'll come back within 24 hours with a straight quote and an honest recommendation on what you actually need."
+        cta={leadLeakAudit.cta}
+        href={`/contact?plan=${leadLeakAudit.slug}`}
+        secondary={{ label: "Get a quote", href: "/contact" }}
       />
     </>
   );

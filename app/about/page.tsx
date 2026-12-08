@@ -7,21 +7,21 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About: Why We Build Websites This Way",
+  title: "About: A Marketing Agency for Service Businesses",
   description:
-    "Genova Web builds conversion-focused websites with AI lead capture for local businesses in Orlando and across Florida. Here's how we work and what we won't promise.",
+    "Genova Web is a marketing agency for service businesses: ads, Google, reviews and instant follow-up on every lead, plus custom websites. Orlando-based, serving all of Florida. Here's how we work and what we won't promise.",
   alternates: { canonical: "/about" },
   openGraph: { url: "/about", title: "About | Genova Web" },
 };
 
 const beliefs = [
   {
-    title: "A website is a salesperson, not a brochure",
-    body: "If it isn't producing inquiries, it's a cost. Every decision we make on a build gets measured against whether it helps someone take the next step.",
+    title: "Marketing is measured in booked jobs",
+    body: "Not clicks, not impressions. Every report we send is focused on the number that pays your bills: how many customers got booked.",
   },
   {
     title: "Speed of response beats everything",
-    body: "The best-designed site in your city loses to the competitor who calls back first. That's why lead capture is included in every plan instead of sold as an upgrade.",
+    body: "The business that replies first usually wins the job. That's why instant follow-up on every lead is built into how we run marketing, not bolted on later.",
   },
   {
     title: "Prices belong on the website",
@@ -29,15 +29,15 @@ const beliefs = [
   },
   {
     title: "You should own what you paid for",
-    body: "The site, the code, the domain, the content. No proprietary platform, no hostage situation, no monthly fee just to keep the lights on.",
+    body: "Your website, domain and content. Your ad accounts, landing pages and lead data. No hostage situation if you ever move on.",
   },
   {
     title: "Nobody can guarantee a Google ranking",
     body: "Anyone who tells you otherwise is selling something. We guarantee the work and report honestly on what it produced.",
   },
   {
-    title: "Fast is a feature, not a shortcut",
-    body: "Most websites go live in 1 to 3 weeks, not because we cut corners, but because a tight, well-defined scope removes the weeks of meetings that usually pad a project.",
+    title: "Custom, and still fast",
+    body: "Every website we build is custom made, never a template, and most still go live in 1 to 3 weeks. A tight, well-defined scope removes the weeks of meetings that usually pad a project.",
   },
 ];
 
@@ -54,12 +54,13 @@ export default function AboutPage() {
           <Crumbs items={crumbs} />
           <span className="eyebrow">About</span>
           <h1>
-            <span className="chrome">We build websites for people who </span>
-            <span className="chrome-purple">measure results in leads, calls, and booked jobs.</span>
+            <span className="chrome">We get service businesses </span>
+            <span className="chrome-purple">more customers.</span>
           </h1>
           <p className="sub">
-            Genova Web is a small studio in {site.city}, {site.region}, building conversion-focused
-            websites for local service businesses across {site.regionName}.
+            Genova Web is a marketing agency for service businesses: ads, Google, reviews and fast
+            replies to every lead, plus custom websites that make you look established.
+            Orlando-based, serving all of {site.regionName}.
           </p>
         </div>
       </section>
@@ -70,23 +71,20 @@ export default function AboutPage() {
             <span className="kicker">Why we exist</span>
             <p>
               <strong>
-                Most small businesses get sold one of two things: a $30/month template they have to
-                build themselves, or a $5,000 to $15,000 agency project that takes months.
+                Service businesses don&rsquo;t need more marketing jargon. They need more booked
+                customers.
               </strong>{" "}
-              Neither is designed around the thing an owner actually needs, which is more qualified
-              people calling.
+              That comes from showing up where people look (Google, Maps, Facebook and Instagram)
+              and answering every lead before the competition does.
             </p>
             <p>
-              The template route means you spend evenings fighting a page builder instead of running
-              your business, and you end up with a site that looks like ten thousand others and
-              ranks like none of them. The agency route means a long discovery phase, a beautiful
-              deliverable, and an invoice that assumes you have a marketing budget.
+              So that&rsquo;s what we run: ads on Google and Meta, Local Services Ads, local SEO,
+              review requests and instant follow-up, all from one team in {site.city}, with prices
+              published and ad spend never marked up.
             </p>
             <p>
-              We built a third option: a tight, well-defined scope, a fixed price stated publicly, a
-              one-week turnaround, and lead capture wired in from day one, because a website that
-              collects an inquiry and doesn&rsquo;t tell you about it for fourteen hours has failed
-              at the only job that matters.
+              Underneath it, we build custom websites, designed and coded from scratch, never a
+              template, so that when a customer finds you, you look as good as your work.
             </p>
           </div>
           <SpecStrip items={specs} />
@@ -97,7 +95,7 @@ export default function AboutPage() {
         <div className="wrap">
           <SectionHead
             kicker="How we think"
-            title="Six opinions that shape every build."
+            title="Six opinions that shape how we work."
             lead="You'll be able to tell within one call whether these match how you see it."
           />
           <div className="grid-3">
