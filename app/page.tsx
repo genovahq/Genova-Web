@@ -8,6 +8,7 @@ import {
   leadLeakAudit,
   usd,
   fullPriceLabel,
+  getMarketingPackage,
 } from "@/lib/data/plans";
 import { commitments, portfolio } from "@/lib/data/proof";
 import { site } from "@/lib/site";
@@ -15,6 +16,7 @@ import { ServicesScroll, type ServicePanel } from "@/components/home/HomeClient"
 import { BrowserFrame, LeadAlertMock, CareMock } from "@/components/home/Frames";
 import Reviews from "@/components/home/Reviews";
 import CardScroller from "@/components/CardScroller";
+import AdDashboard from "@/components/AdDashboard";
 import styles from "@/components/home/home.module.css";
 import HeroHeadline from "@/components/motion/HeroHeadline";
 import HeroGlow from "@/components/motion/HeroGlow";
@@ -32,6 +34,7 @@ const starter = buildPlans[0];
 
 const madeFor = work.find((p) => p.slug === "showroom-shine") ?? work[0];
 const hosting = carePlans[0];
+const leadLeak = getMarketingPackage("lead-leak-fix")!;
 const care = carePlans[1];
 
 /*
@@ -65,12 +68,12 @@ const panels: ServicePanel[] = [
   },
   {
     id: "leads",
-    name: "AI Lead Capture",
-    kicker: "Included in every 2026 build",
-    price: "Every plan, from Starter",
-    body: "Every inquiry from your site lands in your inbox the moment it's sent, organized and ready to call back.",
-    points: ["Instant lead alerts", "Clean, structured details", "Spam filtered out"],
-    href: "/services/ai-lead-capture",
+    name: "Lead Leak Fix add-on",
+    kicker: "Add to any build",
+    price: fullPriceLabel(leadLeak),
+    body: "Instant text and email replies to every lead, missed-call text-back, online booking and follow-ups, so the people who find your site get answered right away.",
+    points: ["Instant replies, day or night", "Missed-call text-back", "Booking link and follow-ups"],
+    href: "/marketing/lead-leak-fix",
     visual: <LeadAlertMock />,
   },
   {
@@ -92,7 +95,7 @@ const steps = [
   { n: "01", t: "Quick intake", b: "A short 10-question form. Ten minutes of your time gives us everything we need to design your site." },
   { n: "02", t: "We build", b: "You run your business. We design, write and code your site from scratch around your brand. No templates." },
   { n: "03", t: "You review", b: "We send a preview link. You tell us what to change. We make it exactly right." },
-  { n: "04", t: "Go live", b: "We launch your site and switch on your AI lead capture. You own all of it." },
+  { n: "04", t: "Go live", b: "We launch your site. You own all of it: the site, the code and the domain." },
 ];
 
 const faq = [
@@ -106,7 +109,7 @@ const faq = [
   },
   {
     q: "What does a website build include?",
-    a: "Custom design, copywriting, build, launch, and the AI Lead Capture Assistant. No templates, no setup fee, no launch charge.",
+    a: "Custom design, copywriting, build and launch. No templates, no setup fee, no launch charge. Want every lead answered instantly? Add Lead Leak Fix.",
   },
   {
     q: "Do I have to take a care plan with my website?",
@@ -130,8 +133,8 @@ export default function HomePage() {
         <HeroHeadline
           className={styles.heroTitle}
           accentClassName={styles.gradText}
-          lead="Get found. Get booked."
-          accent="Get seen."
+          lead="Get found. Get seen."
+          accent="Get booked."
         />
         <div className={styles.heroRow}>
           <p className={styles.heroSub}>
@@ -154,7 +157,7 @@ export default function HomePage() {
         <div className={styles.marqueeTrack}>
           {[0, 1].map((k) => (
             <span key={k}>
-              GET FOUND <i>✦</i> GET BOOKED <i>✦</i> GET SEEN <i>✦</i> GOOGLE ADS <i>✦</i> META ADS{" "}
+              GET FOUND <i>✦</i> GET SEEN <i>✦</i> GET BOOKED <i>✦</i> GOOGLE ADS <i>✦</i> META ADS{" "}
               <i>✦</i> INSTANT FOLLOW-UP <i>✦</i> REVIEWS <i>✦</i> CUSTOM WEBSITES <i>✦</i>{" "}
             </span>
           ))}
@@ -171,6 +174,7 @@ export default function HomePage() {
           <CardScroller label="Marketing packages" className={styles.mktGrid}>
             {homeMarketing.map((p) => (
               <Link href={`/marketing/${p.slug}`} className={styles.price} key={p.slug} data-anim="card">
+                <AdDashboard slug={p.slug} compact className={styles.mktDash} />
                 <span className={styles.priceName}>{p.name}</span>
                 <span className={styles.mktFrom}>
                   {p.plusAdSpend ? `From ${usd(p.monthly)}/mo + ad spend` : fullPriceLabel(p)}
@@ -339,8 +343,8 @@ export default function HomePage() {
       <section className={`${styles.sheet} ${styles.dark} ${styles.final}`}>
         <div className={styles.wrap}>
           <h2 className={styles.finalTitle} data-anim="heading">
-            Get found. Get booked.{" "}
-            <span className={styles.gradText}>Get seen.</span>
+            Get found. Get seen.{" "}
+            <span className={styles.gradText}>Get booked.</span>
           </h2>
           <p className={styles.finalSub}>
             Find out where your leads are slipping through. The audit is free and takes us about 15

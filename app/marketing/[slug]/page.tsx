@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionHead, Crumbs, FaqList, FinalCta } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
+import AdDashboard from "@/components/AdDashboard";
 import {
   marketingPackages,
   getMarketingPackage,
@@ -16,6 +17,19 @@ import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
+
+const dashCopy: Record<string, string> = {
+  "booked-google":
+    "Your campaigns run in a Google Ads account you own, so clicks, calls and conversions are always in plain view, not hidden behind our login.",
+  "booked-lsa":
+    "Leads come in through your own Local Services account. You see every call and message, and which ones turned into booked jobs.",
+  "booked-meta":
+    "Your Facebook and Instagram ads run in a Meta ad account you own. Reach, clicks and leads are always there for you to check.",
+  found:
+    "Your Google Business Profile stays yours. Profile views, calls, direction requests and the searches you show up for, all in one view.",
+  "lead-leak-fix":
+    "Calls, texts, form fills and social leads land in one inbox, each with the instant reply that went out and what happens next.",
+};
 
 export function generateStaticParams() {
   return marketingPackages.map((p) => ({ slug: p.slug }));
@@ -85,6 +99,18 @@ export default async function MarketingPackagePage({ params }: Params) {
               See pricing <span className="arw">→</span>
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* THE DASHBOARD: an illustrative view of what the client gets to see. */}
+      <section className="block block-tight">
+        <div className="wrap dash-split">
+          <div className="dash-copy reveal">
+            <span className="eyebrow">{isLeak ? "Your lead inbox" : "Your reporting"}</span>
+            <h2>{isLeak ? "Every lead and every reply, in one place." : "See every number we see."}</h2>
+            <p>{dashCopy[pkg.slug]}</p>
+          </div>
+          <AdDashboard slug={pkg.slug} className="reveal" />
         </div>
       </section>
 
@@ -177,8 +203,8 @@ export default async function MarketingPackagePage({ params }: Params) {
       <FinalCta
         title={
           <>
-            <span className="chrome">Get found. Get booked. </span>
-            <span className="chrome-purple">Get seen.</span>
+            <span className="chrome">Get found. Get seen. </span>
+            <span className="chrome-purple">Get booked.</span>
           </>
         }
         sub={`Tell us about your business and we'll come back within 24 hours with a straight recommendation. Orlando-based, serving all of ${site.regionName}.`}

@@ -126,13 +126,13 @@ export const cities: City[] = [
       "Lake Mary is corporate Central Florida: Heathrow office parks, finance and tech, and an affluent residential base. Your site has to read as professional as the market it's in.",
     why: [
       "Lake Mary and the Heathrow business district are among the most corporate, affluent areas in the region, home to finance, tech, and professional-services firms. Customers and clients here judge credibility quickly, and a weak website undercuts an otherwise strong business.",
-      "Whether you're B2B or serving high-income households, the site has to look established and make the next step obvious. We build clean, fast, professional sites with lead capture tuned for a considered buying decision, not just a spur-of-the-moment call.",
+      "Whether you're B2B or serving high-income households, the site has to look established and make the next step obvious. We build clean, fast, custom sites built for a considered buying decision, not just a spur-of-the-moment call.",
     ],
     nearby: ["sanford", "altamonte-springs", "oviedo", "winter-park"],
     faq: [
       {
         q: "Do you build for B2B and professional-services firms?",
-        a: "Yes. Not every business lives on emergency calls. Many Lake Mary firms need a site that builds trust and captures a considered inquiry. We structure the build and the AI lead capture around that longer decision.",
+        a: "Yes. Not every business lives on emergency calls. Many Lake Mary firms need a site that builds trust and captures a considered inquiry. We structure the build around that longer decision.",
       },
     ],
   },

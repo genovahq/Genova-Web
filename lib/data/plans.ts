@@ -37,10 +37,7 @@ export const buildPlans: Plan[] = [
     features: [
       { text: "Custom-designed, professional website (never a template)" },
       { text: "Optimized for every device" },
-      {
-        text: "AI Lead Capture Assistant, inquiries sent straight to your email",
-        ai: true,
-      },
+      { text: "Instant lead alerts by email" },
       { text: "Click-to-call & Google Maps" },
       { text: "SEO foundation, built to be found on Google" },
       { text: "Website visitor analytics" },
@@ -65,7 +62,7 @@ export const buildPlans: Plan[] = [
       { text: 'Local search setup, designed to win "near me" searches' },
       { text: "Professional copywriting for every page" },
       { text: "Customer reviews section" },
-      { text: "Organized lead inbox + instant alerts", ai: true },
+      { text: "Organized lead inbox" },
       { text: "30 days of support" },
     ],
   },
@@ -124,10 +121,7 @@ export const carePlans: Plan[] = [
     cta: "Add Genova Care",
     features: [
       { text: "Everything in hosting: managed hosting, SSL, daily backups, uptime monitoring" },
-      {
-        text: "Lead-system monitoring: if your AI lead capture breaks, we catch it and fix it",
-        ai: true,
-      },
+      { text: "Site and contact-form monitoring: if something breaks, we catch it and fix it" },
       { text: "Unlimited content edits" },
       { text: "Quarterly check-in: a quick look at what's working and what to fix next" },
     ],
@@ -260,8 +254,7 @@ export const comparisonRows: {
   {
     group: "Getting in touch",
     rows: [
-      { label: "AI Lead Capture Assistant", starter: true, growth: true, pro: true },
-      { label: "Instant email alerts", starter: true, growth: true, pro: true },
+      { label: "Instant lead alerts by email", starter: true, growth: true, pro: true },
       { label: "Click-to-call & Google Maps", starter: true, growth: true, pro: true },
       { label: "Organized lead inbox", starter: false, growth: true, pro: true },
       { label: "Customer reviews section", starter: false, growth: true, pro: true },
@@ -349,8 +342,8 @@ export const alternativeComparison: ComparisonRow[] = [
     agency: "Varies by contract",
   },
   {
-    label: "Lead capture",
-    genova: "AI lead capture in every plan",
+    label: "Lead follow-up",
+    genova: "Instant alerts in every plan; Lead Leak Fix add-on for instant replies",
     diy: "A contact form that emails you",
     agency: "Usually an add-on",
   },

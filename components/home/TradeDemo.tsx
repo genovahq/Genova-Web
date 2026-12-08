@@ -8,7 +8,7 @@ import styles from "./home.module.css";
  * that changes its colours AND its page layout for each trade (split,
  * centered, booking-first, form-first, tiles, editorial) — then a lead pops
  * in, the way the AI
- * Lead Capture alert would. Business names are generic placeholders
+ * lead alert would. Business names are generic placeholders
  * ("Your Detailing Co.") and there are no ratings, counts or results, so
  * nothing here can be mistaken for a real client or a real claim.
  */
@@ -363,7 +363,7 @@ export default function TradeDemo() {
           </div>
         </div>
 
-        {/* The lead pop-in: what AI Lead Capture sends you. */}
+        {/* The lead pop-in: what an instant lead alert looks like. */}
         <div className={styles.demoLead} key={`lead-${leadKey}`} aria-hidden="true">
           <span className={styles.mockAppIcon}>G</span>
           <span>
@@ -375,8 +375,8 @@ export default function TradeDemo() {
       </div>
 
       <p className={styles.demoNote}>
-        Demo: your site is built around your trade, your colors and your services, with AI lead
-        capture sending every inquiry straight to you.
+        Demo: your site is built around your trade, your colors and your services, with every
+        inquiry sent straight to you.
       </p>
     </div>
   );

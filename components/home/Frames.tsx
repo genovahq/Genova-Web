@@ -42,7 +42,7 @@ export function PhoneMock({ children, className = "" }: { children: React.ReactN
 }
 
 /**
- * "A lead just came in" — what the AI Lead Capture alert looks like, shown
+ * "A lead just came in": what an instant lead alert looks like, shown
  * for an equipment-supplier site like S&S Equipment Solutions. Illustrative:
  * no real customer, no real order.
  */

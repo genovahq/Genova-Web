@@ -27,7 +27,7 @@ export function organizationSchema() {
     email: site.email,
     telephone: site.phoneHref.replace("tel:", ""),
     description: site.description,
-    slogan: "Get found. Get booked. Get seen.",
+    slogan: "Get found. Get seen. Get booked.",
     foundingDate: site.founded,
     priceRange: "$$",
     knowsAbout: [

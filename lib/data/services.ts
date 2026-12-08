@@ -105,7 +105,7 @@ export const services: Service[] = [
         a: "We can rebuild on your existing domain and keep the URLs that already rank, so you don't lose the search traffic you've built up.",
       },
     ],
-    inPlans: "Every plan is custom designed and coded, from Starter up.",
+    inPlans: "Every plan is custom designed and coded, from Starter up. Want every lead answered instantly? Add Lead Leak Fix to any build.",
   },
   {
     slug: "online-stores",
@@ -217,71 +217,6 @@ export const services: Service[] = [
     },
   },
   {
-    slug: "ai-lead-capture",
-    navLabel: "AI Lead Capture",
-    title: "AI Lead Capture",
-    metaTitle: "AI Lead Capture for Local Businesses | Genova Web",
-    metaDescription:
-      "Never let an inquiry go cold. Our AI Lead Capture Assistant sends every website lead to your inbox instantly, organized and ready to call back.",
-    kicker: "AI lead capture",
-    h1: "The lead you answer first is usually the lead you win.",
-    lead:
-      "A form that quietly drops an email into a folder you check on Sunday is how jobs get lost. Every Genova build ships with an assistant that routes inquiries the second they land.",
-    problem: {
-      heading: "Why most leads die",
-      body:
-        "Someone fills in your form at 7pm. You see it at noon the next day. By then they've already called two other companies and booked one. The website did its job. The follow-up didn't exist. Speed of response is the part of lead generation nobody sells you, and it's the part that decides who gets paid.",
-    },
-    included: [
-      {
-        title: "Instant routing",
-        body:
-          "The moment someone submits, the details hit your inbox. No dashboard to remember to log into.",
-      },
-      {
-        title: "Structured, not messy",
-        body:
-          "Name, business, phone, email, what they want, and which plan or service they were looking at, captured as clean fields, not a wall of free text.",
-      },
-      {
-        title: "An organized lead inbox",
-        body:
-          "Every inquiry lands in one place, in order, so nothing gets buried under receipts and newsletters. Included from Growth up.",
-      },
-      {
-        title: "Spam-resistant",
-        body:
-          "Honeypot and validation filtering so you're responding to real people, not bots harvesting your form.",
-      },
-      {
-        title: "Monitored, not fire-and-forget",
-        body:
-          "On a Care plan we watch the lead pipeline itself. If it ever stops delivering, we find out before you lose a week of inquiries.",
-      },
-    ],
-    outcomes: [
-      "Leads reach you in seconds, not hours",
-      "Every inquiry arrives with the context you need to call back",
-      "Nothing gets lost in a shared inbox",
-      "You find out if the pipeline breaks, from us, not from silence",
-    ],
-    faq: [
-      {
-        q: "Does this replace me talking to customers?",
-        a: "No, and it shouldn't. It captures and routes the inquiry so you can be the one who calls back fast. The human conversation is the part that closes the job.",
-      },
-      {
-        q: "Where do the leads actually go?",
-        a: "Your phone and your email by default. If you use a CRM, we can route there too.",
-      },
-      {
-        q: "Is it included or an add-on?",
-        a: "Included in every plan, including Starter. It's the part of the build that makes the rest of it pay for itself.",
-      },
-    ],
-    inPlans: "Included in every plan. Organized lead inbox from Growth up.",
-  },
-  {
     slug: "local-seo",
     navLabel: "Local SEO",
     title: "Local SEO & Google Business Profile",
@@ -391,7 +326,7 @@ export const services: Service[] = [
     ],
     outcomes: [
       "Site stays fast, secure, and online",
-      "Broken lead capture gets caught in hours, not months",
+      "A broken contact form gets caught in hours, not months",
       "Your content stays current without you touching code",
       "You never think about hosting, security, or uptime again",
     ],

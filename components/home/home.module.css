@@ -2195,6 +2195,9 @@
 .mktGrid .price p {
   flex: 1;
 }
+.mktDash {
+  margin: -8px -8px 14px;
+}
 .mktFrom {
   font-family: var(--font-sora), sans-serif;
   font-weight: 700;

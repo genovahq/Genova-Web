@@ -35,7 +35,6 @@ export const websiteLinks: MenuItem[] = [
   { href: "/services/website-design", label: "Website Design", note: from(minBuild) },
   { href: "/services/online-stores", label: "Online Stores", note: from(storeStartingPrice) },
   { href: "/services/care-plans", label: "Care Plans", note: `${from(minCare)}/mo` },
-  { href: "/services/ai-lead-capture", label: "AI Lead Capture", note: "Every plan" },
 ];
 
 /** Short labels for the dropdown; the full names stay on the industry pages. */

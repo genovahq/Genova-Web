@@ -8,7 +8,7 @@ import { ImageResponse } from "next/og";
  * System fonts only — no network fetch, so this can't fail the build.
  */
 
-export const alt = "Genova Web | Get Found. Get Booked. Get Seen.";
+export const alt = "Genova Web | Get Found. Get Seen. Get Booked.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -78,8 +78,8 @@ export default function OgImage() {
             color: "#EDEDF2",
           }}
         >
-          <span>Get found. Get booked.</span>
-          <span style={{ color: "#A45CE8" }}>Get seen.</span>
+          <span>Get found. Get seen.</span>
+          <span style={{ color: "#A45CE8" }}>Get booked.</span>
         </div>
 
         <div

@@ -43,7 +43,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Genova Web | Get Found. Get Booked. Get Seen.",
+    default: "Genova Web | Get Found. Get Seen. Get Booked.",
     // Every child page gets the brand appended automatically.
     template: "%s | Genova Web",
   },
@@ -67,12 +67,12 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: site.url,
     siteName: site.name,
-    title: "Genova Web | Get Found. Get Booked. Get Seen.",
+    title: "Genova Web | Get Found. Get Seen. Get Booked.",
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Genova Web | Get Found. Get Booked. Get Seen.",
+    title: "Genova Web | Get Found. Get Seen. Get Booked.",
     description: site.description,
   },
   robots: {

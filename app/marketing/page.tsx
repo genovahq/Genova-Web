@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionHead, Crumbs, FinalCta } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
+import AdDashboard from "@/components/AdDashboard";
 import { marketingPackages, fullPriceLabel, leadLeakAudit, oneTimeServices } from "@/lib/data/plans";
 import { breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
@@ -25,8 +26,8 @@ export default function MarketingPage() {
           <Crumbs items={[{ name: "Marketing", path: "/marketing" }]} />
           <span className="eyebrow">Marketing</span>
           <h1>
-            <span className="chrome">Get found. Get booked. </span>
-            <span className="chrome-purple">Get seen.</span>
+            <span className="chrome">Get found. Get seen. </span>
+            <span className="chrome-purple">Get booked.</span>
           </h1>
           <p className="sub">
             Ads, Google and instant follow-up on every lead, run by one team in {site.city}.
@@ -48,6 +49,7 @@ export default function MarketingPage() {
           <div className="grid-2">
             {marketingPackages.map((p) => (
               <Link href={`/marketing/${p.slug}`} className="svc reveal" key={p.slug}>
+                <AdDashboard slug={p.slug} compact className="svc-dash" />
                 <h3>{p.name}</h3>
                 <p>{p.promise}</p>
                 <span className="more">

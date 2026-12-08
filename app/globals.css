@@ -3391,3 +3391,29 @@ footer .btn-ghost {
     grid-template-columns: 1fr;
   }
 }
+
+/* Package pages: illustrative dashboard beside a short explanation. */
+.dash-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+.dash-copy h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.15;
+  margin: 12px 0 14px;
+}
+.dash-copy p {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 46ch;
+}
+.svc-dash {
+  margin-bottom: 18px;
+}
+@media (max-width: 900px) {
+  .dash-split {
+    grid-template-columns: 1fr;
+  }
+}
