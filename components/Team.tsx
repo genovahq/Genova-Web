@@ -27,17 +27,18 @@ export function TeamPortrait({ member }: { member: TeamMember }) {
   );
 }
 
-/** Full team card for /about: photo, name, title, focus line and bio. */
+/**
+ * Team tile: full-bleed 4:5 portrait with the name and title laid over a dark
+ * fade at the bottom. The photo zooms in slightly on hover (CSS, .team-tile).
+ */
 export function TeamCard({ member }: { member: TeamMember }) {
   return (
-    <article className="team-card" data-anim="card">
+    <figure className="team-tile" data-anim="card">
       <TeamPortrait member={member} />
-      <div className="team-body">
+      <figcaption className="team-info">
         <h3>{member.name}</h3>
-        <span className="team-title">{member.title}</span>
-        <p className="team-focus">{member.focus}</p>
-        <p className="team-bio">{member.bio}</p>
-      </div>
-    </article>
+        <span>{member.title}</span>
+      </figcaption>
+    </figure>
   );
 }

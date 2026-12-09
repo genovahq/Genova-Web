@@ -2249,24 +2249,9 @@
   align-items: center;
 }
 .teamPeople {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-}
-.teamPeople li > b {
-  display: block;
-  margin-top: 12px;
-  font-family: var(--font-sora), sans-serif;
-  font-size: 0.98rem;
-}
-.teamPeople li > span {
-  display: block;
-  margin-top: 2px;
-  font-size: 0.85rem;
-  color: var(--muted, #55525e);
 }
 @media (max-width: 900px) {
   .teamStrip {

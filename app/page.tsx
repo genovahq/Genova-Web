@@ -15,7 +15,7 @@ import { site } from "@/lib/site";
 import { ServicesScroll, type ServicePanel } from "@/components/home/HomeClient";
 import { BrowserFrame, LeadAlertMock, CareMock } from "@/components/home/Frames";
 import Reviews from "@/components/home/Reviews";
-import { TeamPortrait } from "@/components/Team";
+import { TeamCard } from "@/components/Team";
 import { team } from "@/lib/data/team";
 import CardScroller from "@/components/CardScroller";
 import AdDashboard from "@/components/AdDashboard";
@@ -246,15 +246,11 @@ export default function HomePage() {
               Meet the team <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <ul className={styles.teamPeople}>
+          <div className={styles.teamPeople}>
             {team.map((m) => (
-              <li key={m.slug}>
-                <TeamPortrait member={m} />
-                <b>{m.name}</b>
-                <span>{m.title}</span>
-              </li>
+              <TeamCard key={m.slug} member={m} />
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
