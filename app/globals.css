@@ -1121,10 +1121,6 @@ a.svc:hover .more .arw {
 .shoot-card {
   margin: 0;
   width: 100%;
-  background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg) 100%);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  overflow: hidden;
 }
 .shoot-card.vertical {
   max-width: 380px;
@@ -1137,10 +1133,12 @@ a.svc:hover .more .arw {
   width: 100%;
   height: auto;
   background: var(--night);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
 }
 .shoot-card figcaption {
-  padding: 14px 18px 16px;
-  font-size: 0.9rem;
+  margin-top: 10px;
+  font-size: 0.8rem;
   color: var(--muted);
 }
 .work-card {
