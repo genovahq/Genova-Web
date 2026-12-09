@@ -5,6 +5,8 @@ import JsonLd from "@/components/JsonLd";
 import { specs } from "@/lib/data/proof";
 import { breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
+import { TeamCard } from "@/components/Team";
+import { team, howWeWork, strategyCallUrl } from "@/lib/data/team";
 
 export const metadata: Metadata = {
   title: "About: A Marketing Agency for Service Businesses",
@@ -88,6 +90,39 @@ export default function AboutPage() {
             </p>
           </div>
           <SpecStrip items={specs} />
+        </div>
+      </section>
+
+      {/* MEET THE TEAM + HOW WE WORK */}
+      <section className="block" id="team">
+        <div className="wrap">
+          <SectionHead
+            kicker="Meet the team"
+            title="The people behind your marketing."
+          />
+          <div className="team-grid">
+            {team.map((m) => (
+              <TeamCard key={m.slug} member={m} />
+            ))}
+          </div>
+
+          <div className="team-how">
+            <span className="kicker">How we work</span>
+            <ul>
+              {howWeWork.map((h) => (
+                <li key={h.title} data-anim="card">
+                  <h3>{h.title}</h3>
+                  <p>{h.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="team-cta">
+            <a href={strategyCallUrl} target="_blank" rel="noopener" className="btn-primary">
+              Book a free strategy call <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </section>
 

@@ -3417,3 +3417,157 @@ footer .btn-ghost {
     grid-template-columns: 1fr;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Team (components/Team.tsx): /about#team cards + the homepage team strip.
+   Every portrait is a 4:5 frame; photos and placeholders share it.
+   -------------------------------------------------------------------------- */
+.team-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--bg-cream);
+}
+.team-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.team-photo-ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 18%;
+  background:
+    radial-gradient(120% 80% at 50% 110%, rgba(224, 73, 155, 0.35), transparent 60%),
+    radial-gradient(90% 70% at 20% 0%, rgba(164, 92, 232, 0.35), transparent 65%),
+    var(--night);
+}
+.team-photo-ph span {
+  font-family: var(--font-michroma), sans-serif;
+  font-size: clamp(2.6rem, 7vw, 4.4rem);
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.9);
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 340px));
+  gap: 16px;
+  margin-top: 44px;
+}
+.team-tile {
+  position: relative;
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  /* Keeps the zoomed photo clipped to the rounded corners in Safari. */
+  isolation: isolate;
+  /* Caption and monogram scale with the tile, so small tiles stay tidy. */
+  container-type: inline-size;
+}
+.team-tile .team-photo-ph span {
+  font-size: 24cqi;
+}
+.team-tile .team-photo {
+  border-radius: 0;
+}
+.team-tile .team-photo img,
+.team-tile .team-photo-ph {
+  transition: transform 0.6s var(--ease-out);
+}
+.team-tile:hover .team-photo img,
+.team-tile:hover .team-photo-ph,
+.team-tile:focus-within .team-photo img,
+.team-tile:focus-within .team-photo-ph {
+  transform: scale(1.05);
+}
+.team-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20cqi 6cqi 6cqi;
+  background: linear-gradient(transparent, rgba(11, 10, 16, 0.82));
+  color: #fff;
+  transform: translateY(6px);
+  transition: transform 0.45s var(--ease-out);
+}
+.team-tile:hover .team-info {
+  transform: none;
+}
+.team-info h3 {
+  margin: 0;
+  font-family: var(--font-michroma), sans-serif;
+  font-size: clamp(0.78rem, 5.6cqi, 1.15rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: #fff;
+}
+.team-info span {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sora), sans-serif;
+  font-size: clamp(0.56rem, 3.4cqi, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+@media (prefers-reduced-motion: reduce) {
+  .team-tile .team-photo img,
+  .team-tile .team-photo-ph,
+  .team-info {
+    transition: none;
+  }
+  .team-tile:hover .team-photo img,
+  .team-tile:hover .team-photo-ph {
+    transform: none;
+  }
+}
+.team-how {
+  margin-top: 64px;
+}
+.team-how ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.team-how li {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+}
+.team-how h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.team-how p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 0.95rem;
+}
+.team-cta {
+  margin-top: 40px;
+  text-align: center;
+}
+@media (max-width: 720px) {
+  .team-grid,
+  .team-how ul {
+    grid-template-columns: 1fr;
+  }
+  .team-how {
+    margin-top: 44px;
+  }
+}

@@ -15,6 +15,8 @@ import { site } from "@/lib/site";
 import { ServicesScroll, type ServicePanel } from "@/components/home/HomeClient";
 import { BrowserFrame, LeadAlertMock, CareMock } from "@/components/home/Frames";
 import Reviews from "@/components/home/Reviews";
+import { TeamCard } from "@/components/Team";
+import { team } from "@/lib/data/team";
 import CardScroller from "@/components/CardScroller";
 import AdDashboard from "@/components/AdDashboard";
 import styles from "@/components/home/home.module.css";
@@ -233,6 +235,24 @@ export default function HomePage() {
 
       {/* ---------- REVIEWS + CREDIBILITY (light) ---------- */}
       <Reviews />
+
+      {/* ---------- THE TEAM (cream): short strip, full version on /about#team ---------- */}
+      <section className={`${styles.sheet} ${styles.cream}`}>
+        <div className={`${styles.wrap} ${styles.teamStrip}`}>
+          <div>
+            <span className={styles.kicker} data-anim="heading">The team</span>
+            <h2 className={styles.h2} data-anim="heading">The people behind your marketing.</h2>
+            <Link href="/about#team" className={styles.textLink}>
+              Meet the team <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <div className={styles.teamPeople}>
+            {team.map((m) => (
+              <TeamCard key={m.slug} member={m} />
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ---------- SERVICES, SCROLL-SYNCED (dark) ---------- */}
       <section className={`${styles.sheet} ${styles.dark}`} id="websites">
