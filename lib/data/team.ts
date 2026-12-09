@@ -23,14 +23,14 @@ export const team: TeamMember[] = [
     slug: "lawens",
     name: "Lawens Joachim Jr",
     title: "Founder & Head of Growth",
-    photo: null,
+    photo: "/team/lawens.webp",
     alt: "Lawens Joachim Jr, Founder & Head of Growth at Genova Web",
   },
   {
     slug: "dino",
     name: "Dino Mondesi",
     title: "Head of Content Production",
-    photo: null,
+    photo: "/team/dino.webp",
     alt: "Dino Mondesi, Head of Content Production at Genova Web",
   },
 ];
