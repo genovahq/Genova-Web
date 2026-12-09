@@ -43,7 +43,7 @@ export const howWeWork = [
   },
   {
     title: "We answer fast.",
-    body: "Replies within one business day, and with Lead Leak Fix, your leads get answered in seconds.",
+    body: "We reply within 24 hours, and with Lead Leak Fix, your leads get answered in seconds.",
   },
   {
     title: "You own everything.",

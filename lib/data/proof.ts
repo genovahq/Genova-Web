@@ -64,10 +64,10 @@ export type CaseStudy = {
 export const testimonials: Testimonial[] = [
   {
     // Verified 5-star Google review, supplied by the owner of Genova Web on
-    // 2026-11-21. One spelling fix at the owner's request ("fare" -> "fair");
-    // otherwise verbatim.
+    // 2026-11-21. Spelling and punctuation cleaned at the owner's request
+    // (2026-12-09); the reviewer's words are unchanged.
     quote:
-      "I am the owner of show rooms shine , and let me say Genova is hands down the best online web site service I have used , prices are fair and hid no extra fees. I highly recommend you check out Genova if you your self are looking for a web site to get built!",
+      "I am the owner of Showroom Shine, and let me say, Genova is hands down the best online website service I have used. Prices are fair and hid no extra fees. I highly recommend you check out Genova if you yourself are looking for a website to get built!",
     name: "Devin Lee",
     role: "Owner",
     business: "Showroom Shine",
