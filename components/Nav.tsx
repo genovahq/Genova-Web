@@ -19,6 +19,7 @@ export default function Nav() {
   const [menuId, setMenuId] = useState<string | null>(null); // desktop dropdown
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [mmGroup, setMmGroup] = useState<string | null>(null); // open phone accordion
   const linksRef = useRef<HTMLDivElement>(null);
   const btnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -30,6 +31,7 @@ export default function Nav() {
   useEffect(() => {
     setOpen(false);
     setMenuId(null);
+    setMmGroup(null);
     setHidden(false);
   }, [pathname]);
 
@@ -217,7 +219,11 @@ export default function Nav() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => {
+            // Opening: start with the current page's group expanded.
+            if (!open) setMmGroup(menuGroups.find(groupActive)?.id ?? null);
+            setOpen((v) => !v);
+          }}
         >
           <span />
         </button>
@@ -226,36 +232,59 @@ export default function Nav() {
       {open && (
         <div className="mobile-menu" id="mobile-menu">
           <div className="mobile-menu-scroll">
-            {menuGroups.map((g) => (
-              <div className="mm-group" key={g.id}>
-                <span className="mm-label" style={stagger()}>
-                  {g.label}
-                </span>
-                {g.chips ? (
-                  <div className="mm-chips" style={stagger()}>
-                    {g.items.map((l) => (
-                      <Link key={l.href} href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>
-                        {l.label}
-                      </Link>
-                    ))}
+            {menuGroups.map((g) => {
+              const expanded = mmGroup === g.id;
+              return (
+                <div className="mm-group" key={g.id}>
+                  <button
+                    type="button"
+                    className="mm-acc-btn"
+                    style={stagger()}
+                    aria-expanded={expanded}
+                    aria-controls={`mm-${g.id}`}
+                    data-current={groupActive(g) || undefined}
+                    onClick={() => setMmGroup(expanded ? null : g.id)}
+                  >
+                    {g.label}
+                    <svg viewBox="0 0 12 12" aria-hidden="true">
+                      <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                    </svg>
+                  </button>
+                  <div className="mm-acc-panel" id={`mm-${g.id}`} hidden={!expanded}>
+                    {g.chips ? (
+                      <div className="mm-chips">
+                        {g.items.map((l) => (
+                          <Link key={l.href} href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>
+                            {l.label}
+                          </Link>
+                        ))}
+                      </div>
+                    ) : (
+                      g.items.map((s) => (
+                        <Link
+                          key={s.href}
+                          href={s.href}
+                          className="mm-item"
+                          aria-current={isCurrent(s.href) ? "page" : undefined}
+                        >
+                          {s.label}
+                        </Link>
+                      ))
+                    )}
+                    {g.extra && (
+                      <div className="mm-extra">
+                        {g.extra.map((l) => (
+                          <Link key={l.href} href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>
+                            {l.label} <span aria-hidden="true">→</span>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                ) : (
-                  g.items.map((s) => (
-                    <Link
-                      key={s.href}
-                      href={s.href}
-                      className="mm-item"
-                      style={stagger()}
-                      aria-current={isCurrent(s.href) ? "page" : undefined}
-                    >
-                      <span>{s.label}</span>
-                      <small>{s.note}</small>
-                    </Link>
-                  ))
-                )}
-              </div>
-            ))}
-            <div className="mm-group mm-pages">
+                </div>
+              );
+            })}
+            <div className="mm-pages">
               {topLinks.map((item) => (
                 <Link
                   key={item.href}
@@ -270,12 +299,12 @@ export default function Nav() {
           </div>
 
           <div className="mm-actions">
-            <a href={site.phoneHref} className="mm-call">
-              <Phone /> {site.phone}
-            </a>
             <Link href={navCta.href} className="menu-cta">
               Free Lead Leak Audit
             </Link>
+            <a href={site.phoneHref} className="mm-call">
+              <Phone /> {site.phone}
+            </a>
           </div>
         </div>
       )}

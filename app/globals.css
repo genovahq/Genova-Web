@@ -694,55 +694,70 @@ h3 {
   overscroll-behavior: contain;
   padding-bottom: 16px;
 }
-.mm-group + .mm-group {
-  margin-top: 24px;
-}
-.mm-label {
-  display: block;
+/* Phone menu: three accordion groups, then the page links. */
+.mobile-menu .mm-acc-btn,
+.mobile-menu .mm-pages a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
   font-family: var(--font-sora), sans-serif;
-  font-size: 0.7rem;
+  font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 6px;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
   animation: menu-item-in 380ms var(--ease-out) backwards;
   animation-delay: calc(60ms + var(--i, 0) * 35ms);
+}
+.mm-acc-btn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  transition: transform 240ms var(--ease-out);
+}
+.mobile-menu .mm-acc-btn[aria-expanded="true"] {
+  border-bottom-color: transparent;
+}
+.mm-acc-btn[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+.mobile-menu .mm-acc-btn[data-current] {
+  color: var(--accent);
+}
+.mm-acc-panel {
+  padding: 6px 0 14px 12px;
+  border-bottom: 1px solid var(--line);
+  animation: menu-item-in 260ms var(--ease-out);
+}
+.mm-acc-panel[hidden] {
+  display: none;
 }
 .mobile-menu a {
   font-family: var(--font-sora), sans-serif;
   color: var(--text);
   text-decoration: none;
-  animation: menu-item-in 380ms var(--ease-out) backwards;
-  animation-delay: calc(60ms + var(--i, 0) * 35ms);
 }
 .mobile-menu .mm-item {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  min-height: 48px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-.mobile-menu .mm-item small {
-  font-family: var(--font-inter), sans-serif;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--muted);
-  white-space: nowrap;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.02rem;
+  font-weight: 600;
 }
 .mm-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  animation: menu-item-in 380ms var(--ease-out) backwards;
-  animation-delay: calc(60ms + var(--i, 0) * 35ms);
+  padding: 6px 0 4px;
 }
 .mobile-menu .mm-chips a {
-  animation: none;
   font-size: 0.92rem;
   font-weight: 600;
   padding: 10px 16px;
@@ -753,37 +768,39 @@ h3 {
   border: 1px solid var(--line);
   background: #fff;
 }
-.mobile-menu .mm-pages a {
+.mm-extra {
   display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 6px;
+}
+.mobile-menu .mm-extra a {
+  display: inline-flex;
   align-items: center;
-  min-height: 48px;
-  border-bottom: 1px solid var(--line);
-  font-size: 1.05rem;
+  gap: 6px;
+  min-height: 40px;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--accent);
 }
 .mobile-menu a[aria-current="page"] {
   color: var(--accent);
 }
 .mm-actions {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: 1fr;
   gap: 10px;
   padding-top: 14px;
   border-top: 1px solid var(--line);
 }
-.mobile-menu .mm-actions a {
-  animation: none;
-}
 .mobile-menu .mm-call {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  padding: 0 18px;
-  min-height: 54px;
+  min-height: 48px;
   border: 1px solid var(--line-purple);
   border-radius: var(--radius-pill);
   background: #fff;
@@ -801,8 +818,17 @@ h3 {
   border-radius: var(--radius-pill);
   background: var(--grad);
   color: #fff;
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu .mm-acc-btn,
+  .mobile-menu .mm-pages a,
+  .mm-acc-panel,
+  .mm-acc-btn svg {
+    animation: none;
+    transition: none;
+  }
 }
 
 /* Three menus + four links fit down to ~1120px; below that, the menu
