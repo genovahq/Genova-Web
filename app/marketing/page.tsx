@@ -72,6 +72,13 @@ export default function MarketingPage() {
                 </h3>
                 <p>{s.body}</p>
                 {"credit" in s && s.credit && <p><b>{s.credit}</b></p>}
+                {"sample" in s && s.sample && (
+                  <p>
+                    <Link href={s.sample} style={{ color: "var(--accent)", fontWeight: 600, textDecoration: "none" }}>
+                      See a sample <span className="arw">→</span>
+                    </Link>
+                  </p>
+                )}
               </div>
             ))}
           </div>

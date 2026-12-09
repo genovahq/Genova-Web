@@ -137,6 +137,40 @@ export const portfolio: Project[] = [
 ];
 
 /**
+ * Video samples for the "What a shoot with us looks like" section on /work
+ * (#shoot). Shot by our own team; captions credit the person, never a client
+ * we didn't work with. Empty array hides the section.
+ */
+export type ShootVideo = {
+  slug: string;
+  /** Web-compressed MP4 under /public, e.g. "/work/dino-shoot-1.mp4". */
+  src: string;
+  /** Poster frame shown before play, e.g. "/work/dino-shoot-1.jpg". */
+  poster: string;
+  /** Accessible description of what the video shows. */
+  label: string;
+  credit: string;
+  /** Vertical (9:16) videos get a narrow card; horizontal go wide. */
+  orientation: "vertical" | "horizontal";
+  /** Intrinsic size of the compressed file, to reserve space before load. */
+  width: number;
+  height: number;
+};
+
+export const shootVideos: ShootVideo[] = [
+  {
+    slug: "dino-shoot-1",
+    src: "/work/dino-shoot-1.mp4",
+    poster: "/work/dino-shoot-1.jpg",
+    label: "Promo video for a restaurant and sports bar: guests arriving, toasting at the bar and watching the game.",
+    credit: "Shot by Dino Mondesir, Head of Content Production",
+    orientation: "horizontal",
+    width: 1280,
+    height: 720,
+  },
+];
+
+/**
  * The honest fallback: terms Genova Web sets itself. Every line here is a
  * promise about how the business operates, which is verifiable and safe to
  * publish on day one.
