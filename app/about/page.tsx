@@ -93,13 +93,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* MEET THE TEAM + HOW WE WORK */}
+      {/* MEET THE LEADERSHIP + HOW WE WORK */}
       <section className="block" id="team">
         <div className="wrap">
-          <SectionHead
-            kicker="Meet the team"
-            title="The people behind your marketing."
-          />
+          <SectionHead title="Meet the leadership." />
           <div className="team-grid">
             {team.map((m) => (
               <TeamCard key={m.slug} member={m} />

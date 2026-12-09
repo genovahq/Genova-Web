@@ -240,10 +240,9 @@ export default function HomePage() {
       <section className={`${styles.sheet} ${styles.cream}`}>
         <div className={`${styles.wrap} ${styles.teamStrip}`}>
           <div>
-            <span className={styles.kicker} data-anim="heading">The team</span>
-            <h2 className={styles.h2} data-anim="heading">The people behind your marketing.</h2>
+            <h2 className={styles.h2} data-anim="heading">Meet the leadership.</h2>
             <Link href="/about#team" className={styles.textLink}>
-              Meet the team <span aria-hidden="true">→</span>
+              About Genova <span aria-hidden="true">→</span>
             </Link>
           </div>
           <div className={styles.teamPeople}>
