@@ -458,7 +458,6 @@ export const marketingPackages: MarketingPackage[] = [
       "Budget pacing and lead rating so Google sends better leads",
       "Review requests to strengthen your ranking",
       "Monthly report",
-      "Pairs with Lead Leak Fix to answer every lead instantly",
     ],
   },
   {
