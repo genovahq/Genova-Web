@@ -17,7 +17,12 @@ import {
   leadLeakAudit,
   marketingFrom,
   usd,
+  websiteAddOnNote,
+  fullPriceLabel,
+  getMarketingPackage,
 } from "@/lib/data/plans";
+
+const leadLeakFix = getMarketingPackage("lead-leak-fix");
 import { pricingSchema, faqSchema, breadcrumbSchema } from "@/lib/schema";
 
 const [starter, growth, pro] = buildPlans;
@@ -159,10 +164,17 @@ export default function PricingPage() {
               {rushOptions.map((r, i) => (
                 <span key={r.plan}>
                   {i > 0 ? ", " : ""}
-                  {r.plan} {r.surcharge} ({r.timeline})
+                  {r.plan} {r.surcharge}
+                  {r.timeline ? ` (${r.timeline})` : ""}
                 </span>
               ))}
               .
+            </div>
+            <div className="rush">
+              <b>Add Lead Leak Fix:</b> {websiteAddOnNote}{" "}
+              <Link href="/marketing/lead-leak-fix" style={{ color: "var(--accent)" }}>
+                {leadLeakFix ? fullPriceLabel(leadLeakFix) : "See Lead Leak Fix"} <span className="arw">→</span>
+              </Link>
             </div>
             <div className="timeline-note">
               Most projects launch sooner. Timelines depend on how quickly content, photos, and
