@@ -137,6 +137,13 @@ export default function PricingPage() {
                     <b>{o.credit}</b>
                   </p>
                 )}
+                {"sample" in o && o.sample && (
+                  <p>
+                    <Link href={o.sample} style={{ color: "var(--accent)", fontWeight: 600, textDecoration: "none" }}>
+                      See a sample <span className="arw">→</span>
+                    </Link>
+                  </p>
+                )}
               </div>
             ))}
           </div>

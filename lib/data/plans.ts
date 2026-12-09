@@ -554,6 +554,7 @@ export const oneTimeServices = [
     promise: "A season of content from one shoot.",
     body:
       "A planning call, a 3-hour on-location shoot (video, photo, drone), 8 edited short-form videos and 20 to 30 edited photos sized for your website, social and ads.",
+    sample: "/work#shoot",
   },
 ];
 

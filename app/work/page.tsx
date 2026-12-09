@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { SectionHead, Crumbs, FinalCta } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
-import { caseStudies, portfolio } from "@/lib/data/proof";
+import { caseStudies, portfolio, shootVideos } from "@/lib/data/proof";
 import { breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
@@ -140,6 +140,36 @@ export default function WorkPage() {
                     </span>
                   </div>
                 </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {shootVideos.length > 0 && (
+        <section className="block" id="shoot">
+          <div className="wrap">
+            <SectionHead
+              kicker="Content"
+              title="What a shoot with us looks like."
+              lead="One on-location shoot, edited into a promo ready for ads and social. It's the kind of video a Content Day delivers."
+            />
+            <div className="shoot-grid">
+              {shootVideos.map((v) => (
+                <figure className={`shoot-card reveal ${v.orientation}`} key={v.slug}>
+                  <video
+                    controls
+                    playsInline
+                    preload="none"
+                    poster={v.poster}
+                    width={v.width}
+                    height={v.height}
+                    aria-label={v.label}
+                  >
+                    <source src={v.src} type="video/mp4" />
+                  </video>
+                  <figcaption>{v.credit}</figcaption>
+                </figure>
               ))}
             </div>
           </div>

@@ -1111,6 +1111,38 @@ a.svc:hover .more .arw {
   grid-template-columns: minmax(0, 640px);
   justify-content: center;
 }
+/* Shoot videos on /work (#shoot) */
+.shoot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 36px;
+}
+.shoot-card {
+  margin: 0;
+  width: 100%;
+  background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg) 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.shoot-card.vertical {
+  max-width: 380px;
+}
+.shoot-card.horizontal {
+  max-width: none;
+}
+.shoot-card video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--night);
+}
+.shoot-card figcaption {
+  padding: 14px 18px 16px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
 .work-card {
   display: block;
   text-decoration: none;
