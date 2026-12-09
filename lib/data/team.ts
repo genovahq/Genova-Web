@@ -28,10 +28,10 @@ export const team: TeamMember[] = [
   },
   {
     slug: "dino",
-    name: "Dino Mondesi",
+    name: "Dino Mondesir",
     title: "Head of Content Production",
     photo: "/team/dino.webp",
-    alt: "Dino Mondesi, Head of Content Production at Genova Web",
+    alt: "Dino Mondesir, Head of Content Production at Genova Web",
   },
 ];
 
