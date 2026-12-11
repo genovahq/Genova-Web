@@ -19,7 +19,19 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        ],
+      },
+      // Every route except /studio: only this site may frame it.
+      {
+        source: "/((?!studio(?:/|$)).*)",
+        headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }],
+      },
+      // /studio: framable by this site (Presentation) and the Sanity Dashboard.
+      // X-Frame-Options would block the Dashboard, so CSP frame-ancestors is used instead.
+      {
+        source: "/studio/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self' https://www.sanity.io" },
         ],
       },
     ];
