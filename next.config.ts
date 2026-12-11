@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 
+// Next.js draft-mode cookie, present only after the Studio turns on a preview.
+const DRAFT_COOKIE = "__prerender_bypass";
+const STUDIO_FRAME_ANCESTORS = "frame-ancestors 'self' https://www.sanity.io";
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -21,18 +25,25 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
-      // Every route except /studio: only this site may frame it.
+      // Public visitors, every route except /studio and the draft-mode switches:
+      // only this site may frame it.
       {
-        source: "/((?!studio(?:/|$)).*)",
+        source: "/((?!studio(?:/|$)|api/draft-mode(?:/|$)).*)",
+        missing: [{ type: "cookie", key: DRAFT_COOKIE }],
         headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }],
       },
-      // /studio: framable by this site (Presentation) and the Sanity Dashboard.
-      // X-Frame-Options would block the Dashboard, so CSP frame-ancestors is used instead.
+      // Studio previews (draft-mode cookie set by /api/draft-mode/enable): the page
+      // sits inside the Studio, which may itself sit inside the Sanity Dashboard,
+      // so allow both. X-Frame-Options can't list sanity.io, so CSP is used.
       {
-        source: "/studio/:path*",
-        headers: [
-          { key: "Content-Security-Policy", value: "frame-ancestors 'self' https://www.sanity.io" },
-        ],
+        source: "/((?!studio(?:/|$)|api/draft-mode(?:/|$)).*)",
+        has: [{ type: "cookie", key: DRAFT_COOKIE }],
+        headers: [{ key: "Content-Security-Policy", value: STUDIO_FRAME_ANCESTORS }],
+      },
+      // /studio and the draft-mode switches: framable by this site and the Sanity Dashboard.
+      {
+        source: "/:path(studio|studio/.*|api/draft-mode/.*)",
+        headers: [{ key: "Content-Security-Policy", value: STUDIO_FRAME_ANCESTORS }],
       },
     ];
   },
