@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { alternativeComparison, type ComparisonRow } from "@/lib/data/plans";
-import { testimonials } from "@/lib/data/proof";
+import { getContent } from "@/sanity/fetch";
 import Stars from "./Stars";
 
 /*
@@ -32,7 +32,8 @@ function MobileRows({ rows }: { rows: ComparisonRow[] }) {
   );
 }
 
-export default function Comparison() {
+export default async function Comparison() {
+  const { testimonials } = await getContent("proof");
   const review = testimonials.find((t) => t.quote.includes(PULL));
 
   return (

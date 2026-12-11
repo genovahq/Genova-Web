@@ -1,4 +1,3 @@
-import { buildPlans } from "./plans";
 /**
  * PROOF / SOCIAL PROOF
  * ---------------------------------------------------------------------------
@@ -216,5 +215,5 @@ export const specs = [
   { value: "5 days", label: "Fastest launch (business days)" },
   { value: "24 hr", label: "Reply to every inquiry" },
   { value: "50/50", label: "Payment split" },
-  { value: buildPlans[0].priceLabel, label: "Website builds from" },
+  { value: "{buildFrom}", label: "Website builds from" },
 ];

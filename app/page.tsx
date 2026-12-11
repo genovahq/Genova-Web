@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import {
   buildPlans,
@@ -10,13 +11,12 @@ import {
   fullPriceLabel,
   getMarketingPackage,
 } from "@/lib/data/plans";
-import { commitments, portfolio } from "@/lib/data/proof";
+import { getContent } from "@/sanity/fetch";
 import { site } from "@/lib/site";
 import { ServicesScroll, type ServicePanel } from "@/components/home/HomeClient";
 import { BrowserFrame, LeadAlertMock, CareMock } from "@/components/home/Frames";
 import Reviews from "@/components/home/Reviews";
 import { TeamCard } from "@/components/Team";
-import { team } from "@/lib/data/team";
 import CardScroller from "@/components/CardScroller";
 import AdDashboard from "@/components/AdDashboard";
 import styles from "@/components/home/home.module.css";
@@ -29,126 +29,85 @@ export const metadata: Metadata = {
 };
 
 const domain = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-const work = portfolio;
-// The "What you get" section showcases S&S Equipment Solutions.
-const showcase = work.find((p) => p.slug === "ss-equipment-solutions") ?? work[0];
 const starter = buildPlans[0];
-
-const madeFor = work.find((p) => p.slug === "showroom-shine") ?? work[0];
 const hosting = carePlans[0];
-const leadLeak = getMarketingPackage("lead-leak-fix")!;
 const care = carePlans[1];
-
-/*
- * Websites, framed as "get seen": custom-built sites that make a business look
- * established. No claim here that a website on its own brings in leads.
- */
-const panels: ServicePanel[] = [
-  {
-    id: "website",
-    name: "Website Design",
-    kicker: "Custom-built, never a template",
-    price: `From ${starter.priceLabel}`,
-    body: "Designed and coded from scratch around your business, your brand and your customers. No templates, no page builders, no theme with your logo swapped in. Fast, professional and built to make a strong first impression.",
-    points: ["Custom design and code", "Mobile-first and fast", "Live in as little as 5 business days"],
-    href: "/services/website-design",
-    visual: madeFor ? (
-      <BrowserFrame src={madeFor.image} alt={madeFor.alt} domain={domain(madeFor.url)} />
-    ) : null,
-  },
-  {
-    id: "stores",
-    name: "Online Stores",
-    kicker: "Custom-coded on Shopify",
-    price: `From ${storePlans[0].priceLabel}`,
-    body: "A store designed around your brand, not a theme everyone else is using. Secure checkout, shipping and tax set up, and a catalog that's easy to run.",
-    points: ["Custom-coded Shopify theme", "Cards, Apple Pay & Google Pay", "Product SEO built in"],
-    href: "/services/online-stores",
-    visual: showcase ? (
-      <BrowserFrame src={showcase.image} alt={showcase.alt} domain={domain(showcase.url)} />
-    ) : null,
-  },
-  {
-    id: "leads",
-    name: "Lead Leak Fix add-on",
-    kicker: "Add to any build",
-    price: fullPriceLabel(leadLeak),
-    body: "Instant text and email replies to every lead, missed-call text-back, online booking and follow-ups, so the people who find your site get answered right away.",
-    points: ["Instant replies, day or night", "Missed-call text-back", "Booking link and follow-ups"],
-    href: "/marketing/lead-leak-fix",
-    visual: <LeadAlertMock />,
-  },
-  {
-    id: "care",
-    name: "Care Plans",
-    kicker: "After launch",
-    price: `Hosting ${hosting.priceLabel}/mo · Care ${care.priceLabel}/mo`,
-    body: "Hosting, backups, security and monitoring handled, plus unlimited content edits on Genova Care. Month to month, cancel any time.",
-    points: ["Managed hosting & backups", "Site monitoring", "Unlimited content edits"],
-    href: "/services/care-plans",
-    visual: <CareMock />,
-  },
-];
+const leadLeak = getMarketingPackage("lead-leak-fix")!;
 
 /** Homepage marketing cards: name, promise, "from" price. No bullet lists. Found stays off. */
 const homeMarketing = marketingPackages.filter((p) => p.onHomepage);
 
-const steps = [
-  { n: "01", t: "Quick intake", b: "A short 10-question form. Ten minutes of your time gives us everything we need to design your site." },
-  { n: "02", t: "We build", b: "You run your business. We design, write and code your site from scratch around your brand. No templates." },
-  { n: "03", t: "You review", b: "We send a preview link. You tell us what to change. We make it exactly right." },
-  { n: "04", t: "Go live", b: "We launch your site. You own all of it: the site, the code and the domain." },
-];
+export default async function HomePage() {
+  const [c, proof, teamDoc] = await Promise.all([
+    getContent("homePage"),
+    getContent("proof"),
+    getContent("team"),
+  ]);
+  const work = proof.portfolio;
+  const team = teamDoc.team;
+  const commitments = proof.commitments;
+  // The "What you get" section showcases S&S Equipment Solutions.
+  const showcase = work.find((p) => p.slug === "ss-equipment-solutions") ?? work[0];
+  const madeFor = work.find((p) => p.slug === "showroom-shine") ?? work[0];
 
-const faq = [
-  {
-    q: "Who pays for the ads?",
-    a: "You do, directly to Google or Meta, on your own card. We never mark up ad spend, and you own your ad accounts, landing pages and data.",
-  },
-  {
-    q: "Is there a contract on marketing?",
-    a: "Marketing packages have a 3-month minimum (6 on Found), then they go month to month.",
-  },
-  {
-    q: "What does a website build include?",
-    a: "Custom design, copywriting, build and launch. No templates, no setup fee, no launch charge. Want every lead answered instantly? Add Lead Leak Fix.",
-  },
-  {
-    q: "Do I have to take a care plan with my website?",
-    a: `No. Every website plan is a one-time build. Hosting on its own is ${hosting.priceLabel}/mo; Genova Care at ${care.priceLabel}/mo adds monitoring, unlimited edits and a quarterly check-in.`,
-  },
-  {
-    q: "Who owns the website when it's done?",
-    a: "You do: the site, the code, the content, and the domain. Nothing is held back as leverage.",
-  },
-];
+  /*
+   * Websites, framed as "get seen": custom-built sites that make a business look
+   * established. No claim here that a website on its own brings in leads.
+   * Words come from Sanity; prices, links and visuals stay in code.
+   */
+  const panelExtras: Record<string, Pick<ServicePanel, "price" | "href" | "visual">> = {
+    website: {
+      price: `From ${starter.priceLabel}`,
+      href: "/services/website-design",
+      visual: madeFor ? (
+        <BrowserFrame src={madeFor.image} alt={madeFor.alt} domain={domain(madeFor.url)} />
+      ) : null,
+    },
+    stores: {
+      price: `From ${storePlans[0].priceLabel}`,
+      href: "/services/online-stores",
+      visual: showcase ? (
+        <BrowserFrame src={showcase.image} alt={showcase.alt} domain={domain(showcase.url)} />
+      ) : null,
+    },
+    leads: { price: fullPriceLabel(leadLeak), href: "/marketing/lead-leak-fix", visual: <LeadAlertMock /> },
+    care: {
+      price: `Hosting ${hosting.priceLabel}/mo · Care ${care.priceLabel}/mo`,
+      href: "/services/care-plans",
+      visual: <CareMock />,
+    },
+  };
+  const panels: ServicePanel[] = c.websites.panels
+    .filter((p) => panelExtras[p.slug])
+    .map((p) => ({
+      id: p.slug,
+      name: p.name,
+      kicker: p.kicker,
+      body: p.body,
+      points: p.points,
+      ...panelExtras[p.slug],
+    }));
 
-export default function HomePage() {
   return (
     <div className={styles.root}>
       {/* ---------- HERO (light): the brand line ---------- */}
       <section className={styles.hero}>
         <HeroGlow />
-        <span className={styles.eyebrow}>
-          Marketing for service businesses · Orlando-based, serving all of {site.regionName}
-        </span>
+        <span className={styles.eyebrow}>{c.hero.eyebrow}</span>
         <HeroHeadline
           className={styles.heroTitle}
           accentClassName={styles.gradText}
-          lead="Get found. Get seen."
-          accent="Get booked."
+          lead={c.hero.titleLead}
+          accent={c.hero.titleAccent}
         />
         <div className={styles.heroRow}>
-          <p className={styles.heroSub}>
-            Marketing for {site.regionName} service businesses: ads, Google and instant follow-up on
-            every lead, run by one team in {site.city}.
-          </p>
+          <p className={styles.heroSub}>{c.hero.sub}</p>
           <div className={styles.heroActions}>
             <Link href={`/contact?plan=${leadLeakAudit.slug}`} className={styles.btnGrad}>
               {leadLeakAudit.cta} <span aria-hidden="true">→</span>
             </Link>
             <Link href="/pricing" className={styles.btnLine}>
-              See pricing
+              {c.hero.secondaryCta}
             </Link>
           </div>
         </div>
@@ -159,8 +118,11 @@ export default function HomePage() {
         <div className={styles.marqueeTrack}>
           {[0, 1].map((k) => (
             <span key={k}>
-              GET FOUND <i>✦</i> GET SEEN <i>✦</i> GET BOOKED <i>✦</i> GOOGLE ADS <i>✦</i> META ADS{" "}
-              <i>✦</i> INSTANT FOLLOW-UP <i>✦</i> REVIEWS <i>✦</i> CUSTOM WEBSITES <i>✦</i>{" "}
+              {c.marquee.map((word, i) => (
+                <Fragment key={i}>
+                  {word} <i>✦</i>{" "}
+                </Fragment>
+              ))}
             </span>
           ))}
         </div>
@@ -169,9 +131,9 @@ export default function HomePage() {
       {/* ---------- MARKETING: "Get booked" (light) ---------- */}
       <section className={`${styles.sheet} ${styles.light}`} id="marketing">
         <div className={styles.wrap}>
-          <span className={styles.kicker} data-anim="heading">Get booked</span>
+          <span className={styles.kicker} data-anim="heading">{c.marketing.kicker}</span>
           <h2 className={styles.h2} data-anim="heading">
-            More customers, from the channels they already use.
+            {c.marketing.title}
           </h2>
           <CardScroller label="Marketing packages" className={styles.mktGrid}>
             {homeMarketing.map((p) => (
@@ -183,7 +145,7 @@ export default function HomePage() {
                 </span>
                 <p>{p.promise}</p>
                 <span className={styles.textLink}>
-                  See what&rsquo;s included <span aria-hidden="true">→</span>
+                  {c.marketing.cardLink} <span aria-hidden="true">→</span>
                 </span>
               </Link>
             ))}
@@ -191,7 +153,7 @@ export default function HomePage() {
 
           <div className={styles.auditBand} data-anim="card">
             <div>
-              <span className={styles.kickerLight}>Free</span>
+              <span className={styles.kickerLight}>{c.marketing.auditKicker}</span>
               <h3>{leadLeakAudit.name}</h3>
               <p>{leadLeakAudit.body}</p>
             </div>
@@ -202,10 +164,10 @@ export default function HomePage() {
 
           <div className={styles.textLinks}>
             <Link href="/marketing" className={styles.textLink}>
-              All marketing packages <span aria-hidden="true">→</span>
+              {c.marketing.allLink} <span aria-hidden="true">→</span>
             </Link>
             <Link href="/pricing#marketing" className={styles.textLink}>
-              Marketing pricing and fine print <span aria-hidden="true">→</span>
+              {c.marketing.pricingLink} <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -214,8 +176,8 @@ export default function HomePage() {
       {/* ---------- REAL WORK (cream, rounded top) ---------- */}
       <section className={`${styles.sheet} ${styles.cream}`}>
         <div className={styles.wrap}>
-          <span className={styles.kicker} data-anim="heading">Live right now</span>
-          <h2 className={styles.h2} data-anim="heading">Real businesses. Real sites.</h2>
+          <span className={styles.kicker} data-anim="heading">{c.work.kicker}</span>
+          <h2 className={styles.h2} data-anim="heading">{c.work.title}</h2>
           <div className={styles.workGrid}>
             {work.map((p) => (
               <a key={p.slug} href={p.url} target="_blank" rel="noopener" className={styles.workItem}>
@@ -228,21 +190,21 @@ export default function HomePage() {
             ))}
           </div>
           <Link href="/work" className={styles.textLink}>
-            See all our work <span aria-hidden="true">→</span>
+            {c.work.link} <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
 
       {/* ---------- REVIEWS + CREDIBILITY (light) ---------- */}
-      <Reviews />
+      <Reviews testimonials={proof.testimonials} portfolio={work} />
 
       {/* ---------- THE TEAM (cream): short strip, full version on /about#team ---------- */}
       <section className={`${styles.sheet} ${styles.cream}`}>
         <div className={`${styles.wrap} ${styles.teamStrip}`}>
           <div>
-            <h2 className={styles.h2} data-anim="heading">Meet the leadership.</h2>
+            <h2 className={styles.h2} data-anim="heading">{c.team.title}</h2>
             <Link href="/about#team" className={styles.textLink}>
-              About Genova <span aria-hidden="true">→</span>
+              {c.team.link} <span aria-hidden="true">→</span>
             </Link>
           </div>
           <div className={styles.teamPeople}>
@@ -256,15 +218,12 @@ export default function HomePage() {
       {/* ---------- SERVICES, SCROLL-SYNCED (dark) ---------- */}
       <section className={`${styles.sheet} ${styles.dark}`} id="websites">
         <div className={styles.wrap}>
-          <span className={styles.kickerLight} data-anim="heading">Get seen</span>
+          <span className={styles.kickerLight} data-anim="heading">{c.websites.kicker}</span>
           <h2 className={`${styles.h2} ${styles.onDark}`} data-anim="heading">
-            A website that makes you look{" "}
-            <span className={styles.gradText}>as good as your work.</span>
+            {c.websites.titleLead}{" "}
+            <span className={styles.gradText}>{c.websites.titleAccent}</span>
           </h2>
-          <p className={styles.sectionLeadDark}>
-            Every site is custom made: designed and coded from scratch for your business, never a
-            template. Professional, fast and built to make a strong first impression.
-          </p>
+          <p className={styles.sectionLeadDark}>{c.websites.lead}</p>
           <ServicesScroll panels={panels} />
         </div>
       </section>
@@ -272,7 +231,7 @@ export default function HomePage() {
       {/* ---------- WHY GENOVA (gradient band) ---------- */}
       <section className={`${styles.sheet} ${styles.grad}`}>
         <div className={styles.wrap}>
-          <h2 className={`${styles.h2} ${styles.onDark}`} data-anim="heading">Promises we can actually keep.</h2>
+          <h2 className={`${styles.h2} ${styles.onDark}`} data-anim="heading">{c.why.title}</h2>
           <div className={styles.whyGrid}>
             {commitments.map((c) => (
               <div key={c.title} className={styles.why}>
@@ -287,10 +246,10 @@ export default function HomePage() {
       {/* ---------- PROCESS (light) ---------- */}
       <section className={`${styles.sheet} ${styles.light}`}>
         <div className={styles.wrap}>
-          <span className={styles.kicker} data-anim="heading">How a website build works</span>
-          <h2 className={styles.h2} data-anim="heading">From first call to a custom site, in as little as 5 business days.</h2>
+          <span className={styles.kicker} data-anim="heading">{c.process.kicker}</span>
+          <h2 className={styles.h2} data-anim="heading">{c.process.title}</h2>
           <div className={styles.steps}>
-            {steps.map((s) => (
+            {c.process.steps.map((s) => (
               <div className={styles.step} key={s.n}>
                 <span className={styles.stepNum}>{s.n}</span>
                 <h3>{s.t}</h3>
@@ -304,8 +263,8 @@ export default function HomePage() {
       {/* ---------- PRICING (cream) ---------- */}
       <section className={`${styles.sheet} ${styles.cream}`}>
         <div className={styles.wrap}>
-          <span className={styles.kicker} data-anim="heading">Website packages</span>
-          <h2 className={styles.h2} data-anim="heading">Custom websites, published prices.</h2>
+          <span className={styles.kicker} data-anim="heading">{c.pricing.kicker}</span>
+          <h2 className={styles.h2} data-anim="heading">{c.pricing.title}</h2>
           <div className={styles.priceGrid}>
             {buildPlans.map((p) => (
               <div
@@ -331,10 +290,10 @@ export default function HomePage() {
           </div>
           <div className={styles.textLinks}>
             <Link href="/pricing" className={styles.textLink}>
-              Compare website features, care plans and rush delivery <span aria-hidden="true">→</span>
+              {c.pricing.compareLink} <span aria-hidden="true">→</span>
             </Link>
             <Link href="/pricing#alternatives" className={styles.textLink}>
-              See how we compare to DIY builders and agencies <span aria-hidden="true">→</span>
+              {c.pricing.alternativesLink} <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -343,9 +302,9 @@ export default function HomePage() {
       {/* ---------- FAQ (cream) ---------- */}
       <section className={`${styles.sheet} ${styles.cream}`}>
         <div className={`${styles.wrap} ${styles.faqWrap}`}>
-          <h2 className={styles.h2} data-anim="heading">Questions, answered straight.</h2>
+          <h2 className={styles.h2} data-anim="heading">{c.faq.title}</h2>
           <div className={styles.faq}>
-            {faq.map((f) => (
+            {c.faq.items.map((f) => (
               <details key={f.q} name="home-faq">
                 <summary>
                   {f.q}
@@ -362,19 +321,16 @@ export default function HomePage() {
       <section className={`${styles.sheet} ${styles.dark} ${styles.final}`}>
         <div className={styles.wrap}>
           <h2 className={styles.finalTitle} data-anim="heading">
-            Get found. Get seen.{" "}
-            <span className={styles.gradText}>Get booked.</span>
+            {c.final.titleLead}{" "}
+            <span className={styles.gradText}>{c.final.titleAccent}</span>
           </h2>
-          <p className={styles.finalSub}>
-            Find out where your leads are slipping through. The audit is free and takes us about 15
-            minutes. Orlando-based, serving all of {site.regionName}.
-          </p>
+          <p className={styles.finalSub}>{c.final.sub}</p>
           <div className={styles.heroActions}>
             <Link href={`/contact?plan=${leadLeakAudit.slug}`} className={styles.btnGrad}>
               {leadLeakAudit.cta} <span aria-hidden="true">→</span>
             </Link>
             <a href={site.phoneHref} className={styles.btnGhostDark}>
-              Call {site.phone}
+              {c.final.callPrefix} {site.phone}
             </a>
           </div>
         </div>

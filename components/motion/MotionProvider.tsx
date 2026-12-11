@@ -76,6 +76,8 @@ export default function MotionProvider() {
         const restores: (() => void)[] = [];
         counts.forEach((el) => {
           const original = el.textContent ?? "";
+          // Sanity preview: keep its invisible edit markers intact.
+          if (/[\u200B-\u200D\uFEFF]/.test(original)) return;
           const m = original.match(/^(\D*)(\d+)([\s\S]*)$/);
           if (!m) return;
           const [, pre, num, post] = m;
