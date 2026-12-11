@@ -84,7 +84,7 @@ function fieldFor(key: string, value: Json, path: string, omit: Set<string>, req
     const f: Field = { ...base, type: long ? "text" : "string" };
     if (long) f.rows = value.length > 240 ? 5 : 3;
     if (/\{\w+\}/.test(value)) {
-      f.description = "Words in {braces} are filled in automatically with the current price. Keep them as they are.";
+      f.description = "Words in {braces} are filled in automatically (prices, phone, email, city). Keep them as they are.";
     }
     return f;
   }
