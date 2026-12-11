@@ -4,20 +4,22 @@ import { notFound } from "next/navigation";
 import { SectionHead, Crumbs, FinalCta } from "@/components/ui";
 import PricingTiers from "@/components/PricingTiers";
 import JsonLd from "@/components/JsonLd";
-import { industries, getIndustry } from "@/lib/data/industries";
+import { getContent, getContentClean, getPublishedContent } from "@/sanity/fetch";
 import { buildPlans } from "@/lib/data/plans";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const { industries } = await getPublishedContent("industries");
   return industries.map((i) => ({ slug: i.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const industry = getIndustry(slug);
+  const { industries } = await getContentClean("industries");
+  const industry = industries.find((i) => i.slug === slug);
   if (!industry) return {};
   return {
     title: { absolute: `${industry.metaTitle} | ${site.name}` },
@@ -33,7 +35,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function IndustryPage({ params }: Params) {
   const { slug } = await params;
-  const industry = getIndustry(slug);
+  const { industries } = await getContent("industries");
+  const industry = industries.find((i) => i.slug === slug);
   if (!industry) notFound();
 
   const plan = buildPlans.find((p) => p.slug === industry.recommendedPlan) ?? buildPlans[1];

@@ -19,6 +19,7 @@ import {
   usd,
 } from "@/lib/data/plans";
 import { pricingSchema, faqSchema, breadcrumbSchema } from "@/lib/schema";
+import { getContent, getContentClean } from "@/sanity/fetch";
 
 const [starter, growth, pro] = buildPlans;
 const planHeads = buildPlans.map((p) => `${p.name} · ${p.priceLabel}`);
@@ -33,23 +34,6 @@ export const metadata: Metadata = {
     url: "/pricing",
   },
 };
-
-/* Kept short on purpose: the five questions people actually ask. */
-const faq = [
-  ...marketingFinePrint,
-  {
-    q: "What does a website include?",
-    a: "Custom design, copy, build and launch, never a template. 50% up front, 50% once you've approved the finished site. No setup or launch fees.",
-  },
-  {
-    q: "Do I need a care plan?",
-    a: `No. Hosting is ${carePlans[0].priceLabel}/mo on its own. Genova Care at ${carePlans[1].priceLabel}/mo adds monitoring, unlimited edits and a quarterly check-in. Both are month to month.`,
-  },
-  {
-    q: "Who owns the website?",
-    a: "You do: the site, the code, the content and the domain.",
-  },
-];
 
 function Cell({ value }: { value: boolean | string }) {
   if (value === true)
@@ -67,11 +51,15 @@ function Cell({ value }: { value: boolean | string }) {
   return <>{value}</>;
 }
 
-export default function PricingPage() {
+export default async function PricingPage() {
+  const [c, clean] = await Promise.all([getContent("pricingPage"), getContentClean("pricingPage")]);
+  /* Kept short on purpose: the questions people actually ask. */
+  const faq = [...marketingFinePrint, ...c.faq.websiteItems];
+  const faqForSchema = [...marketingFinePrint, ...clean.faq.websiteItems];
   return (
     <>
       <JsonLd data={pricingSchema()} id="schema-pricing" />
-      <JsonLd data={faqSchema(faq)} id="schema-pricing-faq" />
+      <JsonLd data={faqSchema(faqForSchema)} id="schema-pricing-faq" />
       <JsonLd
         data={breadcrumbSchema([{ name: "Pricing", path: "/pricing" }])}
         id="schema-pricing-crumbs"
@@ -81,21 +69,18 @@ export default function PricingPage() {
         <div className="hero-ring" aria-hidden="true" />
         <div className="wrap">
           <Crumbs items={[{ name: "Pricing", path: "/pricing" }]} />
-          <span className="eyebrow">Pricing</span>
+          <span className="eyebrow">{c.hero.eyebrow}</span>
           <h1>
-            <span className="chrome">Clear prices. </span>
-            <span className="chrome-purple">No surprises on the invoice.</span>
+            <span className="chrome">{c.hero.titleLead}</span>
+            <span className="chrome-purple">{c.hero.titleAccent}</span>
           </h1>
-          <p className="sub">
-            Marketing packages billed monthly, with ad spend paid straight to Google or Meta and
-            never marked up. Custom websites as a one-time build, 50% up front and 50% on delivery.
-          </p>
+          <p className="sub">{c.hero.sub}</p>
           <div className="actions">
             <Link href="#marketing" className="btn-primary">
-              Marketing packages
+              {c.hero.cta}
             </Link>
             <Link href="#packages" className="btn-ghost">
-              Website packages <span className="arw">→</span>
+              {c.hero.secondaryCta} <span className="arw">→</span>
             </Link>
           </div>
         </div>
@@ -105,14 +90,14 @@ export default function PricingPage() {
       <section className="block" id="marketing">
         <div className="wrap">
           <SectionHead
-            kicker="Get booked"
-            title="Marketing packages."
-            lead="Booked Meta and Booked Google are the same price; on the strategy call we recommend the platform that fits your business. Ad spend is paid directly to Google or Meta, never marked up."
+            kicker={c.marketing.kicker}
+            title={c.marketing.title}
+            lead={c.marketing.lead}
           />
           <MarketingTiers packages={marketingPackages} />
           <div className="pricing-notes reveal">
             <div className="rush">
-              <b>Not sure where leads are slipping?</b> {leadLeakAudit.body}{" "}
+              <b>{c.marketing.auditLead}</b> {leadLeakAudit.body}{" "}
               <Link href={`/contact?plan=${leadLeakAudit.slug}`} style={{ color: "var(--accent)" }}>
                 {leadLeakAudit.cta} <span className="arw">→</span>
               </Link>
@@ -124,7 +109,7 @@ export default function PricingPage() {
       {/* ONE-TIME SERVICES */}
       <section className="block block-tight band-cream" id="one-time">
         <div className="wrap">
-          <SectionHead kicker="One-time" title="Start with a single project." />
+          <SectionHead kicker={c.oneTime.kicker} title={c.oneTime.title} />
           <div className="one-time">
             {oneTimeServices.map((o) => (
               <div className="svc reveal" key={o.slug} id={o.slug}>
@@ -140,7 +125,7 @@ export default function PricingPage() {
                 {"sample" in o && o.sample && (
                   <p>
                     <Link href={o.sample} style={{ color: "var(--accent)", fontWeight: 600, textDecoration: "none" }}>
-                      See a sample <span className="arw">→</span>
+                      {c.oneTime.sampleLink} <span className="arw">→</span>
                     </Link>
                   </p>
                 )}
@@ -154,15 +139,15 @@ export default function PricingPage() {
       <section className="block" id="packages">
         <div className="wrap">
           <SectionHead
-            kicker="Get seen"
-            title="Custom websites."
-            lead="Every site is custom made: designed and coded from scratch for your business, never a template. Every plan is a complete, finished website; the difference is how much ground it covers."
+            kicker={c.websites.kicker}
+            title={c.websites.title}
+            lead={c.websites.lead}
           />
           <PricingTiers plans={buildPlans} />
 
           <div className="pricing-notes reveal">
             <div className="rush">
-              <b>Need it sooner?</b> Rush delivery available:{" "}
+              <b>{c.websites.rushLead}</b> {c.websites.rushPrefix}{" "}
               {rushOptions.map((r, i) => (
                 <span key={r.plan}>
                   {i > 0 ? ", " : ""}
@@ -171,10 +156,7 @@ export default function PricingPage() {
               ))}
               .
             </div>
-            <div className="timeline-note">
-              Most projects launch sooner. Timelines depend on how quickly content, photos, and
-              feedback are provided.
-            </div>
+            <div className="timeline-note">{c.websites.timelineNote}</div>
           </div>
         </div>
       </section>
@@ -183,9 +165,9 @@ export default function PricingPage() {
       <section className="block" id="compare">
         <div className="wrap">
           <SectionHead
-            kicker="Line by line"
-            title="Exactly what's in each website plan."
-            lead="No asterisks. If it's in the table, it's in the price."
+            kicker={c.compare.kicker}
+            title={c.compare.title}
+            lead={c.compare.lead}
           />
           <div className="table-scroll reveal">
             <table className="cmp">
@@ -237,14 +219,11 @@ export default function PricingPage() {
         <div className="wrap">
           <div className="calc-teaser reveal">
             <div>
-              <span className="kicker">Work out the maths</span>
-              <h2>What is one extra customer a month worth to you?</h2>
-              <p>
-                Enter your average job value and close rate, and see what a few extra booked jobs
-                are worth per year. Your numbers, no assumptions from us.
-              </p>
+              <span className="kicker">{c.calculator.kicker}</span>
+              <h2>{c.calculator.title}</h2>
+              <p>{c.calculator.body}</p>
               <Link href="/roi-calculator" className="btn-primary">
-                Open the ROI calculator
+                {c.calculator.cta}
               </Link>
             </div>
             <div className="calc-teaser-art" aria-hidden="true">
@@ -264,15 +243,12 @@ export default function PricingPage() {
       <section className="block" id="care">
         <div className="wrap">
           <SectionHead
-            kicker="Ongoing care"
-            title="Launch is day one. Staying online is every day after."
-            lead="Optional, month to month, cancel any time. You own the website either way."
+            kicker={c.care.kicker}
+            title={c.care.title}
+            lead={c.care.lead}
           />
           <PricingTiers plans={carePlans} className="care-tiers" />
-          <p className="care-note reveal">
-            You keep the website no matter what. Both are month to month, no contract. If
-            we&rsquo;re not earning it, you leave and take everything with you.
-          </p>
+          <p className="care-note reveal">{c.care.note}</p>
         </div>
       </section>
 
@@ -280,9 +256,9 @@ export default function PricingPage() {
       <section className="block band-cream" id="alternatives">
         <div className="wrap">
           <SectionHead
-            kicker="The alternatives"
-            title="Websites: build it yourself, hire an agency, or Genova Web."
-            lead="If you have time and patience but no budget, a DIY builder is a reasonable start. If you need enterprise systems, hire an agency. Here's where we actually fit."
+            kicker={c.alternatives.kicker}
+            title={c.alternatives.title}
+            lead={c.alternatives.lead}
           />
           <Comparison />
         </div>
@@ -291,7 +267,7 @@ export default function PricingPage() {
       {/* FAQ */}
       <section className="block" id="faq">
         <div className="wrap">
-          <SectionHead kicker="Questions" title="Pricing questions, answered straight." />
+          <SectionHead kicker={c.faq.kicker} title={c.faq.title} />
           <FaqList items={faq} />
         </div>
       </section>
@@ -299,14 +275,14 @@ export default function PricingPage() {
       <FinalCta
         title={
           <>
-            <span className="chrome">Know what it costs. </span>
-            <span className="chrome-purple">Now find out what it&rsquo;s worth.</span>
+            <span className="chrome">{c.final.titleLead}</span>
+            <span className="chrome-purple">{c.final.titleAccent}</span>
           </>
         }
-        sub="Tell us about your business and we'll come back within 24 hours with a straight quote and an honest recommendation on what you actually need."
+        sub={c.final.sub}
         cta={leadLeakAudit.cta}
         href={`/contact?plan=${leadLeakAudit.slug}`}
-        secondary={{ label: "Get a quote", href: "/contact" }}
+        secondary={{ label: c.final.secondaryLabel, href: "/contact" }}
       />
     </>
   );

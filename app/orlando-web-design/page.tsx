@@ -3,9 +3,8 @@ import Link from "next/link";
 import { SectionHead, Crumbs, FaqList, FinalCta, SpecStrip } from "@/components/ui";
 import PricingTiers from "@/components/PricingTiers";
 import JsonLd from "@/components/JsonLd";
-import { buildPlans, buildRange, agencyBuildRange } from "@/lib/data/plans";
-import { industries } from "@/lib/data/industries";
-import { specs } from "@/lib/data/proof";
+import { buildPlans } from "@/lib/data/plans";
+import { getContent, getContentClean } from "@/sanity/fetch";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
@@ -18,43 +17,27 @@ import { site } from "@/lib/site";
  * neighbourhood case studies. Add those only when they're real.
  */
 
-export const metadata: Metadata = {
-  title: { absolute: "Orlando Web Design | Custom Websites | Genova Web" },
-  description:
-    `Custom web design in Orlando, FL for service businesses: designed and coded from scratch, never a template. Live in as little as 5 business days, from ${buildPlans[0].priceLabel}.`,
-  alternates: { canonical: "/orlando-web-design" },
-  openGraph: {
-    title: "Orlando Web Design | Genova Web",
-    description:
-      "Custom websites for Orlando service businesses: professional, fast and built to look established.",
-    url: "/orlando-web-design",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getContentClean("orlandoPage");
+  return {
+    title: { absolute: seo.title },
+    description: seo.description,
+    alternates: { canonical: "/orlando-web-design" },
+    openGraph: {
+      title: "Orlando Web Design | Genova Web",
+      description: seo.ogDescription,
+      url: "/orlando-web-design",
+    },
+  };
+}
 
-const faq = [
-  {
-    q: "Do you only work with Orlando businesses?",
-    a: `We're based in ${site.city} and most of our work is Central Florida, but the work is done remotely, so we can build for a business anywhere in ${site.regionName} or the US. Local just means we understand the market you're competing in.`,
-  },
-  {
-    q: "Can we meet in person?",
-    a: "Everything from intake to launch runs over email, phone, and a shared preview link. That's how most websites launch in 1 to 3 weeks and the price stays where it is. If a call would help, we'll set one up.",
-  },
-  {
-    q: "How do I rank in the Orlando map pack?",
-    a: "Three things move it most: a properly claimed and categorized Google Business Profile, a website that clearly states what you do and where, and consistent business details everywhere they appear. We handle all three from the Growth plan up.",
-  },
-  {
-    q: "Which areas around Orlando do you cover?",
-    a: `We build service-area pages for wherever you actually work, commonly ${site.serviceAreas.slice(1, 6).join(", ")}, and the rest of Central Florida.`,
-  },
-  {
-    q: "How much does a website cost in Orlando?",
-    a: `Our custom website packages run ${buildRange} as a one-time build, split 50% up front and 50% on delivery. Local agencies typically quote ${agencyBuildRange} for comparable scope with a longer timeline.`,
-  },
-];
-
-export default function OrlandoPage() {
+export default async function OrlandoPage() {
+  const [c, clean, { industries }, { specs }] = await Promise.all([
+    getContent("orlandoPage"),
+    getContentClean("orlandoPage"),
+    getContent("industries"),
+    getContent("proof"),
+  ]);
   const crumbs = [{ name: "Orlando Web Design", path: "/orlando-web-design" }];
 
   return (
@@ -69,7 +52,7 @@ export default function OrlandoPage() {
         })}
         id="schema-orlando"
       />
-      <JsonLd data={faqSchema(faq)} id="schema-orlando-faq" />
+      <JsonLd data={faqSchema(clean.faq.items)} id="schema-orlando-faq" />
       <JsonLd data={breadcrumbSchema(crumbs)} id="schema-orlando-crumbs" />
 
       <section className="hero hero-sm">
@@ -80,20 +63,16 @@ export default function OrlandoPage() {
             {site.city}, {site.region}
           </span>
           <h1>
-            <span className="chrome">Custom web design in Orlando for businesses that </span>
-            <span className="chrome-purple">want to look established.</span>
+            <span className="chrome">{c.hero.titleLead}</span>
+            <span className="chrome-purple">{c.hero.titleAccent}</span>
           </h1>
-          <p className="sub">
-            Central Florida is a crowded market. Your website is often the first thing a customer
-            sees, so it has to look as good as your work: custom made, fast, and clear about what
-            you do and where.
-          </p>
+          <p className="sub">{c.hero.sub}</p>
           <div className="actions">
             <Link href="/contact" className="btn-primary">
-              Get a free quote
+              {c.hero.cta}
             </Link>
             <Link href="/pricing" className="btn-ghost">
-              See pricing <span className="arw">→</span>
+              {c.hero.secondaryCta} <span className="arw">→</span>
             </Link>
           </div>
         </div>
@@ -102,25 +81,16 @@ export default function OrlandoPage() {
       <section className="block block-tight">
         <div className="wrap wrap-narrow">
           <div className="reveal prose">
-            <span className="kicker">Why local matters here</span>
-            <p>
-              <strong>
-                Orlando has more small service businesses competing for the same searches than
-                almost anywhere in Florida.
-              </strong>{" "}
-              Metro Orlando covers a wide, sprawling area. A customer in Winter Garden and one in
-              Oviedo are forty minutes apart and searching for completely different things, even
-              when they want the same service.
-            </p>
-            <p>
-              That&rsquo;s why a single homepage that says &ldquo;serving Central Florida&rdquo;
-              isn&rsquo;t enough. Google weighs proximity and relevance, so a genuine page for each
-              area you serve gives it a clearer picture of where you work.
-            </p>
-            <p>
-              We build custom sites with that structure from day one. When you&rsquo;re ready to be
-              found more often, our Found and Booked marketing packages take it from there.
-            </p>
+            <span className="kicker">{c.why.kicker}</span>
+            {c.why.paragraphs.map((p, i) =>
+              i === 0 ? (
+                <p key={i}>
+                  <strong>{c.why.leadBold}</strong> {p}
+                </p>
+              ) : (
+                <p key={i}>{p}</p>
+              ),
+            )}
           </div>
           <SpecStrip items={specs} />
         </div>
@@ -130,9 +100,9 @@ export default function OrlandoPage() {
       <section className="block">
         <div className="wrap">
           <SectionHead
-            kicker="Service areas"
-            title="Built for the whole metro, not just downtown."
-            lead="We create real pages for the areas you actually work in, with content specific to each, not a list of city names stuffed in a footer."
+            kicker={c.areas.kicker}
+            title={c.areas.title}
+            lead={c.areas.lead}
           />
           <div className="grid-4">
             {site.serviceAreas.map((area) => (
@@ -148,8 +118,8 @@ export default function OrlandoPage() {
       <section className="block">
         <div className="wrap">
           <SectionHead
-            kicker="Who we build for in Orlando"
-            title="Local trades and service businesses."
+            kicker={c.industries.kicker}
+            title={c.industries.title}
           />
           <div className="grid-3">
             {industries.map((i) => (
@@ -157,7 +127,7 @@ export default function OrlandoPage() {
                 <h3>{i.name}</h3>
                 <p>{i.lead}</p>
                 <span className="more">
-                  Read more <span className="arw">→</span>
+                  {c.industries.readMore} <span className="arw">→</span>
                 </span>
               </Link>
             ))}
@@ -169,9 +139,9 @@ export default function OrlandoPage() {
       <section className="block band-cream">
         <div className="wrap">
           <SectionHead
-            kicker="Orlando web design pricing"
-            title="What a website costs here, stated plainly."
-            lead="One-time build cost. 50% up front, 50% on delivery. No retainer required."
+            kicker={c.pricing.kicker}
+            title={c.pricing.title}
+            lead={c.pricing.lead}
           />
           <PricingTiers plans={buildPlans} />
         </div>
@@ -179,21 +149,21 @@ export default function OrlandoPage() {
 
       <section className="block">
         <div className="wrap">
-          <SectionHead kicker="Questions" title="Orlando web design, answered." />
-          <FaqList items={faq} />
+          <SectionHead kicker={c.faq.kicker} title={c.faq.title} />
+          <FaqList items={c.faq.items} />
         </div>
       </section>
 
       <FinalCta
         title={
           <>
-            <span className="chrome">Let&rsquo;s get you found </span>
-            <span className="chrome-purple">in your corner of Orlando.</span>
+            <span className="chrome">{c.final.titleLead}</span>
+            <span className="chrome-purple">{c.final.titleAccent}</span>
           </>
         }
-        sub={`Free quote, no obligation, reply within 24 hours. Email ${site.email} or start below.`}
-        cta="Start a Project"
-        secondary={{ label: "See pricing", href: "/pricing" }}
+        sub={c.final.sub}
+        cta={c.final.cta}
+        secondary={{ label: c.final.secondaryLabel, href: "/pricing" }}
       />
     </>
   );

@@ -1,4 +1,4 @@
-import { testimonials, commitments } from "@/lib/data/proof";
+import { getContent } from "@/sanity/fetch";
 import { SectionHead } from "./ui";
 import Stars from "./Stars";
 
@@ -10,7 +10,8 @@ import Stars from "./Stars";
  * Deliberately no invented quotes, no made-up client names, no "trusted by
  * 50+ businesses" counter. See the header comment in lib/data/proof.ts.
  */
-export default function Proof() {
+export default async function Proof() {
+  const { testimonials, commitments, sections } = await getContent("proof");
   const hasTestimonials = testimonials.length > 0;
 
   return (
@@ -18,7 +19,7 @@ export default function Proof() {
       <div className="wrap">
         {hasTestimonials && (
           <>
-            <SectionHead kicker="In their words" title="What clients say." />
+            <SectionHead kicker={sections.reviewsKicker} title={sections.reviewsTitle} />
             <div className={testimonials.length === 1 ? "quote-solo" : "grid-2"}>
               {testimonials.map((t) => (
                 <figure key={t.name + t.business} className="quote reveal">
@@ -38,9 +39,9 @@ export default function Proof() {
 
         <div className={hasTestimonials ? "proof-commit-gap" : undefined}>
           <SectionHead
-            kicker="What you get in writing"
-            title="No guarantees we can't keep."
-            lead="Every line below is a commitment we set ourselves, and one you can hold us to."
+            kicker={sections.commitmentsKicker}
+            title={sections.commitmentsTitle}
+            lead={sections.commitmentsLead}
           />
           <div className="grid-3">
             {commitments.map((c) => (

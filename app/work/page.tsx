@@ -3,9 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { SectionHead, Crumbs, FinalCta } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
-import { caseStudies, portfolio, shootVideos } from "@/lib/data/proof";
+import { getContent, getContentClean } from "@/sanity/fetch";
 import { breadcrumbSchema } from "@/lib/schema";
-import { site } from "@/lib/site";
 
 /*
  * /work
@@ -22,58 +21,19 @@ import { site } from "@/lib/site";
  * The anatomy section always shows what we actually build.
  */
 
-export const metadata: Metadata = {
-  title: "Our Work: What's Actually Inside a Genova Build",
-  description:
-    "A page-by-page breakdown of how we build a local business website: the structure, the lead path, the SEO layer, and what gets measured after launch.",
-  alternates: { canonical: "/work" },
-  openGraph: { url: "/work", title: "Our Work | Genova Web" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getContentClean("workPage");
+  return {
+    title: seo.title,
+    description: seo.description,
+    alternates: { canonical: "/work" },
+    openGraph: { url: "/work", title: "Our Work | Genova Web" },
+  };
+}
 
-const anatomy = [
-  {
-    n: "01",
-    t: "The five-second test",
-    b: "Above the fold: what you do, where you do it, and one obvious way to contact you. If a visitor can't answer those three from a phone screen without scrolling, nothing further down matters.",
-  },
-  {
-    n: "02",
-    t: "Structure that can rank",
-    b: "The homepage is built to win your main search, and from Growth up every service gets its own page (its own URL, title, and content), so each can rank on its own instead of competing on one.",
-  },
-  {
-    n: "03",
-    t: "Proof placed where doubt happens",
-    b: "Licences, warranty terms, and guarantees (plus a reviews section from Growth up) sit next to the moment someone hesitates, beside the price and the CTA, not parked on a page nobody visits.",
-  },
-  {
-    n: "04",
-    t: "A single, unmissable lead path",
-    b: "Click-to-call in the header, a short form that only asks what you'll actually use, and an instant alert to your inbox the moment it lands.",
-  },
-  {
-    n: "05",
-    t: "The SEO layer you can't see",
-    b: "Titles and descriptions written per page, structured data on every template, a real sitemap, clean canonical URLs, and crawlable server-rendered HTML.",
-  },
-  {
-    n: "06",
-    t: "Speed as a design constraint",
-    b: "Static rendering, self-hosted fonts, optimized images, and no third-party scripts we can't justify. Load time is a ranking factor and the first thing a slow phone punishes.",
-  },
-  {
-    n: "07",
-    t: "Accessible by default",
-    b: "Real contrast ratios, keyboard navigation, labelled form fields, reduced-motion support. It widens your audience and it's what the guidelines reward.",
-  },
-  {
-    n: "08",
-    t: "Measurement from day one",
-    b: "Analytics connected at launch (plus Search Console on Pro), so month two is a conversation about data instead of a conversation about opinions.",
-  },
-];
-
-export default function WorkPage() {
+export default async function WorkPage() {
+  const [c, proof] = await Promise.all([getContent("workPage"), getContent("proof")]);
+  const { caseStudies, portfolio, shootVideos } = proof;
   const crumbs = [{ name: "Work", path: "/work" }];
   const hasCaseStudies = caseStudies.length > 0;
   const hasPortfolio = portfolio.length > 0;
@@ -86,21 +46,18 @@ export default function WorkPage() {
         <div className="hero-ring" aria-hidden="true" />
         <div className="wrap">
           <Crumbs items={crumbs} />
-          <span className="eyebrow">Our work</span>
+          <span className="eyebrow">{c.hero.eyebrow}</span>
           <h1>
-            <span className="chrome">Real businesses. </span>
-            <span className="chrome-purple">Real sites, live right now.</span>
+            <span className="chrome">{c.hero.titleLead}</span>
+            <span className="chrome-purple">{c.hero.titleAccent}</span>
           </h1>
-          <p className="sub">
-            Click through to any of them. These are working sites doing the job, not mockups. Below
-            them is the eight-part anatomy that goes into every build.
-          </p>
+          <p className="sub">{c.hero.sub}</p>
           <div className="actions">
             <Link href="/contact" className="btn-primary">
-              Start a Project
+              {c.hero.cta}
             </Link>
             <Link href="/pricing" className="btn-ghost">
-              See pricing <span className="arw">→</span>
+              {c.hero.secondaryCta} <span className="arw">→</span>
             </Link>
           </div>
         </div>
@@ -110,9 +67,9 @@ export default function WorkPage() {
         <section className="block" id="selected-work">
           <div className="wrap">
             <SectionHead
-              kicker="Selected work"
-              title="Sites we built, live and working."
-              lead="Every one links straight to the real, published site. See it the way its customers do."
+              kicker={c.portfolio.kicker}
+              title={c.portfolio.title}
+              lead={c.portfolio.lead}
             />
             <div className={`work-grid${portfolio.length === 1 ? " solo" : ""}`}>
               {portfolio.map((p) => (
@@ -136,7 +93,7 @@ export default function WorkPage() {
                     <span className="tag">{p.industry}</span>
                     <h3>{p.business}</h3>
                     <span className="work-link">
-                      Visit live site <span className="arw">→</span>
+                      {c.portfolio.visitLink} <span className="arw">→</span>
                     </span>
                   </div>
                 </a>
@@ -150,9 +107,9 @@ export default function WorkPage() {
         <section className="block" id="shoot">
           <div className="wrap">
             <SectionHead
-              kicker="Content"
-              title="What a shoot with us looks like."
-              lead="One on-location shoot, edited into a promo ready for ads and social. It's the kind of video a Content Day delivers."
+              kicker={c.shoot.kicker}
+              title={c.shoot.title}
+              lead={c.shoot.lead}
             />
             <div className="shoot-grid">
               {shootVideos.map((v) => (
@@ -180,9 +137,9 @@ export default function WorkPage() {
         <section className="block">
           <div className="wrap">
             <SectionHead
-              kicker="Case studies"
-              title="Real builds, real numbers."
-              lead="Every figure below comes from the client's own analytics or Search Console."
+              kicker={c.caseStudies.kicker}
+              title={c.caseStudies.title}
+              lead={c.caseStudies.lead}
             />
             <div className="grid-2">
               {caseStudies.map((cs) => (
@@ -190,11 +147,11 @@ export default function WorkPage() {
                   <span className="tag">{cs.industry}</span>
                   <h3 style={{ marginTop: 14 }}>{cs.business}</h3>
                   <p>
-                    <strong>Challenge: </strong>
+                    <strong>{c.caseStudies.challengeLabel}</strong>
                     {cs.challenge}
                   </p>
                   <p style={{ marginTop: 10 }}>
-                    <strong>What we did: </strong>
+                    <strong>{c.caseStudies.approachLabel}</strong>
                     {cs.approach}
                   </p>
                   <ul className="calc-rows" style={{ marginTop: 18 }}>
@@ -216,12 +173,12 @@ export default function WorkPage() {
       <section className="block band-cream">
         <div className="wrap">
           <SectionHead
-            kicker="Anatomy of a build"
-            title="Eight things every Genova site does."
-            lead="The fundamentals every site needs to work, built in from the start, with the higher tiers layering more on top."
+            kicker={c.anatomy.kicker}
+            title={c.anatomy.title}
+            lead={c.anatomy.lead}
           />
           <div className="grid-2">
-            {anatomy.map((a) => (
+            {c.anatomy.items.map((a) => (
               <div className="step reveal" key={a.n}>
                 <div className="s-num">{a.n}</div>
                 <h3>{a.t}</h3>
@@ -269,22 +226,16 @@ export default function WorkPage() {
       <section className="statement">
         <div className="wrap">
           <h2 data-anim="heading">
-            <span className="chrome">The best sample of our work </span>
-            <span className="chrome-purple">is the site you&rsquo;re reading.</span>
+            <span className="chrome">{c.statement.titleLead}</span>
+            <span className="chrome-purple">{c.statement.titleAccent}</span>
           </h2>
           <div className="principles reveal">
-            <div className="principle">
-              <div className="p-num chrome-purple">Static</div>
-              <div className="p-lbl">Pre-rendered</div>
-            </div>
-            <div className="principle">
-              <div className="p-num chrome-purple">Schema</div>
-              <div className="p-lbl">On every page</div>
-            </div>
-            <div className="principle">
-              <div className="p-num chrome-purple">AA</div>
-              <div className="p-lbl">Contrast target</div>
-            </div>
+            {c.statement.principles.map((p) => (
+              <div className="principle" key={p.value}>
+                <div className="p-num chrome-purple">{p.value}</div>
+                <div className="p-lbl">{p.label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -292,13 +243,13 @@ export default function WorkPage() {
       <FinalCta
         title={
           <>
-            <span className="chrome">Want one built like this </span>
-            <span className="chrome-purple">for your business?</span>
+            <span className="chrome">{c.final.titleLead}</span>
+            <span className="chrome-purple">{c.final.titleAccent}</span>
           </>
         }
-        sub={`Free quote, no obligation, reply within 24 hours. Serving ${site.city} and all of ${site.regionName}.`}
-        cta="Start a Project"
-        secondary={{ label: "See pricing", href: "/pricing" }}
+        sub={c.final.sub}
+        cta={c.final.cta}
+        secondary={{ label: c.final.secondaryLabel, href: "/pricing" }}
       />
     </>
   );

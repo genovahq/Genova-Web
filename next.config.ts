@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
+  // Images edited in Sanity are served from its CDN.
+  images: { remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }] },
   async redirects() {
     return [
       // AI Lead Capture is no longer part of website builds; Lead Leak Fix replaces it.
