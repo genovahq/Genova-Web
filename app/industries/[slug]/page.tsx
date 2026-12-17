@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionHead, Crumbs, FinalCta } from "@/components/ui";
 import PricingTiers from "@/components/PricingTiers";
 import JsonLd from "@/components/JsonLd";
 import { getContent, getContentClean, getPublishedContent } from "@/sanity/fetch";
-import { buildPlans } from "@/lib/data/plans";
+import { buildPlans, storePlans } from "@/lib/data/plans";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
@@ -35,11 +36,23 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function IndustryPage({ params }: Params) {
   const { slug } = await params;
-  const { industries } = await getContent("industries");
+  const [{ industries }, { portfolio }] = await Promise.all([
+    getContent("industries"),
+    getContent("proof"),
+  ]);
   const industry = industries.find((i) => i.slug === slug);
   if (!industry) notFound();
 
   const plan = buildPlans.find((p) => p.slug === industry.recommendedPlan) ?? buildPlans[1];
+  const stores = (industry.storePlans ?? [])
+    .map((s) => storePlans.find((p) => p.slug === s))
+    .filter((p) => p !== undefined);
+  const featured = industry.featured;
+  const project = featured && portfolio.find((p) => p.slug === featured.project);
+  const cta = industry.ctaTitle ?? [
+    "Let\u2019s get your phone ringing,",
+    "not just your site looking good.",
+  ];
   const crumbs = [
     { name: "Industries", path: "/industries" },
     { name: industry.name, path: `/industries/${industry.slug}` },
@@ -151,20 +164,82 @@ export default async function IndustryPage({ params }: Params) {
         </div>
       </section>
 
-      {/* RECOMMENDED PLAN */}
-      <section className="block band-cream">
-        <div className="wrap">
-          <SectionHead
-            kicker="Where to start"
-            title={`Most ${industry.plural} land on ${plan.name}.`}
-            lead={`${plan.pitch} If your situation is different, we'll say so rather than upsell you.`}
-          />
-          <PricingTiers plans={[plan]} className="grid-2" />
-          <div className="actions" style={{ marginTop: 30 }}>
-            <Link href="/pricing" className="btn-ghost">
-              Compare all plans <span className="arw">→</span>
-            </Link>
+      {/* FEATURED BUILD (a real, live portfolio project) */}
+      {featured && project && (
+        <section className="block band-cream" id="featured-build">
+          <div className="wrap">
+            <SectionHead kicker="Our work" title={featured.title} lead={featured.summary} />
+            <div className="feature-build">
+              <a
+                className="work-card reveal"
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className="work-shot">
+                  <Image
+                    src={project.image}
+                    alt={project.alt}
+                    fill
+                    sizes="(max-width: 900px) 100vw, 560px"
+                    style={{ objectFit: "contain", objectPosition: "center" }}
+                  />
+                </div>
+                <div className="work-meta">
+                  <span className="tag">{project.industry}</span>
+                  <h3>{project.business}</h3>
+                  <span className="work-link">
+                    Visit the live site <span className="arw">→</span>
+                  </span>
+                </div>
+              </a>
+              <div className="reveal">
+                <span className="kicker">What we built</span>
+                <ul className="contact-points" style={{ marginTop: 16 }}>
+                  {featured.built.map((b, i) => (
+                    <li key={b}>
+                      <span>{String(i + 1).padStart(2, "0")}</span> {b}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
+        </section>
+      )}
+
+      {/* RECOMMENDED PLAN */}
+      <section className={`block${featured && project ? "" : " band-cream"}`}>
+        <div className="wrap">
+          {stores.length > 0 ? (
+            <>
+              <SectionHead
+                kicker="Where to start"
+                title={industry.planTitle ?? "Where to start."}
+                lead="Catalog size, quote flows and integrations decide which one fits. We'll tell you on a call, and say so if a smaller build will do."
+              />
+              <PricingTiers plans={stores} className="grid-2" />
+              <div className="actions" style={{ marginTop: 30 }}>
+                <Link href="/services/online-stores" className="btn-ghost">
+                  See online store builds <span className="arw">→</span>
+                </Link>
+              </div>
+            </>
+          ) : (
+            <>
+              <SectionHead
+                kicker="Where to start"
+                title={`Most ${industry.plural} land on ${plan.name}.`}
+                lead={`${plan.pitch} If your situation is different, we'll say so rather than upsell you.`}
+              />
+              <PricingTiers plans={[plan]} className="grid-2" />
+              <div className="actions" style={{ marginTop: 30 }}>
+                <Link href="/pricing" className="btn-ghost">
+                  Compare all plans <span className="arw">→</span>
+                </Link>
+              </div>
+            </>
+          )}
         </div>
       </section>
 
@@ -192,8 +267,8 @@ export default async function IndustryPage({ params }: Params) {
       <FinalCta
         title={
           <>
-            <span className="chrome">Let&rsquo;s get your phone ringing, </span>
-            <span className="chrome-purple">not just your site looking good.</span>
+            <span className="chrome">{cta[0]} </span>
+            <span className="chrome-purple">{cta[1]}</span>
           </>
         }
         sub={`Websites for ${industry.plural} in ${site.city} and across ${site.regionName}. Free quote, reply within 24 hours.`}
