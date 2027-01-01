@@ -102,6 +102,27 @@ export const marketingCopy: MarketingCopy[] = [
     ],
   },
   {
+    slug: "seen",
+    metaTitle: "Monthly Video, Photo & Social Posting | Seen",
+    metaDescription:
+      "Seen: a monthly on-location shoot, 8 short-form videos, 20+ edited photos, social and Nextdoor posting, and review management. Orlando-based, serving all of Florida.",
+    kicker: "Seen",
+    h1: "Show up in their feed every week, not just when they search.",
+    lead:
+      "Most people aren't searching for you today. We film your real work every month, edit it and post it for you, so they already know your name when they need what you do.",
+    howItWorks: [
+      { t: "Strategy call", b: "We learn your services, your area and the kind of work you want more people to see." },
+      { t: "Monthly shoot", b: "One on-location shoot a month with video, photo and drone, so there's always something new to post." },
+      { t: "Edit", b: "Each month's footage becomes 8 short-form videos and 20+ edited photos." },
+      { t: "Post and manage", b: "We post to your social accounts and Nextdoor, and manage your reviews." },
+    ],
+    faq: [
+      { q: "Whose accounts do you post on?", a: "Yours. Everything goes out on your own social accounts, so the audience you build stays with you." },
+      { q: "How is this different from a Content Day?", a: "A Content Day is a single shoot, and you do the posting. Seen is a new shoot every month, plus the editing, posting and review management." },
+      { q: "Does Seen include paid ads?", a: "No. Seen covers content, posting and reviews. If you want paid campaigns on Facebook and Instagram too, that's Booked Meta." },
+    ],
+  },
+  {
     slug: "lead-leak-fix",
     metaTitle: "Instant Lead Response & Missed-Call Text-Back | Lead Leak Fix",
     metaDescription:

@@ -94,7 +94,7 @@ export const homeCopy = {
       },
       {
         q: "Is there a contract on marketing?",
-        a: "Marketing packages have a 3-month minimum (6 on Found), then they go month to month.",
+        a: "Booked Meta, Booked Google and Found have a 6-month minimum. The other marketing packages have a 3-month minimum. After that, they go month to month.",
       },
       {
         q: "What does a website build include?",

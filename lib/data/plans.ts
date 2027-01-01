@@ -406,10 +406,9 @@ export const marketingPackages: MarketingPackage[] = [
     slug: "booked-meta",
     name: "Booked Meta",
     promise: "Fill your calendar from Facebook and Instagram.",
-    monthly: 1295,
-    setup: 1150,
+    monthly: 997,
     plusAdSpend: true,
-    minimumMonths: 3,
+    minimumMonths: 6,
     onHomepage: true,
     topBullets: [
       "Meta lead campaigns with instant reply to every lead",
@@ -428,10 +427,9 @@ export const marketingPackages: MarketingPackage[] = [
     slug: "booked-google",
     name: "Booked Google",
     promise: "Show up when customers search, and book them before your competitors call back.",
-    monthly: 1295,
-    setup: 1150,
+    monthly: 997,
     plusAdSpend: true,
-    minimumMonths: 3,
+    minimumMonths: 6,
     onHomepage: true,
     topBullets: [
       "Google Search ads with a landing page for each core service",
@@ -489,6 +487,27 @@ export const marketingPackages: MarketingPackage[] = [
     ],
   },
   {
+    slug: "seen",
+    name: "Seen",
+    promise: "Show up in their feed every week, not just when they search.",
+    monthly: 3500,
+    minimumMonths: 3,
+    onHomepage: true,
+    topBullets: [
+      "One monthly on-location shoot (video, photo, drone)",
+      "8 edited short-form videos and 20+ edited photos a month",
+      "Social and Nextdoor posting, plus review management",
+    ],
+    included: [
+      "One monthly on-location shoot (video, photo, drone)",
+      "8 edited short-form videos a month",
+      "20+ edited photos a month",
+      "Social posting on your accounts",
+      "Nextdoor posting",
+      "Review management",
+    ],
+  },
+  {
     slug: "lead-leak-fix",
     name: "Lead Leak Fix",
     promise: "Stop losing the leads you already get.",
@@ -516,11 +535,11 @@ export const marketingPackages: MarketingPackage[] = [
 export const getMarketingPackage = (slug: string) =>
   marketingPackages.find((p) => p.slug === slug);
 
-/** "$1,295/mo + ad spend" */
+/** "$997/mo + ad spend" */
 export const monthlyLabel = (p: MarketingPackage) =>
   `${usd(p.monthly)}/mo${p.plusAdSpend ? " + ad spend" : ""}`;
 
-/** "$1,250 setup + $475/mo", "$1,295/mo + ad spend", "$1,500/mo" */
+/** "$1,250 setup + $475/mo", "$997/mo + ad spend", "$1,500/mo" */
 export const fullPriceLabel = (p: MarketingPackage) =>
   p.setup && !p.plusAdSpend
     ? `${usd(p.setup)} setup + ${usd(p.monthly)}/mo`
@@ -550,7 +569,7 @@ export const oneTimeServices = [
     promise: "Your first campaign, built and launched in your own ad account.",
     body:
       "We build and launch your first campaign in your own ad account (research, one landing page with instant reply and booking, tracking), check in at 30 days, and hand you a run-it-yourself guide.",
-    credit: `${usd(750)} off your first month if you move to Booked Meta or Booked Google within 30 days.`,
+    credit: `${usd(500)} off your first month if you move to Booked Meta or Booked Google within 30 days.`,
   },
   {
     slug: "content-day",
@@ -574,6 +593,6 @@ export const marketingFinePrint: { q: string; a: string }[] = [
   },
   {
     q: "Is there a contract?",
-    a: "A 3-month minimum on marketing (6 on Found), then month to month. You own your ad accounts, landing pages and data.",
+    a: "Booked Meta, Booked Google and Found have a 6-month minimum. The other marketing packages have a 3-month minimum. After that, they go month to month. You own your ad accounts, landing pages and data.",
   },
 ]
