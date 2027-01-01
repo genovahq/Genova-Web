@@ -1042,6 +1042,18 @@ h3 {
   padding: 4px 10px;
 }
 
+/* A full-sentence note on a card. .tag is only for one- or two-word labels. */
+.svc-note {
+  display: block;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text);
+}
+
 /* Card that is entirely a link */
 a.svc,
 a.step {

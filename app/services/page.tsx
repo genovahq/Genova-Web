@@ -60,7 +60,7 @@ export default async function ServicesPage() {
               <Link href={`/services/${s.slug}`} className="svc reveal" key={s.slug}>
                 <h3>{s.title}</h3>
                 <p>{s.lead}</p>
-                <span className="tag">{s.inPlans}</span>
+                <span className="svc-note">{s.inPlans}</span>
                 <span className="more">
                   {c.list.readMore} <span className="arw">→</span>
                 </span>
