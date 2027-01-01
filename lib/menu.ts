@@ -42,6 +42,7 @@ const shortName: Record<string, string> = {
   "auto-detailing": "Detailing",
   "landscaping": "Landscaping",
   "med-spas": "Med Spas",
+  "medical-equipment": "Medical Equipment",
 };
 
 export const industryLinks: MenuItem[] = industries.map((i) => ({

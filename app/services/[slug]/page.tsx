@@ -2,24 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { portfolio } from "@/lib/data/proof";
 import PricingTiers from "@/components/PricingTiers";
 import { SectionHead, Crumbs, FaqList, FinalCta } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
-import { services, getService } from "@/lib/data/services";
+import { getContent, getContentClean, getPublishedContent } from "@/sanity/fetch";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
 
 /** Statically render every service page at build time. */
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const { services } = await getPublishedContent("services");
   return services.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const service = getService(slug);
+  const { services } = await getContentClean("services");
+  const service = services.find((s) => s.slug === slug);
   if (!service) return {};
   return {
     // Absolute title: these already contain the location and don't need the
@@ -37,7 +38,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function ServicePage({ params }: Params) {
   const { slug } = await params;
-  const service = getService(slug);
+  const [{ services }, { portfolio }] = await Promise.all([getContent("services"), getContent("proof")]);
+  const service = services.find((s) => s.slug === slug);
   if (!service) notFound();
 
   const others = services.filter((s) => s.slug !== service.slug);

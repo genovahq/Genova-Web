@@ -1,4 +1,3 @@
-import { buildPlans } from "./plans";
 /**
  * PROOF / SOCIAL PROOF
  * ---------------------------------------------------------------------------
@@ -64,10 +63,10 @@ export type CaseStudy = {
 export const testimonials: Testimonial[] = [
   {
     // Verified 5-star Google review, supplied by the owner of Genova Web on
-    // 2026-11-21. One spelling fix at the owner's request ("fare" -> "fair");
-    // otherwise verbatim.
+    // 2026-11-21. Spelling and punctuation cleaned at the owner's request
+    // (2026-12-09); the reviewer's words are unchanged.
     quote:
-      "I am the owner of show rooms shine , and let me say Genova is hands down the best online web site service I have used , prices are fair and hid no extra fees. I highly recommend you check out Genova if you your self are looking for a web site to get built!",
+      "I am the owner of Showroom Shine, and let me say, Genova is hands down the best online website service I have used. Prices are fair and hid no extra fees. I highly recommend you check out Genova if you yourself are looking for a website to get built!",
     name: "Devin Lee",
     role: "Owner",
     business: "Showroom Shine",
@@ -137,6 +136,40 @@ export const portfolio: Project[] = [
 ];
 
 /**
+ * Video samples for the "What a shoot with us looks like" section on /work
+ * (#shoot). Shot by our own team; captions credit the person, never a client
+ * we didn't work with. Empty array hides the section.
+ */
+export type ShootVideo = {
+  slug: string;
+  /** Web-compressed MP4 under /public, e.g. "/work/dino-shoot-1.mp4". */
+  src: string;
+  /** Poster frame shown before play, e.g. "/work/dino-shoot-1.jpg". */
+  poster: string;
+  /** Accessible description of what the video shows. */
+  label: string;
+  credit: string;
+  /** Vertical (9:16) videos get a narrow card; horizontal go wide. */
+  orientation: "vertical" | "horizontal";
+  /** Intrinsic size of the compressed file, to reserve space before load. */
+  width: number;
+  height: number;
+};
+
+export const shootVideos: ShootVideo[] = [
+  {
+    slug: "dino-shoot-1",
+    src: "/work/dino-shoot-1.mp4",
+    poster: "/work/dino-shoot-1.jpg",
+    label: "Promo video for a restaurant and sports bar: guests arriving, toasting at the bar and watching the game.",
+    credit: "Shot by Dino Mondesir, Head of Content Production",
+    orientation: "horizontal",
+    width: 1280,
+    height: 720,
+  },
+];
+
+/**
  * The honest fallback: terms Genova Web sets itself. Every line here is a
  * promise about how the business operates, which is verifiable and safe to
  * publish on day one.
@@ -182,5 +215,5 @@ export const specs = [
   { value: "5 days", label: "Fastest launch (business days)" },
   { value: "24 hr", label: "Reply to every inquiry" },
   { value: "50/50", label: "Payment split" },
-  { value: buildPlans[0].priceLabel, label: "Website builds from" },
+  { value: "{buildFrom}", label: "Website builds from" },
 ];

@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { marketingLinks, websiteLinks } from "@/lib/menu";
-import { industries } from "@/lib/data/industries";
-import { cities, cityPath } from "@/lib/data/cities";
+import { cityPath } from "@/lib/data/cities";
+import { getContent } from "@/sanity/fetch";
 import Wordmark from "./Wordmark";
 
-export default function Footer() {
+export default async function Footer() {
+  const [{ industries }, { cities }] = await Promise.all([getContent("industries"), getContent("cities")]);
   return (
     <footer>
       <div className="footer-inner">

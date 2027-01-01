@@ -1,16 +1,20 @@
 import type { MetadataRoute } from "next";
 import { site, absolute } from "@/lib/site";
-import { services } from "@/lib/data/services";
 import { marketingPackages } from "@/lib/data/plans";
-import { industries } from "@/lib/data/industries";
-import { cities, cityPath } from "@/lib/data/cities";
+import { cityPath } from "@/lib/data/cities";
+import { getPublishedContent } from "@/sanity/fetch";
 
 /**
  * Generated sitemap — served at /sitemap.xml and referenced from robots.txt.
  * Priorities reflect commercial intent: pricing and contact are the pages we
  * most want indexed after the homepage.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [{ services }, { industries }, { cities }] = await Promise.all([
+    getPublishedContent("services"),
+    getPublishedContent("industries"),
+    getPublishedContent("cities"),
+  ]);
   const now = new Date();
 
   const staticPages: { path: string; priority: number; freq: MetadataRoute.Sitemap[0]["changeFrequency"] }[] = [

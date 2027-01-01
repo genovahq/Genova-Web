@@ -14,6 +14,16 @@ export type Industry = {
   emphasis: { title: string; body: string }[];
   searchTerms: string[];
   recommendedPlan: "starter" | "growth" | "pro";
+  /**
+   * Optional: show online-store plans (slugs from `storePlans`) instead of the
+   * single recommended website plan, with this heading.
+   */
+  storePlans?: string[];
+  planTitle?: string;
+  /** Optional: a real portfolio build to feature (slug from `portfolio` in proof.ts). */
+  featured?: { project: string; title: string; summary: string; built: string[] };
+  /** Optional: closing call to action, as two lines. */
+  ctaTitle?: string[];
 };
 
 export const industries: Industry[] = [
@@ -304,6 +314,72 @@ export const industries: Industry[] = [
       "ppf installer [city]",
     ],
     recommendedPlan: "growth",
+  },
+  {
+    slug: "medical-equipment",
+    name: "Medical & Rehab Equipment",
+    plural: "medical and rehab equipment suppliers",
+    metaTitle: "Websites & Online Stores for Medical and Rehab Equipment Suppliers",
+    metaDescription:
+      "Custom websites and Shopify stores for medical, rehab and PT equipment suppliers: browsable catalogs, complete quote requests, buy-now parts, service requests and customer accounts.",
+    h1: "Websites for medical and rehab equipment suppliers that make buying easy.",
+    lead:
+      "Your buyers are clinic managers and facility directors working from a model number and an approved budget. Your site should let them find the equipment, check the specs and send a complete quote request without a phone call.",
+    moment:
+      "A clinic is opening a new treatment room, or replacing a machine that failed its annual check. The manager has the model numbers, a delivery date and two or three suppliers to compare. The supplier whose site lets them find the model, read the specs and request a quote with delivery details in one sitting is the one that gets the request.",
+    painPoints: [
+      "The catalog lives in a PDF or a sales rep's head, so buyers can't browse it",
+      "Quote requests arrive missing the model, quantity or delivery details, so every one starts with back-and-forth",
+      "No clear line between what buyers can order now and what needs a quote",
+      "Calibration, repair and other service work is hidden or missing",
+      "A dated site that doesn't look like a supplier a clinic would trust with a large order",
+    ],
+    emphasis: [
+      {
+        title: "A catalog buyers can browse",
+        body:
+          "Equipment organized by category, brand and model, with specs, warranty and delivery details on every product page. Edit a product once in your store admin and the website updates with it.",
+      },
+      {
+        title: "Quote requests that arrive complete",
+        body:
+          "The form asks what you need to price the job: model, quantity, ship-to address, liftgate or inside delivery, installation and removal of old equipment. You reply with a number instead of a list of questions.",
+      },
+      {
+        title: "Buy now and quote-only, side by side",
+        body:
+          "Parts and supplies go in a cart and check out by card. Large equipment stays quote-only, with no public price, when that's how you or your manufacturers want it sold.",
+      },
+      {
+        title: "Service requests and customer accounts",
+        body:
+          "A request form for calibration, safety checks and repairs, plus buyer logins where customers can see their past orders without calling you.",
+      },
+    ],
+    searchTerms: [
+      "physical therapy equipment supplier",
+      "rehab equipment [city]",
+      "commercial treadmill dealer",
+      "equipment calibration service [city]",
+    ],
+    recommendedPlan: "pro",
+    storePlans: ["launch-store", "custom-store"],
+    planTitle: "Supplier sites are built as online stores.",
+    featured: {
+      project: "ss-equipment-solutions",
+      title: "A supplier site we built, live now.",
+      summary:
+        "S&S Equipment Solutions supplies commercial and rehab fitness equipment to physical therapy clinics, college athletic programs and facility gyms, and services it across the Southeast. We built their site as a custom storefront on Shopify.",
+      built: [
+        "A quote-only equipment catalog, loaded from their Shopify store, with specs, warranty and delivery details on every model",
+        "A quote form that captures model, quantity, delivery type and old-equipment removal",
+        "A buy-now shop for parts and supplies, with cart and Shopify checkout",
+        "A service request form for calibration, safety checks and repairs",
+        "Customer accounts where buyers sign in to see their orders",
+        "Every request logged in a shared tracking sheet, with an email alert",
+      ],
+    },
+    ctaTitle: ["Let's make your catalog easy to buy from,", "not just nice to look at."],
   },
 ];
 

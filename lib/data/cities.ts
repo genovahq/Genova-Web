@@ -1,5 +1,3 @@
-import { buildPlans } from "./plans";
-
 /**
  * City / service-area landing pages.
  *
@@ -31,9 +29,9 @@ export type City = {
   faq: { q: string; a: string }[];
 };
 
-/** Meta description per city. Price read from lib/data/plans.ts. */
+/** Meta description per city. {buildFrom} is filled from lib/data/plans.ts at render. */
 const cityDescription = (name: string) =>
-  `Custom web design for ${name}, FL businesses: designed and coded from scratch, never a template. Mobile-first, fast and built to look established. From ${buildPlans[0].priceLabel}. Orlando-based, serving all of Florida.`;
+  `Custom web design for ${name}, FL businesses: designed and coded from scratch, never a template. Mobile-first, fast and built to look established. From {buildFrom}. Orlando-based, serving all of Florida.`;
 
 export const cities: City[] = [
   {

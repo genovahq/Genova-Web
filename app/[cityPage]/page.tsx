@@ -5,9 +5,8 @@ import { SectionHead, Crumbs, FaqList, FinalCta, SpecStrip } from "@/components/
 import PricingTiers from "@/components/PricingTiers";
 import JsonLd from "@/components/JsonLd";
 import { buildPlans, buildRange, agencyBuildRange } from "@/lib/data/plans";
-import { industries } from "@/lib/data/industries";
-import { specs } from "@/lib/data/proof";
-import { cities, getCity, cityPath } from "@/lib/data/cities";
+import { cityPath, type City } from "@/lib/data/cities";
+import { getContent, getContentClean, getPublishedContent } from "@/sanity/fetch";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
@@ -23,9 +22,10 @@ import { site } from "@/lib/site";
 const SUFFIX = "-web-design";
 
 /** Resolve the [cityPage] param ("winter-park-web-design") back to a city. */
-function cityFromParam(cityPage: string) {
+function cityFromParam(cities: City[], cityPage: string) {
   if (!cityPage.endsWith(SUFFIX)) return undefined;
-  return getCity(cityPage.slice(0, -SUFFIX.length));
+  const slug = cityPage.slice(0, -SUFFIX.length);
+  return cities.find((c) => c.slug === slug);
 }
 
 type Params = { params: Promise<{ cityPage: string }> };
@@ -33,13 +33,15 @@ type Params = { params: Promise<{ cityPage: string }> };
 /** Only these params render; anything else 404s. */
 export const dynamicParams = false;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const { cities } = await getPublishedContent("cities");
   return cities.map((c) => ({ cityPage: `${c.slug}${SUFFIX}` }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { cityPage } = await params;
-  const city = cityFromParam(cityPage);
+  const { cities } = await getContentClean("cities");
+  const city = cityFromParam(cities, cityPage);
   if (!city) return {};
   const path = cityPath(city.slug);
   return {
@@ -55,20 +57,25 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 /** Resolve a nearby slug to a display name + href ("orlando" -> the bespoke page). */
-function nearbyLink(slug: string) {
+function nearbyLink(cities: City[], slug: string) {
   if (slug === "orlando") return { name: "Orlando", href: "/orlando-web-design" };
-  const c = getCity(slug);
+  const c = cities.find((x) => x.slug === slug);
   return c ? { name: c.name, href: cityPath(c.slug) } : null;
 }
 
 export default async function CityPage({ params }: Params) {
   const { cityPage } = await params;
-  const city = cityFromParam(cityPage);
+  const [{ cities }, { industries }, { specs }] = await Promise.all([
+    getContent("cities"),
+    getContent("industries"),
+    getContent("proof"),
+  ]);
+  const city = cityFromParam(cities, cityPage);
   if (!city) notFound();
 
   const path = cityPath(city.slug);
   const crumbs = [{ name: `${city.name} Web Design`, path }];
-  const nearby = city.nearby.map(nearbyLink).filter((n): n is { name: string; href: string } => !!n);
+  const nearby = city.nearby.map((s) => nearbyLink(cities, s)).filter((n): n is { name: string; href: string } => !!n);
 
   const faq = [
     ...city.faq,

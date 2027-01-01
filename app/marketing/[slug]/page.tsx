@@ -12,7 +12,7 @@ import {
   leadLeakAudit,
   usd,
 } from "@/lib/data/plans";
-import { getMarketingCopy } from "@/lib/data/marketing";
+import { getContent, getContentClean } from "@/sanity/fetch";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
@@ -37,7 +37,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const copy = getMarketingCopy(slug);
+  const { marketingCopy } = await getContentClean("marketingCopy");
+  const copy = marketingCopy.find((m) => m.slug === slug);
   if (!copy) return {};
   return {
     title: { absolute: `${copy.metaTitle} | ${site.name}` },
@@ -50,7 +51,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function MarketingPackagePage({ params }: Params) {
   const { slug } = await params;
   const pkg = getMarketingPackage(slug);
-  const copy = getMarketingCopy(slug);
+  const { marketingCopy } = await getContent("marketingCopy");
+  const copy = marketingCopy.find((m) => m.slug === slug);
   if (!pkg || !copy) notFound();
 
   const isLeak = pkg.slug === "lead-leak-fix";

@@ -9,6 +9,10 @@ import { ContactTracking } from "@/components/ContactTracking";
 import JsonLd from "@/components/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
+import { draftMode } from "next/headers";
+import { VisualEditing } from "next-sanity/visual-editing";
+import { SanityLive } from "@/sanity/live";
+import HideOnStudio from "@/components/HideOnStudio";
 import "./globals.css";
 
 /*
@@ -108,7 +112,8 @@ export const viewport: Viewport = {
 const GA_MEASUREMENT_ID = "G-MZFP57T56W";
 const analyticsEnabled = process.env.VERCEL_ENV === "production";
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { isEnabled: isDraftMode } = await draftMode();
   return (
     <html
       lang="en"
@@ -139,12 +144,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">
           Skip to main content
         </a>
-        <Nav />
+        <HideOnStudio>
+          <Nav />
+        </HideOnStudio>
         <main id="main">{children}</main>
-        <Footer />
-        <RevealProvider />
-        <MotionProvider />
-        <ContactTracking />
+        <HideOnStudio>
+          <Footer />
+          <RevealProvider />
+          <MotionProvider />
+          <ContactTracking />
+        </HideOnStudio>
+        {/* Sanity: publishes show up within seconds; click-to-edit in the Studio preview. */}
+        <SanityLive />
+        {isDraftMode && <VisualEditing />}
         <JsonLd data={organizationSchema()} id="schema-org" />
         <JsonLd data={websiteSchema()} id="schema-website" />
       </body>
@@ -157,7 +169,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
        * missed, which is an acceptable trade for a faster first screen.
        */}
       {analyticsEnabled && (
-        <>
+        <HideOnStudio>
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
             strategy="lazyOnload"
@@ -165,7 +177,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Script id="ga-init" strategy="lazyOnload">
             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`}
           </Script>
-        </>
+        </HideOnStudio>
       )}
     </html>
   );

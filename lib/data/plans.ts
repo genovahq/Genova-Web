@@ -460,7 +460,6 @@ export const marketingPackages: MarketingPackage[] = [
       "Budget pacing and lead rating so Google sends better leads",
       "Review requests to strengthen your ranking",
       "Monthly report",
-      "Pairs with Lead Leak Fix to answer every lead instantly",
     ],
   },
   {
@@ -556,6 +555,7 @@ export const oneTimeServices = [
     promise: "A season of content from one shoot.",
     body:
       "A planning call, a 3-hour on-location shoot (video, photo, drone), 8 edited short-form videos and 20 to 30 edited photos sized for your website, social and ads.",
+    sample: "/work#shoot",
   },
 ];
 

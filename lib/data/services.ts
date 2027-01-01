@@ -7,8 +7,6 @@ import {
   type Plan,
 } from "./plans";
 
-const hostingPrice = `${carePlans[0].priceLabel}/mo`;
-const carePrice = `${carePlans[1].priceLabel}/mo`;
 
 export type Service = {
   slug: string;
@@ -168,7 +166,7 @@ export const services: Service[] = [
       },
       {
         q: "Are there ongoing costs?",
-        a: `Yes, and we'd rather say so up front: Shopify charges its own monthly plan plus card processing fees, paid to Shopify directly. Store Care is optional at $${storeCare.price}/mo if you want us handling updates. The store account, products, design, and domain are yours. If you ever leave us, the store stays with you.`,
+        a: `Yes, and we'd rather say so up front: Shopify charges its own monthly plan plus card processing fees, paid to Shopify directly. Store Care is optional at {storeCarePrice} if you want us handling updates. The store account, products, design, and domain are yours. If you ever leave us, the store stays with you.`,
       },
       {
         q: "How long does a store take?",
@@ -176,7 +174,7 @@ export const services: Service[] = [
       },
       {
         q: "I have hundreds of products. Is that a problem?",
-        a: `No. Big catalogs get imported in bulk rather than entered one by one. Launch Store includes up to 100 products and Custom Store up to 250; beyond that it's $${catalogImport.perProduct} per product.`,
+        a: `No. Big catalogs get imported in bulk rather than entered one by one. Launch Store includes up to 100 products and Custom Store up to 250; beyond that it's {catalogPerProduct} per product.`,
       },
       {
         q: "Can I sell some things online and quote others?",
@@ -193,11 +191,11 @@ export const services: Service[] = [
       notes: [
         {
           label: "Bigger catalog?",
-          text: `Extra products import at $${catalogImport.perProduct} per product ($${catalogImport.minimum} minimum).`,
+          text: `Extra products import at {catalogPerProduct} per product ({catalogMinimum} minimum).`,
         },
         {
-          label: `Store Care: $${storeCare.price}/mo.`,
-          text: `About ${storeCare.hours} hours a month of product, banner and promo updates, plus monthly app and theme checks and a short report. Month to month. You pay Shopify directly.`,
+          label: `Store Care: {storeCarePrice}.`,
+          text: `About {storeCareHours} hours a month of product, banner and promo updates, plus monthly app and theme checks and a short report. Month to month. You pay Shopify directly.`,
         },
       ],
     },
@@ -292,7 +290,7 @@ export const services: Service[] = [
     title: "Website Care Plans",
     metaTitle: "Website Maintenance & Care Plans | Genova Web",
     metaDescription:
-      `Managed hosting, SSL, daily backups, uptime and lead-system monitoring, and unlimited content edits. Hosting from ${hostingPrice}, Genova Care from ${carePrice}, month to month.`,
+      `Managed hosting, SSL, daily backups, uptime and lead-system monitoring, and unlimited content edits. Hosting from {hostingPrice}, Genova Care from {carePrice}, month to month.`,
     kicker: "Ongoing care",
     h1: "Launch is day one. Care is every day after.",
     lead:
@@ -306,7 +304,7 @@ export const services: Service[] = [
       {
         title: "Managed hosting & backups",
         body:
-          `Fast managed hosting, SSL, daily backups, and security patching handled, not your problem. Available on its own for ${hostingPrice}, or included in Genova Care.`,
+          `Fast managed hosting, SSL, daily backups, and security patching handled, not your problem. Available on its own for {hostingPrice}, or included in Genova Care.`,
       },
       {
         title: "Uptime & lead monitoring",
@@ -337,11 +335,11 @@ export const services: Service[] = [
       },
       {
         q: "Do I have to take a care plan?",
-        a: `No. It's optional on every build. If you just need the site online, hosting on its own is ${hostingPrice}. Genova Care at ${carePrice} adds lead-system monitoring, unlimited content edits, and a quarterly check-in. Pro includes three months of Genova Care so you can judge it before deciding.`,
+        a: `No. It's optional on every build. If you just need the site online, hosting on its own is {hostingPrice}. Genova Care at {carePrice} adds lead-system monitoring, unlimited content edits, and a quarterly check-in. Pro includes three months of Genova Care so you can judge it before deciding.`,
       },
       {
         q: "What does hosting cost if I don't want a care plan?",
-        a: `${hostingPrice} for managed hosting and SSL. The site stays online and secure, and that's it. You can move up to a care plan later, or move the site elsewhere entirely; you own it either way.`,
+        a: `{hostingPrice} for managed hosting and SSL. The site stays online and secure, and that's it. You can move up to a care plan later, or move the site elsewhere entirely; you own it either way.`,
       },
       {
         q: "What counts as a content edit?",

@@ -35,6 +35,13 @@ export default function HeroHeadline({
         const plain = h1.querySelector<HTMLElement>("[data-split]");
         const accentEl = h1.querySelector<HTMLElement>("[data-accent]");
         if (!plain || !accentEl) return;
+        // In the Sanity preview the text carries invisible edit markers
+        // (zero-width characters); splitting would cut them apart, so the
+        // headline just shows without the word-by-word rise there.
+        if (/[\u200B-\u200D\uFEFF]/.test(plain.textContent ?? "")) {
+          h1.classList.add("anim-ready");
+          return;
+        }
 
         // Stays hidden through the accent tween's start; the CSS hide rule
         // stops applying once .anim-ready is on.

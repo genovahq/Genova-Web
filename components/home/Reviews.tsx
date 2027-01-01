@@ -1,4 +1,4 @@
-import { testimonials, portfolio } from "@/lib/data/proof";
+import type { Testimonial, Project } from "@/lib/data/proof";
 import { BrowserFrame } from "./Frames";
 import Stars from "@/components/Stars";
 import styles from "./home.module.css";
@@ -22,7 +22,13 @@ const initials = (name: string) =>
 
 const domain = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
-export default function Reviews() {
+export default function Reviews({
+  testimonials,
+  portfolio,
+}: {
+  testimonials: Testimonial[];
+  portfolio: Project[];
+}) {
   const [featured, ...rest] = testimonials;
   if (!featured) return null;
   const project = portfolio.find((p) => p.slug === featured.project);
