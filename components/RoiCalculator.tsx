@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { marketingPackages, usd } from "@/lib/data/plans";
+import { bundles, bundlePriceLabel, marketingPackages, monthlyLabel, usd } from "@/lib/data/plans";
+
+/**
+ * Every monthly marketing option. Websites and care plans stay out: they aren't
+ * sold as a source of extra inquiries, which is what this calculator measures.
+ */
+const options = [...bundles, ...marketingPackages];
 
 /**
  * ROI calculator.
@@ -74,7 +80,7 @@ export default function RoiCalculator() {
   const [closeRate, setCloseRate] = useState(35);
   const [planSlug, setPlanSlug] = useState("booked-google");
 
-  const plan = marketingPackages.find((p) => p.slug === planSlug) ?? marketingPackages[0];
+  const plan = options.find((p) => p.slug === planSlug) ?? options[0];
 
   const result = useMemo(() => {
     const wonPerMonth = extraLeads * (closeRate / 100);
@@ -157,14 +163,24 @@ export default function RoiCalculator() {
           <div className="fg" style={{ marginBottom: 0 }}>
             <select
               id="roi-plan"
+              className="roi-select"
               value={planSlug}
               onChange={(e) => setPlanSlug(e.target.value)}
             >
-              {marketingPackages.map((p) => (
-                <option key={p.slug} value={p.slug}>
-                  {p.name} · {usd(p.monthly)}/mo
-                </option>
-              ))}
+              <optgroup label="Bundles">
+                {bundles.map((b) => (
+                  <option key={b.slug} value={b.slug}>
+                    {`${b.name} · ${bundlePriceLabel(b)}`}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Individual plans">
+                {marketingPackages.map((p) => (
+                  <option key={p.slug} value={p.slug}>
+                    {`${p.name} · ${monthlyLabel(p)}`}
+                  </option>
+                ))}
+              </optgroup>
             </select>
           </div>
         </div>

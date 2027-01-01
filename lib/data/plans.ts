@@ -7,6 +7,8 @@ export type Plan = {
   timeline: string;
   /** Page allowance, shown as a badge on the card. */
   scope?: string;
+  /** Rush delivery surcharge, listed under the tiers on /pricing. */
+  rush?: string;
   pitch: string;
   featured?: boolean;
   badge?: string;
@@ -21,36 +23,38 @@ export type Plan = {
 /** "$1,250" style money label, used everywhere a price is printed. */
 export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
-/** Build packages. */
+/** Build packages (2027 pricing). */
 export const buildPlans: Plan[] = [
   {
     slug: "starter",
     name: "Starter",
-    price: 750,
-    priceLabel: "$750",
+    price: 997,
+    priceLabel: "$997",
     timeline: "Live in 5–7 business days",
-    scope: "2 pages",
+    scope: "3 pages",
+    rush: "+$250",
     pitch: "A custom site for businesses that need to look professional online, fast.",
     cta: "Start with Starter",
     footnote:
-      "Keep it running smoothly. Add Genova Care for $149/mo. Hosting, security, and peace of mind so your site's always working. Cancel anytime.",
+      "Keep it running smoothly. Add Genova Care for $199/mo. Hosting, security, and peace of mind so your site's always working. Cancel anytime.",
     features: [
-      { text: "Custom-designed, professional website (never a template)" },
+      { text: "Custom-designed, professional website" },
       { text: "Optimized for every device" },
       { text: "Instant lead alerts by email" },
       { text: "Click-to-call & Google Maps" },
       { text: "SEO foundation, built to be found on Google" },
-      { text: "Website visitor analytics" },
+      { text: "1 round of revisions" },
       { text: "14 days of post-launch support" },
     ],
   },
   {
     slug: "growth",
     name: "Growth",
-    price: 2000,
-    priceLabel: "$2,000",
-    timeline: "Live in 7–10 business days",
-    scope: "Up to 5 pages",
+    price: 2950,
+    priceLabel: "$2,950",
+    timeline: "Live in 10–14 business days",
+    scope: "Up to 7 pages",
+    rush: "+$600",
     pitch: "A custom site that covers every service you offer, set up properly on Google.",
     featured: true,
     badge: "Most Popular",
@@ -58,38 +62,43 @@ export const buildPlans: Plan[] = [
     features: [
       { text: "Everything in Starter" },
       { text: "A dedicated page for each service you offer" },
-      { text: "Google Business Profile setup" },
-      { text: 'Local search setup, designed to win "near me" searches' },
-      { text: "Professional copywriting for every page" },
+      { text: "Service-area pages (included in the 7-page limit)" },
+      { text: "Google Business Profile" },
+      { text: "Custom copywriting for every page" },
       { text: "Customer reviews section" },
-      { text: "Organized lead inbox" },
-      { text: "30 days of support" },
+      { text: "Website analytics + Google Search Console setup" },
+      { text: "2 rounds of revisions" },
+      { text: "30 days of post-launch support" },
     ],
   },
   {
     slug: "pro",
     name: "Pro",
-    price: 3500,
-    priceLabel: "$3,500",
-    timeline: "Live in 10–14 business days",
-    scope: "Up to 10 pages",
-    pitch:
-      "Premium custom design, built, optimized and looked after for you, so you never have to touch it.",
+    price: 4950,
+    priceLabel: "$4,950",
+    timeline: "Live in 14–21 business days",
+    scope: "Up to 12 pages",
+    rush: "+$1,000",
+    pitch: "Built, optimized and looked after for you, so you never have to touch it.",
     cta: "Go Pro",
     features: [
       { text: "Everything in Growth" },
-      { text: "Premium custom design & brand polish" },
       { text: "Multi-location & service-area pages" },
-      { text: "Advanced SEO foundation: technical, local & on-page setup" },
-      { text: "Google Search Console setup & connection" },
-      {
-        text: "3 months of Genova Care included (a $447 value)",
-        ai: true,
-      },
-      { text: "Priority delivery & launch support" },
+      { text: "Speed-to-lead automation: instant AI reply + self-booking link" },
+      { text: "Advanced technical SEO" },
+      { text: "3 months of Genova Care included (a $597 value)" },
+      { text: "3 rounds of revisions" },
+      { text: "Priority support" },
     ],
   },
 ];
+
+/**
+ * Lead Leak Fix as an add-on to any website build, for anyone who wants
+ * every lead answered instantly.
+ */
+export const websiteAddOnNote =
+  "Pro includes an instant AI reply and a self-booking link. On any plan, Lead Leak Fix adds missed-call text-back, automatic follow-ups and review requests.";
 
 /** Monthly options: hosting on its own, or full care. Both month to month. */
 export const carePlans: Plan[] = [
@@ -111,8 +120,8 @@ export const carePlans: Plan[] = [
   {
     slug: "care",
     name: "Genova Care",
-    price: 149,
-    priceLabel: "$149",
+    price: 199,
+    priceLabel: "$199",
     cadence: "/mo",
     timeline: "Month to month",
     pitch: "Keep it online, secure, and handled, so you never think about it.",
@@ -122,8 +131,8 @@ export const carePlans: Plan[] = [
     features: [
       { text: "Everything in hosting: managed hosting, SSL, daily backups, uptime monitoring" },
       { text: "Site and contact-form monitoring: if something breaks, we catch it and fix it" },
-      { text: "Unlimited content edits" },
-      { text: "Quarterly check-in: a quick look at what's working and what to fix next" },
+      { text: "Small content edits" },
+      { text: "Quarterly check-in" },
     ],
   },
 ];
@@ -216,11 +225,12 @@ export const catalogImport = { perProduct: 1, minimum: 150 };
  */
 export const storeCare = { price: 299, hours: 3 };
 
-export const rushOptions = [
-  { plan: "Starter", surcharge: "+$200", timeline: "3–4 days" },
-  { plan: "Growth", surcharge: "+$300", timeline: "5–6 days" },
-  { plan: "Pro", surcharge: "+$500", timeline: "7 days" },
-];
+/** Website add-ons quoted in the small print under the tiers. */
+export const extraPagePrice = 150;
+export const extraRevisionPrice = 100;
+
+/** Read from the plans, so each surcharge lives in one place. */
+export const rushOptions = buildPlans.map((p) => ({ plan: p.name, surcharge: p.rush ?? "" }));
 
 /**
  * Feature matrix for the /pricing comparison table.
@@ -234,21 +244,21 @@ export const comparisonRows: {
     group: "The website",
     rows: [
       { label: "Custom-built, mobile-first site", starter: true, growth: true, pro: true },
-      { label: "Designed from scratch, never a template", starter: true, growth: true, pro: true },
-      { label: "Pages included", starter: "2 pages", growth: "Up to 5 pages", pro: "Up to 10 pages" },
+      { label: "Designed from scratch", starter: true, growth: true, pro: true },
+      { label: "Pages included", starter: "3 pages", growth: "Up to 7 pages", pro: "Up to 12 pages" },
+      { label: "Custom copywriting for every page", starter: false, growth: true, pro: true },
       { label: "A page per service you offer", starter: false, growth: true, pro: true },
-      { label: "Professional copywriting", starter: false, growth: true, pro: true },
-      { label: "Premium custom design & brand polish", starter: false, growth: false, pro: true },
+      { label: "Rounds of revisions", starter: "1", growth: "2", pro: "3" },
     ],
   },
   {
     group: "Getting found",
     rows: [
       { label: "SEO foundation (titles, schema, sitemap)", starter: true, growth: true, pro: true },
-      { label: "Google Business Profile setup", starter: false, growth: true, pro: true },
-      { label: '"Near me" local search setup', starter: false, growth: true, pro: true },
-      { label: "Multi-location & service-area pages", starter: false, growth: false, pro: true },
-      { label: "Google Search Console setup & connection", starter: false, growth: false, pro: true },
+      { label: "Google Business Profile", starter: false, growth: true, pro: true },
+      { label: "Website analytics + Google Search Console setup", starter: false, growth: true, pro: true },
+      { label: "Service-area pages", starter: false, growth: "Within 7 pages", pro: "Multi-location" },
+      { label: "Advanced technical SEO", starter: false, growth: false, pro: true },
     ],
   },
   {
@@ -256,19 +266,16 @@ export const comparisonRows: {
     rows: [
       { label: "Instant lead alerts by email", starter: true, growth: true, pro: true },
       { label: "Click-to-call & Google Maps", starter: true, growth: true, pro: true },
-      { label: "Organized lead inbox", starter: false, growth: true, pro: true },
+      { label: "Instant AI reply + self-booking link", starter: false, growth: false, pro: true },
       { label: "Customer reviews section", starter: false, growth: true, pro: true },
     ],
   },
   {
     group: "After launch",
     rows: [
-      { label: "Post-launch support", starter: "14 days", growth: "30 days", pro: "Priority" },
-      { label: "Visitor analytics", starter: true, growth: true, pro: true },
+      { label: "Post-launch support", starter: "14 days", growth: "30 days", pro: "30 days" },
+      { label: "Priority support", starter: false, growth: false, pro: true },
       { label: "Genova Care included", starter: false, growth: false, pro: "3 months" },
-      // Ongoing monitoring and content edits reach Pro clients through the
-      // included 3 months of Genova Care, not as separate Pro line items.
-      { label: "Lead-system monitoring", starter: false, growth: false, pro: "Via Care" },
       { label: "Hosting after launch", starter: "$50/mo or Care", growth: "$50/mo or Care", pro: "Included 3 mo" },
     ],
   },
@@ -279,7 +286,7 @@ export const comparisonRows: {
  * structured, not about results.
  *
  * NOTE: the cost rows deliberately avoid framing a monthly fee as the bad
- * outcome ("$20–$60/mo forever" used to sit here). Genova sells a $149/mo care
+ * outcome ("$20–$60/mo forever" used to sit here). Genova sells a $199/mo care
  * plan, so an argument that recurring cost is inherently a trap argues against
  * our own product. The real distinction is what you get for it and whether
  * it's optional — so that's what these rows compare.
@@ -294,7 +301,7 @@ const minCare = Math.min(...carePlans.map((p) => p.price));
  */
 export const agencyBuildRange = "$5,000 to $15,000";
 
-/** "$750 to $3,500": the website build range, for FAQs and city pages. */
+/** "$997 to $4,950": the website build range, for FAQs and city pages. */
 export const buildRange = `${usd(minBuild)} to ${usd(maxBuild)}`;
 
 export type ComparisonRow = {
@@ -313,7 +320,7 @@ export type ComparisonRow = {
 export const alternativeComparison: ComparisonRow[] = [
   {
     label: "Who builds it",
-    genova: "We do: custom design, copy and launch",
+    genova: "We do: custom design, build and launch",
     diy: "You do, on a template everyone else uses",
     agency: "An assigned team",
   },
@@ -343,7 +350,7 @@ export const alternativeComparison: ComparisonRow[] = [
   },
   {
     label: "Lead follow-up",
-    genova: "Instant alerts in every plan; Lead Leak Fix add-on for instant replies",
+    genova: "Instant alerts in every plan; instant AI replies on Pro",
     diy: "A contact form that emails you",
     agency: "Usually an add-on",
   },
@@ -399,10 +406,9 @@ export const marketingPackages: MarketingPackage[] = [
     slug: "booked-meta",
     name: "Booked Meta",
     promise: "Fill your calendar from Facebook and Instagram.",
-    monthly: 1295,
-    setup: 1150,
+    monthly: 997,
     plusAdSpend: true,
-    minimumMonths: 3,
+    minimumMonths: 6,
     onHomepage: true,
     topBullets: [
       "Meta lead campaigns with instant reply to every lead",
@@ -421,10 +427,9 @@ export const marketingPackages: MarketingPackage[] = [
     slug: "booked-google",
     name: "Booked Google",
     promise: "Show up when customers search, and book them before your competitors call back.",
-    monthly: 1295,
-    setup: 1150,
+    monthly: 997,
     plusAdSpend: true,
-    minimumMonths: 3,
+    minimumMonths: 6,
     onHomepage: true,
     topBullets: [
       "Google Search ads with a landing page for each core service",
@@ -482,6 +487,27 @@ export const marketingPackages: MarketingPackage[] = [
     ],
   },
   {
+    slug: "seen",
+    name: "Seen",
+    promise: "Show up in their feed every week, not just when they search.",
+    monthly: 3500,
+    minimumMonths: 3,
+    onHomepage: true,
+    topBullets: [
+      "One monthly on-location shoot (video, photo, drone)",
+      "8 edited short-form videos and 20+ edited photos a month",
+      "Social and Nextdoor posting, plus review management",
+    ],
+    included: [
+      "One monthly on-location shoot (video, photo, drone)",
+      "8 edited short-form videos a month",
+      "20+ edited photos a month",
+      "Social posting on your accounts",
+      "Nextdoor posting",
+      "Review management",
+    ],
+  },
+  {
     slug: "lead-leak-fix",
     name: "Lead Leak Fix",
     promise: "Stop losing the leads you already get.",
@@ -509,11 +535,11 @@ export const marketingPackages: MarketingPackage[] = [
 export const getMarketingPackage = (slug: string) =>
   marketingPackages.find((p) => p.slug === slug);
 
-/** "$1,295/mo + ad spend" */
+/** "$997/mo + ad spend" */
 export const monthlyLabel = (p: MarketingPackage) =>
   `${usd(p.monthly)}/mo${p.plusAdSpend ? " + ad spend" : ""}`;
 
-/** "$1,250 setup + $475/mo", "$1,295/mo + ad spend", "$1,500/mo" */
+/** "$1,250 setup + $475/mo", "$997/mo + ad spend", "$1,500/mo" */
 export const fullPriceLabel = (p: MarketingPackage) =>
   p.setup && !p.plusAdSpend
     ? `${usd(p.setup)} setup + ${usd(p.monthly)}/mo`
@@ -523,6 +549,85 @@ export const minimumLabel = (p: MarketingPackage) =>
   `${p.minimumMonths}-month minimum, then month to month`;
 
 export const marketingFrom = Math.min(...marketingPackages.map((p) => p.monthly));
+
+/**
+ * Marketing bundles: several packages plus a website at one monthly price.
+ * Shown above the individual plans on /marketing, /pricing and the homepage.
+ */
+export type Bundle = {
+  slug: string;
+  name: string;
+  promise: string;
+  monthly: number;
+  plusAdSpend?: boolean;
+  features: string[];
+  cta: string;
+  featured?: boolean;
+  badge?: string;
+};
+
+export const bundles: Bundle[] = [
+  {
+    slug: "launch-pad",
+    name: "Launch Pad",
+    promise: "Everything you need to look legit and never miss a lead.",
+    monthly: 997,
+    cta: "Start with Launch Pad",
+    features: [
+      "Growth website included",
+      "Genova Care (hosting, monitoring, small edits)",
+      "Lead Leak Fix: instant text & email reply, missed-call text-back, online booking, automatic follow-ups",
+      "Monthly Google Business Profile posts + review requests",
+    ],
+  },
+  {
+    slug: "booked-found",
+    name: "Booked + Found",
+    promise: "Get found on Google, get booked from ads, and never lose a lead.",
+    monthly: 2497,
+    plusAdSpend: true,
+    featured: true,
+    badge: "Best value",
+    cta: "Choose Booked + Found",
+    features: [
+      "Booked Google: search ads, landing page per core service, monthly report",
+      "Found: local SEO, new service & city pages monthly, AI search visibility, Google Business Profile management",
+      "Lead Leak Fix",
+      "Growth website included",
+    ],
+  },
+  {
+    slug: "full-engine",
+    name: "Full Engine",
+    promise: "Every channel, one team. Own your market.",
+    monthly: 6197,
+    plusAdSpend: true,
+    cta: "Choose Full Engine",
+    features: [
+      "Booked Google + Booked Meta (Google Search and Facebook/Instagram ads)",
+      "Found: local SEO, AI search visibility, Google Business Profile management",
+      "Seen: monthly shoot, 8 short-form videos, 20+ photos, social posting, Nextdoor, review management",
+      "Lead Leak Fix",
+      "Pro website included",
+    ],
+  },
+];
+
+export const bundleMinimum = "6-month minimum, then month to month";
+
+/** "+ ad spend · No setup fee" */
+export const bundleNote = (b: Bundle) => `${b.plusAdSpend ? "+ ad spend · " : ""}No setup fee`;
+
+/** "$2,497/mo + ad spend" */
+export const bundlePriceLabel = (b: Bundle) =>
+  `${usd(b.monthly)}/mo${b.plusAdSpend ? " + ad spend" : ""}`;
+
+/** The fourth card beside the bundles. Links to the discovery-call booking page. */
+export const customPlan = {
+  title: "Need something different?",
+  body: "We'll build a plan around your business on a quick call.",
+  cta: "Book a discovery call",
+};
 
 /** The free front-door offer. Used on the homepage, Lead Leak Fix page and contact form. */
 export const leadLeakAudit = {
@@ -538,12 +643,12 @@ export const oneTimeServices = [
   {
     slug: "ad-launch-setup",
     name: "Ad Launch Setup",
-    price: 1500,
-    priceLabel: `${usd(1500)} + ad spend`,
+    price: 997,
+    priceLabel: `${usd(997)} + ad spend`,
     promise: "Your first campaign, built and launched in your own ad account.",
     body:
       "We build and launch your first campaign in your own ad account (research, one landing page with instant reply and booking, tracking), check in at 30 days, and hand you a run-it-yourself guide.",
-    credit: `${usd(750)} off your first month if you move to Booked Meta or Booked Google within 30 days.`,
+    credit: `${usd(300)} off your first month if you move to Booked Meta or Booked Google within 30 days.`,
   },
   {
     slug: "content-day",
@@ -567,6 +672,6 @@ export const marketingFinePrint: { q: string; a: string }[] = [
   },
   {
     q: "Is there a contract?",
-    a: "A 3-month minimum on marketing (6 on Found), then month to month. You own your ad accounts, landing pages and data.",
+    a: "All bundles, Booked Meta, Booked Google and Found have a 6-month minimum. The other marketing packages have a 3-month minimum. After that, they go month to month. You own your ad accounts, landing pages and data.",
   },
 ]

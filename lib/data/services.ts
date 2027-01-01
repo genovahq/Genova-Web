@@ -41,9 +41,9 @@ export const services: Service[] = [
     title: "Website Design & Development",
     metaTitle: "Custom Website Design | Orlando, FL",
     metaDescription:
-      "Custom website design for service businesses: designed and coded from scratch, never a template. Mobile-first, fast, and live in as little as 5 business days. Orlando-based, serving all of Florida.",
+      "Custom website design for service businesses: designed and coded from scratch. Mobile-first, fast, and live in as little as 5 business days. Orlando-based, serving all of Florida.",
     kicker: "Custom website design",
-    h1: "Custom made, never a template.",
+    h1: "Custom made for your business.",
     lead:
       "Your website is often the first thing a customer sees. We design and code every site from scratch around your business, so it looks as good as your work and makes you look established from the first click.",
     problem: {
@@ -55,7 +55,7 @@ export const services: Service[] = [
       {
         title: "Designed from scratch",
         body:
-          "No templates, no page builders, no stock theme. Layout, type and color are designed around your brand and your customers, then hand-coded.",
+          "Layout, type and color are designed around your brand and your customers, then hand-coded.",
       },
       {
         title: "Mobile-first, genuinely",
@@ -68,7 +68,7 @@ export const services: Service[] = [
           "Static rendering, optimized images, and self-hosted fonts. Custom code means no page-builder bloat, so speed is built in, not bolted on at the end.",
       },
       {
-        title: "Copy written for you",
+        title: "Copywriting on Growth and Pro",
         body:
           "We write the page around what your customer is actually worried about (price, timeline, whether you'll show up) instead of filling space with industry adjectives.",
       },
@@ -84,7 +84,7 @@ export const services: Service[] = [
       },
     ],
     outcomes: [
-      "A site that looks like your business, not a template",
+      "A site that looks like your business",
       "A visitor can tell what you do and where within five seconds",
       "Loads fast on a phone with two bars",
       "Reads and ranks properly in Google",
@@ -92,7 +92,7 @@ export const services: Service[] = [
     faq: [
       {
         q: "Do I need to write the content?",
-        a: "No. The 10-question intake gives us enough to write the first draft. You review and correct it. That's usually faster than starting from a blank page.",
+        a: "Not on Growth or Pro. Custom copywriting for every page is included: the 10-question intake gives us enough to write the first draft, and you review and correct it.",
       },
       {
         q: "Can you match my existing branding?",
@@ -103,7 +103,7 @@ export const services: Service[] = [
         a: "We can rebuild on your existing domain and keep the URLs that already rank, so you don't lose the search traffic you've built up.",
       },
     ],
-    inPlans: "Every plan is custom designed and coded, from Starter up. Want every lead answered instantly? Add Lead Leak Fix to any build.",
+    inPlans: "Every plan is custom designed and coded, from Starter up. Pro includes an instant AI reply and a self-booking link. Add Lead Leak Fix to any plan for missed-call text-back and automatic follow-ups.",
   },
   {
     slug: "online-stores",
@@ -154,7 +154,7 @@ export const services: Service[] = [
       },
     ],
     outcomes: [
-      "A store that looks like your brand, not a template",
+      "A store that looks like your brand",
       "Product pages that answer buyers' questions before they ask",
       "No surprise costs at checkout",
       "Big-ticket inquiries captured, not lost",
@@ -186,7 +186,7 @@ export const services: Service[] = [
     tiers: {
       kicker: "Store packages",
       title: "Three ways to launch your store.",
-      lead: "Every store is custom-coded, not a template with your logo swapped in. Pick the level of design and complexity your business needs.",
+      lead: "Every store is custom-coded around your brand. Pick the level of design and complexity your business needs.",
       plans: storePlans,
       notes: [
         {
@@ -290,7 +290,7 @@ export const services: Service[] = [
     title: "Website Care Plans",
     metaTitle: "Website Maintenance & Care Plans | Genova Web",
     metaDescription:
-      `Managed hosting, SSL, daily backups, uptime and lead-system monitoring, and unlimited content edits. Hosting from {hostingPrice}, Genova Care from {carePrice}, month to month.`,
+      `Managed hosting, SSL, daily backups, uptime and lead-system monitoring, and small content edits. Hosting from {hostingPrice}, Genova Care from {carePrice}, month to month.`,
     kicker: "Ongoing care",
     h1: "Launch is day one. Care is every day after.",
     lead:
@@ -314,7 +314,7 @@ export const services: Service[] = [
       {
         title: "Content edits",
         body:
-          "Unlimited content edits on Genova Care: new service, new price, new hours, a swapped photo. Send it, we ship it.",
+          "Small content edits on Genova Care: new service, new price, new hours, a swapped photo. Send it, we ship it.",
       },
       {
         title: "Quarterly check-in",
@@ -335,7 +335,7 @@ export const services: Service[] = [
       },
       {
         q: "Do I have to take a care plan?",
-        a: `No. It's optional on every build. If you just need the site online, hosting on its own is {hostingPrice}. Genova Care at {carePrice} adds lead-system monitoring, unlimited content edits, and a quarterly check-in. Pro includes three months of Genova Care so you can judge it before deciding.`,
+        a: `No. It's optional on every build. If you just need the site online, hosting on its own is {hostingPrice}. Genova Care at {carePrice} adds lead-system monitoring, small content edits, and a quarterly check-in. Pro includes three months of Genova Care so you can judge it before deciding.`,
       },
       {
         q: "What does hosting cost if I don't want a care plan?",

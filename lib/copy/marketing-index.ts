@@ -13,7 +13,13 @@ export const marketingIndexCopy = {
     sub: "Ads, Google and instant follow-up on every lead, run by one team in {city}.",
     secondaryCta: "See pricing",
   },
+  bundles: {
+    kicker: "Bundles",
+    title: "One monthly price. Website included.",
+    lead: "Your website, your marketing and your follow-up, handled by one team.",
+  },
   packages: {
+    heading: "Individual plans",
     kicker: "Packages",
     title: "Pick where your next customers come from.",
   },

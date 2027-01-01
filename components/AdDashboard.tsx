@@ -4,7 +4,7 @@ import styles from "./AdDashboard.module.css";
  * Illustrative ad-platform dashboards for the marketing packages: a search
  * campaign view (Booked Google), a Local Services lead list (Booked LSA), a
  * Facebook & Instagram campaign view (Booked Meta), a Business Profile view
- * (Found) and a lead inbox (Lead Leak Fix).
+ * (Found), a content calendar (Seen) and a lead inbox (Lead Leak Fix).
  *
  * Honesty rules: coded sketches, not screenshots; no platform logos; every
  * one is labelled "Example data"; no spend, budget or cost figures (those are
@@ -23,6 +23,8 @@ type Dashboard = {
   chart: { kind: "line" | "bars"; points: number[]; caption: string };
   rows: Row[];
   rowsLabel: string;
+  /** Replaces the default caption under the full-size version. */
+  note?: string;
 };
 
 const dashboards: Record<string, Dashboard> = {
@@ -98,6 +100,25 @@ const dashboards: Record<string, Dashboard> = {
       { name: "water heater repair", meta: "Map pack", status: "Top 3", tone: "good" },
       { name: "emergency plumber", meta: "Map pack", status: "Climbing", tone: "new" },
     ],
+  },
+  seen: {
+    title: "Content calendar",
+    tab: "This month",
+    accent: "#c2379a",
+    kpis: [
+      { label: "Videos", value: "8" },
+      { label: "Edited photos", value: "20+" },
+      { label: "On-location shoot", value: "1" },
+      { label: "Accounts", value: "Yours" },
+    ],
+    chart: { kind: "bars", points: [5, 7, 6, 8], caption: "Posts per week" },
+    rowsLabel: "Up next",
+    rows: [
+      { name: "Before & after · short video", meta: "Social", status: "Posted", tone: "good" },
+      { name: "Finished job · photo set", meta: "Nextdoor", status: "Scheduled", tone: "new" },
+      { name: "Meet the crew · short video", meta: "Social", status: "Editing", tone: "muted" },
+    ],
+    note: "Illustrative example. Your posts go out on accounts you own.",
   },
   "lead-leak-fix": {
     title: "Lead inbox",
@@ -234,7 +255,7 @@ export default function AdDashboard({
       </div>
       {!compact ? (
         <figcaption className={styles.caption}>
-          Illustrative example. Your dashboard shows your own numbers, in accounts you own.
+          {d.note ?? "Illustrative example. Your dashboard shows your own numbers, in accounts you own."}
         </figcaption>
       ) : null}
     </figure>

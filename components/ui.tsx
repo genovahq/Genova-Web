@@ -7,14 +7,17 @@ export function SectionHead({
   title,
   lead,
   as: Tag = "h2",
+  small = false,
 }: {
   kicker?: string;
   title: ReactNode;
   lead?: ReactNode;
   as?: "h1" | "h2";
+  /** A quieter heading for a secondary section. */
+  small?: boolean;
 }) {
   return (
-    <div className="block-head" data-anim="heading">
+    <div className={`block-head${small ? " block-head-sm" : ""}`} data-anim="heading">
       {kicker && <span className="kicker">{kicker}</span>}
       <Tag>{title}</Tag>
       {lead && <p className="lead">{lead}</p>}

@@ -6,6 +6,8 @@ import {
   carePlans,
   storePlans,
   marketingPackages,
+  bundles,
+  bundleNote,
   leadLeakAudit,
   usd,
   fullPriceLabel,
@@ -18,6 +20,7 @@ import { BrowserFrame, LeadAlertMock, CareMock } from "@/components/home/Frames"
 import Reviews from "@/components/home/Reviews";
 import { TeamCard } from "@/components/Team";
 import CardScroller from "@/components/CardScroller";
+import { BundleFinePrint } from "@/components/BundleTiers";
 import AdDashboard from "@/components/AdDashboard";
 import styles from "@/components/home/home.module.css";
 import HeroHeadline from "@/components/motion/HeroHeadline";
@@ -135,7 +138,34 @@ export default async function HomePage() {
           <h2 className={styles.h2} data-anim="heading">
             {c.marketing.title}
           </h2>
-          <CardScroller label="Marketing packages" className={styles.mktGrid}>
+          <div className={styles.priceGrid}>
+            {bundles.map((b) => (
+              <div
+                className={`${styles.price} ${b.featured ? styles.priceFeat : ""}`}
+                key={b.slug}
+                data-anim="card"
+              >
+                {b.badge && <span className={styles.priceBadge}>{b.badge}</span>}
+                <span className={styles.priceName}>{b.name}</span>
+                <span className={styles.priceNum}>
+                  {usd(b.monthly)}
+                  <small>/mo</small>
+                </span>
+                <span className={styles.priceNote}>{bundleNote(b)}</span>
+                <p>{b.promise}</p>
+                <Link
+                  href={`/marketing#${b.slug}`}
+                  className={b.featured ? styles.btnGrad : styles.btnLine}
+                >
+                  {c.marketing.cardLink}
+                </Link>
+              </div>
+            ))}
+          </div>
+          <BundleFinePrint />
+
+          <h3 className={styles.h3Sub} data-anim="heading">{c.marketing.individualTitle}</h3>
+          <CardScroller label="Individual marketing plans" className={styles.mktGrid}>
             {homeMarketing.map((p) => (
               <Link href={`/marketing/${p.slug}`} className={styles.price} key={p.slug} data-anim="card">
                 <AdDashboard slug={p.slug} compact className={styles.mktDash} />

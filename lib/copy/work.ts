@@ -74,7 +74,7 @@ export const workCopy = {
       {
         n: "08",
         t: "Measurement from day one",
-        b: "Analytics connected at launch (plus Search Console on Pro), so month two is a conversation about data instead of a conversation about opinions.",
+        b: "Website analytics and Google Search Console set up at launch on Growth and Pro, so month two is a conversation about data instead of a conversation about opinions.",
       },
     ],
   },

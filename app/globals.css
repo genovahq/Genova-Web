@@ -220,6 +220,10 @@ svg {
   max-width: 22ch;
   margin-bottom: 18px;
 }
+.block-head-sm h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  margin-bottom: 12px;
+}
 .block-head p.lead {
   color: var(--muted);
   max-width: 54ch;
@@ -485,19 +489,19 @@ h3 {
   translate: -50% 0;
   width: min(760px, calc(100vw - 28px));
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 34px;
-  padding: 28px 30px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  padding: 28px 32px 22px;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 26px;
   box-shadow: 0 30px 70px rgba(14, 13, 18, 0.14);
   animation: panel-in var(--dur) var(--ease-out);
 }
-/* One-column dropdown (Marketing, Websites, Industries). */
-.nav-panel.nav-panel-one {
-  width: min(400px, calc(100vw - 28px));
-  grid-template-columns: 1fr;
+/* Each column runs full height so the "All…" links line up at the bottom. */
+.nav-panel-col {
+  display: flex;
+  flex-direction: column;
 }
 .nav-panel[hidden] {
   display: none;
@@ -535,66 +539,29 @@ h3 {
   margin-bottom: 10px;
 }
 .nav-panel-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding: 11px 12px;
+  display: block;
+  padding: 9px 12px;
   margin: 0 -12px;
   border-radius: 12px;
-  text-decoration: none;
-  transition: background var(--dur);
-}
-.nav-panel-item span {
   font-family: var(--font-sora), sans-serif;
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   color: var(--text);
-}
-.nav-panel-item small {
-  font-size: 0.8rem;
-  color: var(--muted);
-  white-space: nowrap;
+  text-decoration: none;
+  transition: background var(--dur), color var(--dur);
 }
 .nav-panel-item:hover,
 .nav-panel-item:focus-visible,
 .nav-panel-item[aria-current="page"] {
   background: rgba(123, 47, 190, 0.07);
 }
-.nav-panel-item:hover span,
-.nav-panel-item[aria-current="page"] span {
-  color: var(--accent);
-}
-.nav-panel-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.nav-panel-chips a {
-  display: inline-block;
-  font-family: var(--font-sora), sans-serif;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--text);
-  text-decoration: none;
-  padding: 8px 14px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--line);
-  transition: border-color var(--dur), background var(--dur), color var(--dur);
-}
-.nav-panel-chips a:hover,
-.nav-panel-chips a:focus-visible,
-.nav-panel-chips a[aria-current="page"] {
-  border-color: var(--line-purple);
-  background: rgba(123, 47, 190, 0.07);
+.nav-panel-item:hover,
+.nav-panel-item[aria-current="page"] {
   color: var(--accent);
 }
 .nav-panel-extra {
-  margin-top: 18px;
+  margin-top: auto;
   padding-top: 14px;
-  border-top: 1px solid var(--line);
-  display: grid;
-  gap: 2px;
 }
 .nav-panel-extra a {
   display: inline-block;
@@ -831,8 +798,7 @@ h3 {
   }
 }
 
-/* Three menus + four links fit down to ~1120px; below that, the menu
-   button takes over. The phone icon stays so calling is one tap. */
+/* Below 1120px the menu button takes over. The phone icon stays so calling is one tap. */
 @media (max-width: 1120px) {
   .nav-links,
   .nav .nav-cta {
@@ -1074,6 +1040,18 @@ h3 {
   border: 1px solid var(--line-purple);
   border-radius: var(--radius-pill);
   padding: 4px 10px;
+}
+
+/* A full-sentence note on a card. .tag is only for one- or two-word labels. */
+.svc-note {
+  display: block;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text);
 }
 
 /* Card that is entirely a link */
@@ -1487,6 +1465,55 @@ a.svc:hover .more .arw {
   color: var(--accent);
 }
 
+/* Marketing bundles: the custom-plan card runs full width under the three.
+   On tablets (two columns) it fills the space beside the third bundle. */
+.bundle-tiers {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+.tier.tier-custom {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding-block: 30px;
+}
+.tier-custom h3 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+.tier-custom p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.tier-custom .tier-btn {
+  flex-shrink: 0;
+  padding-inline: 28px;
+}
+@media (max-width: 1060px) {
+  .bundle-tiers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tier.tier-custom {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+  }
+}
+@media (max-width: 680px) {
+  .bundle-tiers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.individual-plans {
+  margin-top: 72px;
+}
+.individual-plans .mkt-scroller {
+  margin-top: 28px;
+}
+
 .pricing-notes {
   margin-top: 26px;
   display: flex;
@@ -1508,6 +1535,14 @@ a.svc:hover .more .arw {
   max-width: 70ch;
 }
 
+.tier-fine-print {
+  margin-top: 22px;
+  max-width: none;
+  line-height: 1.7;
+}
+.tier-fine-print a {
+  color: var(--accent);
+}
 .care-tiers {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2432,6 +2467,56 @@ input[type="range"]::-moz-range-thumb {
   background-repeat: no-repeat;
   padding-right: 42px;
 }
+/* ROI calculator dropdown: where the browser lets us style the open list, it
+   matches the site and scrolls inside itself. Other browsers keep their own
+   list, which scrolls natively. */
+@supports (appearance: base-select) {
+  .fg .roi-select,
+  .roi-select::picker(select) {
+    appearance: base-select;
+  }
+  .roi-select::picker-icon {
+    display: none;
+  }
+  .roi-select::picker(select) {
+    max-height: 300px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color-scheme: light;
+    scrollbar-width: thin;
+    margin-block: 6px;
+    padding: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--line-purple);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(14, 13, 18, 0.18);
+  }
+  .roi-select optgroup {
+    padding-top: 6px;
+    font-family: var(--font-sora), sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .roi-select option {
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-family: var(--font-inter), sans-serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .roi-select option:hover,
+  .roi-select option:focus-visible {
+    background: rgba(123, 47, 190, 0.08);
+  }
+  .roi-select option:checked {
+    font-weight: 600;
+    color: var(--accent);
+  }
+}
 .fg input::placeholder,
 .fg textarea::placeholder {
   color: var(--muted-dim);
@@ -3278,114 +3363,6 @@ footer .btn-ghost {
   fill: #f5a524;
 }
 
-/* --------------------------------------------------------------------------
-   Price-lock announcement (components/PriceLockBanner.tsx)
-   Floats at the bottom so it never meets the nav pill fixed at the top, and
-   appearing after load never moves page content. Sits under the mobile menu.
-   -------------------------------------------------------------------------- */
-.price-lock {
-  position: fixed;
-  left: 50%;
-  bottom: max(16px, env(safe-area-inset-bottom));
-  translate: -50% 0;
-  z-index: calc(var(--z-menu) - 1);
-  width: max-content;
-  max-width: calc(100% - 28px);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 8px 8px 8px 22px;
-  border-radius: var(--radius-pill);
-  background: var(--purple);
-  color: #fff;
-  box-shadow: 0 14px 40px rgba(78, 28, 125, 0.35);
-  animation: price-lock-in 420ms var(--ease-out) both;
-}
-@keyframes price-lock-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.price-lock-text {
-  font-family: var(--font-sora), sans-serif;
-  font-size: 0.86rem;
-  font-weight: 600;
-  line-height: 1.4;
-  margin: 0;
-}
-.price-lock-short {
-  display: none;
-}
-.price-lock-link {
-  color: #fff;
-  font-weight: 800;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  white-space: nowrap;
-}
-.price-lock-link:hover {
-  text-decoration-thickness: 2px;
-}
-.price-lock-close {
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
-  cursor: pointer;
-  transition: background var(--dur);
-}
-.price-lock-close:hover {
-  background: rgba(255, 255, 255, 0.28);
-}
-.price-lock-close svg {
-  width: 12px;
-  height: 12px;
-}
-/* The site-wide focus ring is purple, which vanishes on the purple pill. */
-.price-lock-link:focus-visible,
-.price-lock-close:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-}
-
-@media (max-width: 640px) {
-  .price-lock {
-    gap: 10px;
-    padding: 6px 6px 6px 18px;
-  }
-  .price-lock-long {
-    display: none;
-  }
-  .price-lock-short {
-    display: inline;
-  }
-  .price-lock-text {
-    font-size: 0.8rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .price-lock {
-    animation: none;
-  }
-}
-
-@media print {
-  .price-lock {
-    display: none;
-  }
-}
-
 /* Sideways card row (marketing packages): same on desktop and phone. */
 .card-scroller {
   position: relative;
@@ -3639,6 +3616,162 @@ footer .btn-ghost {
   }
   .team-how {
     margin-top: 44px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Nova chat (components/NovaChat.tsx). The @n8n/chat stylesheet arrives later
+   from the CDN and sets its own defaults on :root, so these sit on html:root
+   to win regardless of order.
+   -------------------------------------------------------------------------- */
+html:root {
+  --chat--font-family: var(--font-poppins), var(--font-inter), sans-serif;
+  --chat--color--primary: #7b2fbe;
+  --chat--color--primary-shade-50: #6d28b0;
+  --chat--color--primary--shade-100: #4e1c7d;
+  --chat--color--secondary: #7b2fbe;
+  --chat--color-secondary-shade-50: #6d28b0;
+  --chat--color-dark: #0e0d12;
+  --chat--color-light: #f6f4ef;
+  --chat--color-light-shade-50: rgba(14, 13, 18, 0.1);
+  --chat--color-light-shade-100: rgba(14, 13, 18, 0.1);
+  --chat--color-typing: #7b2fbe;
+
+  --chat--window--width: 330px;
+  --chat--window--height: min(450px, calc(100dvh - 104px));
+  --chat--window--bottom: max(20px, env(safe-area-inset-bottom));
+  --chat--window--right: 20px;
+  --chat--window--margin-bottom: 12px;
+  --chat--window--border: 1px solid var(--line-purple);
+  --chat--window--border-radius: 20px;
+  /* Under the phone menu while closed; raised above the nav while open. */
+  --chat--window--z-index: 89;
+
+  --chat--header--background: linear-gradient(120deg, #0b0a10 35%, #2a1145 100%);
+  --chat--header--color: #ffffff;
+  --chat--header--padding: 14px 18px;
+  --chat--heading--font-size: 1rem;
+  --chat--subtitle--font-size: 0.78rem;
+  --chat--subtitle--line-height: 1.5;
+
+  --chat--message--font-size: 0.85rem;
+  --chat--message--padding: 9px 13px;
+  --chat--message--border-radius: 14px;
+  --chat--message--margin-bottom: 8px;
+  --chat--message--bot--border: 1px solid rgba(14, 13, 18, 0.1);
+  --chat--message--user--background: #7b2fbe;
+
+  --chat--toggle--size: 46px;
+  --chat--toggle--width: auto;
+  --chat--toggle--border-radius: 100px;
+  --chat--toggle--background: #0e0d12;
+  --chat--toggle--hover--background: #241038;
+  --chat--toggle--active--background: #4e1c7d;
+
+  /* 16px minimum stops iOS zooming the page on focus. */
+  --chat--input--font-size: 16px;
+  --chat--input--padding: 11px 14px;
+  --chat--input--text-color: #0e0d12;
+  --chat--input--send--button--background-hover: rgba(123, 47, 190, 0.08);
+  --chat--textarea--height: 46px;
+  --chat--textarea--max-height: 8rem;
+}
+#n8n-chat {
+  color-scheme: light;
+}
+#n8n-chat[data-open="true"] {
+  --chat--window--z-index: 150;
+}
+#n8n-chat .chat-heading h1 {
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+}
+#n8n-chat .chat-header {
+  gap: 2px;
+}
+#n8n-chat .chat-header p {
+  color: rgba(255, 255, 255, 0.78);
+}
+#n8n-chat .chat-window {
+  box-shadow: 0 24px 60px rgba(14, 13, 18, 0.22);
+}
+/* Closed: an "Ask Nova" pill. Open: a round button with the package's arrow. */
+#n8n-chat .chat-window-toggle {
+  gap: 9px;
+  padding: 0 19px 0 17px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 30px rgba(14, 13, 18, 0.28);
+  font-family: var(--font-poppins), var(--font-inter), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+#n8n-chat:not([data-open="true"]) .chat-window-toggle svg {
+  display: none;
+}
+#n8n-chat:not([data-open="true"]) .chat-window-toggle::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--purple-bright);
+}
+#n8n-chat:not([data-open="true"]) .chat-window-toggle::after {
+  content: "Ask Nova";
+}
+#n8n-chat[data-open="true"] .chat-window-toggle {
+  width: var(--chat--toggle--size);
+  padding: 0;
+}
+#n8n-chat .chat-window-toggle:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+#n8n-chat .chat-message-markdown a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+#n8n-chat .chat-message-from-user .chat-message-markdown a {
+  color: inherit;
+}
+#n8n-chat .chat-message-markdown li::marker {
+  color: var(--purple);
+}
+/* The focus ring goes around the whole input bar, not just the text box. */
+#n8n-chat .chat-inputs textarea:focus-visible {
+  outline: none;
+}
+#n8n-chat .chat-footer {
+  position: relative;
+}
+#n8n-chat .chat-footer:focus-within::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(123, 47, 190, 0.55);
+  border-radius: 0 0 19px 19px;
+  pointer-events: none;
+}
+@media (max-width: 560px) {
+  html:root {
+    --chat--window--width: min(330px, calc(100vw - 24px));
+    --chat--window--right: 12px;
+    --chat--window--bottom: max(12px, env(safe-area-inset-bottom));
+    --chat--window--margin-bottom: 10px;
+    --chat--window--height: min(430px, calc(100dvh - 90px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root {
+    --chat--transition-duration: 0s;
+  }
+}
+@media print {
+  #n8n-chat {
+    display: none;
   }
 }
 

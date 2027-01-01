@@ -14,7 +14,9 @@ export const pricingCopy = {
   },
   marketing: {
     kicker: "Get booked",
-    title: "Marketing packages.",
+    bundlesTitle: "Bundles.",
+    bundlesLead: "Your website, your marketing and your follow-up in one monthly price.",
+    individualTitle: "Individual plans",
     lead: "Booked Meta and Booked Google are the same price; on the strategy call we recommend the platform that fits your business. Ad spend is paid directly to Google or Meta, never marked up.",
     auditLead: "Not sure where leads are slipping?",
   },
@@ -26,7 +28,7 @@ export const pricingCopy = {
   websites: {
     kicker: "Get seen",
     title: "Custom websites.",
-    lead: "Every site is custom made: designed and coded from scratch for your business, never a template. Every plan is a complete, finished website; the difference is how much ground it covers.",
+    lead: "Every site is custom made: designed and coded from scratch for your business. Every plan is a complete, finished website; the difference is how much ground it covers.",
     rushLead: "Need it sooner?",
     rushPrefix: "Rush delivery available:",
     timelineNote: "Most projects launch sooner. Timelines depend on how quickly content, photos, and feedback are provided.",
@@ -60,11 +62,11 @@ export const pricingCopy = {
     websiteItems: [
       {
         q: "What does a website include?",
-        a: "Custom design, copy, build and launch, never a template. 50% up front, 50% once you've approved the finished site. No setup or launch fees.",
+        a: "Custom design, build and launch on every plan. Custom copywriting for every page is included on Growth and Pro. 50% up front, 50% once you've approved the finished site. No setup or launch fees.",
       },
       {
         q: "Do I need a care plan?",
-        a: "No. Hosting is {hostingPrice} on its own. Genova Care at {carePrice} adds monitoring, unlimited edits and a quarterly check-in. Both are month to month.",
+        a: "No. Hosting is {hostingPrice} on its own. Genova Care at {carePrice} adds monitoring, small content edits and a quarterly check-in. Both are month to month.",
       },
       {
         q: "Who owns the website?",

@@ -3,6 +3,8 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { SectionHead, Crumbs, FaqList, FinalCta } from "@/components/ui";
 import PricingTiers from "@/components/PricingTiers";
+import WebsiteFinePrint from "@/components/WebsiteFinePrint";
+import BundleTiers from "@/components/BundleTiers";
 import MarketingTiers from "@/components/MarketingTiers";
 import JsonLd from "@/components/JsonLd";
 import Comparison from "@/components/Comparison";
@@ -17,7 +19,12 @@ import {
   leadLeakAudit,
   marketingFrom,
   usd,
+  websiteAddOnNote,
+  fullPriceLabel,
+  getMarketingPackage,
 } from "@/lib/data/plans";
+
+const leadLeakFix = getMarketingPackage("lead-leak-fix");
 import { pricingSchema, faqSchema, breadcrumbSchema } from "@/lib/schema";
 import { getContent, getContentClean } from "@/sanity/fetch";
 
@@ -91,10 +98,14 @@ export default async function PricingPage() {
         <div className="wrap">
           <SectionHead
             kicker={c.marketing.kicker}
-            title={c.marketing.title}
-            lead={c.marketing.lead}
+            title={c.marketing.bundlesTitle}
+            lead={c.marketing.bundlesLead}
           />
-          <MarketingTiers packages={marketingPackages} />
+          <BundleTiers />
+          <div className="individual-plans" id="individual-plans">
+            <SectionHead small title={c.marketing.individualTitle} lead={c.marketing.lead} />
+            <MarketingTiers packages={marketingPackages} />
+          </div>
           <div className="pricing-notes reveal">
             <div className="rush">
               <b>{c.marketing.auditLead}</b> {leadLeakAudit.body}{" "}
@@ -144,6 +155,7 @@ export default async function PricingPage() {
             lead={c.websites.lead}
           />
           <PricingTiers plans={buildPlans} />
+          <WebsiteFinePrint />
 
           <div className="pricing-notes reveal">
             <div className="rush">
@@ -151,10 +163,16 @@ export default async function PricingPage() {
               {rushOptions.map((r, i) => (
                 <span key={r.plan}>
                   {i > 0 ? ", " : ""}
-                  {r.plan} {r.surcharge} ({r.timeline})
+                  {r.plan} {r.surcharge}
                 </span>
               ))}
               .
+            </div>
+            <div className="rush">
+              <b>Add Lead Leak Fix:</b> {websiteAddOnNote}{" "}
+              <Link href="/marketing/lead-leak-fix" style={{ color: "var(--accent)" }}>
+                {leadLeakFix ? fullPriceLabel(leadLeakFix) : "See Lead Leak Fix"} <span className="arw">→</span>
+              </Link>
             </div>
             <div className="timeline-note">{c.websites.timelineNote}</div>
           </div>

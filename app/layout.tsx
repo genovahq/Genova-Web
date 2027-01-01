@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Michroma, Sora, Inter } from "next/font/google";
+import { Michroma, Sora, Inter, Poppins } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import PriceLockBanner from "@/components/PriceLockBanner";
 import RevealProvider from "@/components/RevealProvider";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { ContactTracking } from "@/components/ContactTracking";
@@ -14,6 +13,7 @@ import { draftMode } from "next/headers";
 import { VisualEditing } from "next-sanity/visual-editing";
 import { SanityLive } from "@/sanity/live";
 import HideOnStudio from "@/components/HideOnStudio";
+import NovaChat from "@/components/NovaChat";
 import "./globals.css";
 
 /*
@@ -42,6 +42,16 @@ const inter = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-inter",
+});
+
+// Only the Nova chat uses Poppins, so it isn't preloaded: the browser fetches it
+// when the chat appears.
+const poppins = Poppins({
+  weight: ["400", "500", "600"],
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+  variable: "--font-poppins",
 });
 
 export const metadata: Metadata = {
@@ -118,7 +128,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang="en"
-      className={`${michroma.variable} ${sora.variable} ${inter.variable}`}
+      className={`${michroma.variable} ${sora.variable} ${inter.variable} ${poppins.variable}`}
       /*
        * The inline script below adds `js` to this element's class list before
        * React hydrates, so the client className legitimately differs from the
@@ -151,10 +161,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main id="main">{children}</main>
         <HideOnStudio>
           <Footer />
-          <PriceLockBanner />
           <RevealProvider />
           <MotionProvider />
           <ContactTracking />
+          <NovaChat />
         </HideOnStudio>
         {/* Sanity: publishes show up within seconds; click-to-edit in the Studio preview. */}
         <SanityLive />

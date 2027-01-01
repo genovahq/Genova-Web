@@ -27,9 +27,18 @@ const dashCopy: Record<string, string> = {
     "Your Facebook and Instagram ads run in a Meta ad account you own. Reach, clicks and leads are always there for you to check.",
   found:
     "Your Google Business Profile stays yours. Profile views, calls, direction requests and the searches you show up for, all in one view.",
+  seen:
+    "One shoot becomes a month of videos, photos and posts, and it all goes out on accounts you own. Here's an example of how a month can look.",
   "lead-leak-fix":
     "Calls, texts, form fills and social leads land in one inbox, each with the instant reply that went out and what happens next.",
 };
+
+/** Heading over the example dashboard; packages not listed use the default. */
+const dashHead: Record<string, { eyebrow: string; title: string }> = {
+  seen: { eyebrow: "Your content", title: "A month of content, filmed and posted for you." },
+  "lead-leak-fix": { eyebrow: "Your lead inbox", title: "Every lead and every reply, in one place." },
+};
+const defaultDashHead = { eyebrow: "Your reporting", title: "See every number we see." };
 
 export function generateStaticParams() {
   return marketingPackages.map((p) => ({ slug: p.slug }));
@@ -55,6 +64,7 @@ export default async function MarketingPackagePage({ params }: Params) {
   const copy = marketingCopy.find((m) => m.slug === slug);
   if (!pkg || !copy) notFound();
 
+  const head = dashHead[pkg.slug] ?? defaultDashHead;
   const isLeak = pkg.slug === "lead-leak-fix";
   const others = marketingPackages.filter((p) => p.slug !== pkg.slug);
   const crumbs = [
@@ -108,8 +118,8 @@ export default async function MarketingPackagePage({ params }: Params) {
       <section className="block block-tight">
         <div className="wrap dash-split">
           <div className="dash-copy reveal">
-            <span className="eyebrow">{isLeak ? "Your lead inbox" : "Your reporting"}</span>
-            <h2>{isLeak ? "Every lead and every reply, in one place." : "See every number we see."}</h2>
+            <span className="eyebrow">{head.eyebrow}</span>
+            <h2>{head.title}</h2>
             <p>{dashCopy[pkg.slug]}</p>
           </div>
           <AdDashboard slug={pkg.slug} className="reveal" />

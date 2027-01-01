@@ -4,33 +4,32 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
-import { menuGroups, topLinks, navCta, type MenuGroup } from "@/lib/menu";
+import { menuGroups, topLinks, phoneLinks, navCta, type MenuGroup } from "@/lib/menu";
 import { Phone } from "./Icons";
 import Wordmark from "./Wordmark";
 
 /*
- * Floating pill nav: Marketing ▾ · Websites ▾ · Industries ▾ · Work · Pricing ·
- * About · Contact, a phone icon and the CTA. Slides away while scrolling down
- * and returns on any scroll up. One dropdown open at a time.
+ * Floating pill nav: Services ▾ · Work · Pricing · About, a phone icon and the
+ * CTA. Slides away while scrolling down and returns on any scroll up.
  */
 export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false); // mobile overlay
-  const [menuId, setMenuId] = useState<string | null>(null); // desktop dropdown
+  const [menu, setMenu] = useState(false); // desktop Services panel
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [mmGroup, setMmGroup] = useState<string | null>(null); // open phone accordion
   const linksRef = useRef<HTMLDivElement>(null);
-  const btnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const btnRef = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastY = useRef(0);
   const menusOpen = useRef(false);
-  menusOpen.current = open || menuId !== null;
+  menusOpen.current = open || menu;
 
   // Close every menu on navigation.
   useEffect(() => {
     setOpen(false);
-    setMenuId(null);
+    setMenu(false);
     setMmGroup(null);
     setHidden(false);
   }, [pathname]);
@@ -67,15 +66,15 @@ export default function Nav() {
 
   // Dropdown: Escape returns focus to its trigger; clicking outside closes it.
   useEffect(() => {
-    if (!menuId) return;
+    if (!menu) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        btnRefs.current[menuId]?.focus();
-        setMenuId(null);
+        btnRef.current?.focus();
+        setMenu(false);
       }
     };
     const onDown = (e: PointerEvent) => {
-      if (linksRef.current && !linksRef.current.contains(e.target as Node)) setMenuId(null);
+      if (linksRef.current && !linksRef.current.contains(e.target as Node)) setMenu(false);
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("pointerdown", onDown);
@@ -83,25 +82,33 @@ export default function Nav() {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("pointerdown", onDown);
     };
-  }, [menuId]);
+  }, [menu]);
 
-  const hoverOpen = (id: string) => (e: React.PointerEvent) => {
+  const hoverOpen = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     if (closeTimer.current) clearTimeout(closeTimer.current);
-    setMenuId(id);
+    setMenu(true);
   };
   const hoverClose = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;
-    closeTimer.current = setTimeout(() => setMenuId(null), 160);
+    closeTimer.current = setTimeout(() => setMenu(false), 160);
   };
-  const onGroupBlur = (e: React.FocusEvent<HTMLDivElement>) => {
-    if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenuId(null);
+  const onMenuBlur = (e: React.FocusEvent<HTMLDivElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node)) setMenu(false);
   };
 
   const isCurrent = (href: string) =>
     pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
   const groupActive = (g: MenuGroup) =>
     g.match.some((m) => pathname === m || pathname.startsWith(`${m}/`));
+
+  // Links to a section of the current page (/marketing#bundles) don't change the
+  // pathname, so close the menus on any link click too.
+  const closeOnLink = (e: React.MouseEvent) => {
+    if (!(e.target as Element).closest("a")) return;
+    setOpen(false);
+    setMenu(false);
+  };
 
   let i = 0; // stagger index for the mobile overlay
   const stagger = () => ({ "--i": i++ }) as React.CSSProperties;
@@ -111,7 +118,7 @@ export default function Nav() {
       <nav
         className="nav"
         data-scrolled={scrolled}
-        data-hidden={hidden && !open && !menuId}
+        data-hidden={hidden && !open && !menu}
         aria-label="Main"
         onFocus={() => setHidden(false)}
       >
@@ -120,60 +127,46 @@ export default function Nav() {
         </Link>
 
         <div className="nav-links" ref={linksRef}>
-          {menuGroups.map((g) => (
-            <div
-              key={g.id}
-              className="nav-svc"
-              onPointerEnter={hoverOpen(g.id)}
-              onPointerLeave={hoverClose}
-              onBlur={onGroupBlur}
+          <div
+            className="nav-svc"
+            onPointerEnter={hoverOpen}
+            onPointerLeave={hoverClose}
+            onBlur={onMenuBlur}
+          >
+            <button
+              type="button"
+              ref={btnRef}
+              className="nav-svc-btn"
+              aria-expanded={menu}
+              aria-controls="menu-services"
+              data-current={menuGroups.some(groupActive) || undefined}
+              onClick={() => setMenu((v) => !v)}
             >
-              <button
-                type="button"
-                ref={(el) => {
-                  btnRefs.current[g.id] = el;
-                }}
-                className="nav-svc-btn"
-                aria-expanded={menuId === g.id}
-                aria-controls={`menu-${g.id}`}
-                data-current={groupActive(g) || undefined}
-                onClick={() => setMenuId((v) => (v === g.id ? null : g.id))}
-              >
-                {g.label}
-                <svg viewBox="0 0 12 12" aria-hidden="true">
-                  <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                </svg>
-              </button>
+              Services
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              </svg>
+            </button>
 
-              <div className="nav-panel nav-panel-one" id={`menu-${g.id}`} hidden={menuId !== g.id}>
-                <div className="nav-panel-col">
-                  <span className="nav-panel-label">{g.label}</span>
-                  {g.chips ? (
-                    <ul className="nav-panel-chips">
-                      {g.items.map((l) => (
-                        <li key={l.href}>
-                          <Link href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>
-                            {l.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <ul>
-                      {g.items.map((s) => (
-                        <li key={s.href}>
-                          <Link
-                            href={s.href}
-                            className="nav-panel-item"
-                            aria-current={isCurrent(s.href) ? "page" : undefined}
-                          >
-                            <span>{s.label}</span>
-                            <small>{s.note}</small>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+            <div className="nav-panel" id="menu-services" hidden={!menu} onClick={closeOnLink}>
+              {menuGroups.map((g) => (
+                <div className="nav-panel-col" key={g.id}>
+                  <span className="nav-panel-label" id={`menu-${g.id}`}>
+                    {g.label}
+                  </span>
+                  <ul aria-labelledby={`menu-${g.id}`}>
+                    {g.items.map((l) => (
+                      <li key={l.href}>
+                        <Link
+                          href={l.href}
+                          className="nav-panel-item"
+                          aria-current={isCurrent(l.href) ? "page" : undefined}
+                        >
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                   {g.extra && (
                     <ul className="nav-panel-extra">
                       {g.extra.map((l) => (
@@ -186,9 +179,9 @@ export default function Nav() {
                     </ul>
                   )}
                 </div>
-              </div>
+              ))}
             </div>
-          ))}
+          </div>
 
           {topLinks.map((item) => (
             <Link
@@ -230,7 +223,7 @@ export default function Nav() {
       </nav>
 
       {open && (
-        <div className="mobile-menu" id="mobile-menu">
+        <div className="mobile-menu" id="mobile-menu" onClick={closeOnLink}>
           <div className="mobile-menu-scroll">
             {menuGroups.map((g) => {
               const expanded = mmGroup === g.id;
@@ -285,7 +278,7 @@ export default function Nav() {
               );
             })}
             <div className="mm-pages">
-              {topLinks.map((item) => (
+              {phoneLinks.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}

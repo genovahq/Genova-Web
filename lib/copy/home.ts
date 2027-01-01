@@ -16,6 +16,7 @@ export const homeCopy = {
   marketing: {
     kicker: "Get booked",
     title: "More customers, from the channels they already use.",
+    individualTitle: "Individual plans",
     cardLink: "See what’s included",
     auditKicker: "Free",
     allLink: "All marketing packages",
@@ -34,13 +35,13 @@ export const homeCopy = {
     kicker: "Get seen",
     titleLead: "A website that makes you look",
     titleAccent: "as good as your work.",
-    lead: "Every site is custom made: designed and coded from scratch for your business, never a template. Professional, fast and built to make a strong first impression.",
+    lead: "Every site is custom made: designed and coded from scratch for your business. Professional, fast and built to make a strong first impression.",
     panels: [
       {
         slug: "website",
         name: "Website Design",
-        kicker: "Custom-built, never a template",
-        body: "Designed and coded from scratch around your business, your brand and your customers. No templates, no page builders, no theme with your logo swapped in. Fast, professional and built to make a strong first impression.",
+        kicker: "Custom-built for you",
+        body: "Designed and coded from scratch around your business, your brand and your customers. Fast, professional and built to make a strong first impression.",
         points: ["Custom design and code", "Mobile-first and fast", "Live in as little as 5 business days"],
       },
       {
@@ -61,8 +62,8 @@ export const homeCopy = {
         slug: "care",
         name: "Care Plans",
         kicker: "After launch",
-        body: "Hosting, backups, security and monitoring handled, plus unlimited content edits on Genova Care. Month to month, cancel any time.",
-        points: ["Managed hosting & backups", "Site monitoring", "Unlimited content edits"],
+        body: "Hosting, backups, security and monitoring handled, plus small content edits on Genova Care. Month to month, cancel any time.",
+        points: ["Managed hosting & backups", "Site monitoring", "Small content edits"],
       },
     ],
   },
@@ -74,7 +75,7 @@ export const homeCopy = {
     title: "From first call to a custom site, in as little as 5 business days.",
     steps: [
       { n: "01", t: "Quick intake", b: "A short 10-question form. Ten minutes of your time gives us everything we need to design your site." },
-      { n: "02", t: "We build", b: "You run your business. We design, write and code your site from scratch around your brand. No templates." },
+      { n: "02", t: "We build", b: "You run your business. We design and code your site from scratch around your brand." },
       { n: "03", t: "You review", b: "We send a preview link. You tell us what to change. We make it exactly right." },
       { n: "04", t: "Go live", b: "We launch your site. You own all of it: the site, the code and the domain." },
     ],
@@ -94,15 +95,15 @@ export const homeCopy = {
       },
       {
         q: "Is there a contract on marketing?",
-        a: "Marketing packages have a 3-month minimum (6 on Found), then they go month to month.",
+        a: "All bundles, Booked Meta, Booked Google and Found have a 6-month minimum. The other marketing packages have a 3-month minimum. After that, they go month to month.",
       },
       {
         q: "What does a website build include?",
-        a: "Custom design, copywriting, build and launch. No templates, no setup fee, no launch charge. Want every lead answered instantly? Add Lead Leak Fix.",
+        a: "Custom design, build and launch, with no setup fee and no launch charge. Custom copywriting for every page is included on Growth and Pro. Pro also includes an instant AI reply and a self-booking link.",
       },
       {
         q: "Do I have to take a care plan with my website?",
-        a: "No. Every website plan is a one-time build. Hosting on its own is {hostingPrice}; Genova Care at {carePrice} adds monitoring, unlimited edits and a quarterly check-in.",
+        a: "No. Every website plan is a one-time build. Hosting on its own is {hostingPrice}; Genova Care at {carePrice} adds monitoring, small content edits and a quarterly check-in.",
       },
       {
         q: "Who owns the website when it's done?",

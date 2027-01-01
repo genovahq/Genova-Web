@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionHead, Crumbs, FaqList, FinalCta, SpecStrip } from "@/components/ui";
 import PricingTiers from "@/components/PricingTiers";
+import WebsiteFinePrint from "@/components/WebsiteFinePrint";
 import JsonLd from "@/components/JsonLd";
 import { buildPlans } from "@/lib/data/plans";
 import { getContent, getContentClean } from "@/sanity/fetch";
@@ -144,6 +145,7 @@ export default async function OrlandoPage() {
             lead={c.pricing.lead}
           />
           <PricingTiers plans={buildPlans} />
+          <WebsiteFinePrint />
         </div>
       </section>
 

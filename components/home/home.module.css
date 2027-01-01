@@ -114,6 +114,15 @@
   max-width: 20ch;
   margin: 0 0 36px;
 }
+/* Smaller heading for a second group inside a section. */
+.h3Sub {
+  font-family: var(--font-michroma), sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+  margin: 64px 0 22px;
+}
 .onDark {
   color: #fff;
 }
