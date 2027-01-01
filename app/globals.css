@@ -2467,6 +2467,55 @@ input[type="range"]::-moz-range-thumb {
   background-repeat: no-repeat;
   padding-right: 42px;
 }
+/* ROI calculator dropdown: where the browser lets us style the open list, it
+   matches the site and scrolls inside itself. Other browsers keep their own
+   list, which scrolls natively. */
+@supports (appearance: base-select) {
+  .fg .roi-select,
+  .roi-select::picker(select) {
+    appearance: base-select;
+  }
+  .roi-select::picker-icon {
+    display: none;
+  }
+  .roi-select::picker(select) {
+    max-height: 300px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    margin-block: 6px;
+    padding: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--line-purple);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(14, 13, 18, 0.18);
+  }
+  .roi-select optgroup {
+    padding-top: 6px;
+    font-family: var(--font-sora), sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .roi-select option {
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-family: var(--font-inter), sans-serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .roi-select option:hover,
+  .roi-select option:focus-visible {
+    background: rgba(123, 47, 190, 0.08);
+  }
+  .roi-select option:checked {
+    font-weight: 600;
+    color: var(--accent);
+  }
+}
 .fg input::placeholder,
 .fg textarea::placeholder {
   color: var(--muted-dim);
