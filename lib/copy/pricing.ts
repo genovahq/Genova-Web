@@ -14,7 +14,9 @@ export const pricingCopy = {
   },
   marketing: {
     kicker: "Get booked",
-    title: "Marketing packages.",
+    bundlesTitle: "Bundles.",
+    bundlesLead: "Your website, your marketing and your follow-up in one monthly price.",
+    individualTitle: "Individual plans",
     lead: "Booked Meta and Booked Google are the same price; on the strategy call we recommend the platform that fits your business. Ad spend is paid directly to Google or Meta, never marked up.",
     auditLead: "Not sure where leads are slipping?",
   },

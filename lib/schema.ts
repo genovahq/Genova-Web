@@ -1,5 +1,5 @@
 import { site, absolute } from "./site";
-import { buildPlans, carePlans, marketingPackages } from "./data/plans";
+import { buildPlans, bundles, carePlans, marketingPackages } from "./data/plans";
 
 /*
  * Structured data. The current site has none at all, which is the single
@@ -180,15 +180,18 @@ export function pricingSchema() {
         },
       },
     })).concat(
-      marketingPackages.map((p, i) => ({
+      [
+        ...bundles.map((b) => ({ ...b, kind: "bundle", path: `/marketing#${b.slug}` })),
+        ...marketingPackages.map((p) => ({ ...p, kind: "package", path: `/marketing/${p.slug}` })),
+      ].map((p, i) => ({
         "@type": "ListItem",
         position: buildPlans.length + i + 1,
         item: {
           "@type": "Product",
-          name: `${p.name} marketing package`,
+          name: `${p.name} marketing ${p.kind}`,
           description: p.promise,
           brand: { "@type": "Brand", name: site.name },
-          url: absolute(`/marketing/${p.slug}`),
+          url: absolute(p.path),
           offers: {
             "@type": "Offer",
             price: p.monthly,

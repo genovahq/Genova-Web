@@ -550,6 +550,85 @@ export const minimumLabel = (p: MarketingPackage) =>
 
 export const marketingFrom = Math.min(...marketingPackages.map((p) => p.monthly));
 
+/**
+ * Marketing bundles: several packages plus a website at one monthly price.
+ * Shown above the individual plans on /marketing, /pricing and the homepage.
+ */
+export type Bundle = {
+  slug: string;
+  name: string;
+  promise: string;
+  monthly: number;
+  plusAdSpend?: boolean;
+  features: string[];
+  cta: string;
+  featured?: boolean;
+  badge?: string;
+};
+
+export const bundles: Bundle[] = [
+  {
+    slug: "launch-pad",
+    name: "Launch Pad",
+    promise: "Everything you need to look legit and never miss a lead.",
+    monthly: 997,
+    cta: "Start with Launch Pad",
+    features: [
+      "Growth website included",
+      "Genova Care (hosting, monitoring, small edits)",
+      "Lead Leak Fix: instant text & email reply, missed-call text-back, online booking, automatic follow-ups",
+      "Monthly Google Business Profile posts + review requests",
+    ],
+  },
+  {
+    slug: "booked-found",
+    name: "Booked + Found",
+    promise: "Get found on Google, get booked from ads, and never lose a lead.",
+    monthly: 2497,
+    plusAdSpend: true,
+    featured: true,
+    badge: "Most popular",
+    cta: "Choose Booked + Found",
+    features: [
+      "Booked Google: search ads, landing page per core service, monthly report",
+      "Found: local SEO, new service & city pages monthly, AI search visibility, Google Business Profile management",
+      "Lead Leak Fix",
+      "Growth website included",
+    ],
+  },
+  {
+    slug: "full-engine",
+    name: "Full Engine",
+    promise: "Every channel, one team. Own your market.",
+    monthly: 6197,
+    plusAdSpend: true,
+    cta: "Choose Full Engine",
+    features: [
+      "Booked Google + Booked Meta (Google Search and Facebook/Instagram ads)",
+      "Found: local SEO, AI search visibility, Google Business Profile management",
+      "Seen: monthly shoot, 8 short-form videos, 20+ photos, social posting, Nextdoor, review management",
+      "Lead Leak Fix",
+      "Pro website included",
+    ],
+  },
+];
+
+export const bundleMinimum = "6-month minimum, then month to month";
+
+/** "+ ad spend · No setup fee" */
+export const bundleNote = (b: Bundle) => `${b.plusAdSpend ? "+ ad spend · " : ""}No setup fee`;
+
+/** "$2,497/mo + ad spend" */
+export const bundlePriceLabel = (b: Bundle) =>
+  `${usd(b.monthly)}/mo${b.plusAdSpend ? " + ad spend" : ""}`;
+
+/** The fourth card beside the bundles. Links to the discovery-call booking page. */
+export const customPlan = {
+  title: "Need something different?",
+  body: "We'll build a plan around your business on a quick call.",
+  cta: "Book a discovery call",
+};
+
 /** The free front-door offer. Used on the homepage, Lead Leak Fix page and contact form. */
 export const leadLeakAudit = {
   slug: "lead-leak-audit",
@@ -593,6 +672,6 @@ export const marketingFinePrint: { q: string; a: string }[] = [
   },
   {
     q: "Is there a contract?",
-    a: "Booked Meta, Booked Google and Found have a 6-month minimum. The other marketing packages have a 3-month minimum. After that, they go month to month. You own your ad accounts, landing pages and data.",
+    a: "All bundles, Booked Meta, Booked Google and Found have a 6-month minimum. The other marketing packages have a 3-month minimum. After that, they go month to month. You own your ad accounts, landing pages and data.",
   },
 ]

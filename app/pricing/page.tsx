@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SectionHead, Crumbs, FaqList, FinalCta } from "@/components/ui";
 import PricingTiers from "@/components/PricingTiers";
 import WebsiteFinePrint from "@/components/WebsiteFinePrint";
+import BundleTiers from "@/components/BundleTiers";
 import MarketingTiers from "@/components/MarketingTiers";
 import JsonLd from "@/components/JsonLd";
 import Comparison from "@/components/Comparison";
@@ -97,10 +98,14 @@ export default async function PricingPage() {
         <div className="wrap">
           <SectionHead
             kicker={c.marketing.kicker}
-            title={c.marketing.title}
-            lead={c.marketing.lead}
+            title={c.marketing.bundlesTitle}
+            lead={c.marketing.bundlesLead}
           />
-          <MarketingTiers packages={marketingPackages} />
+          <BundleTiers />
+          <div className="individual-plans" id="individual-plans">
+            <SectionHead small title={c.marketing.individualTitle} lead={c.marketing.lead} />
+            <MarketingTiers packages={marketingPackages} />
+          </div>
           <div className="pricing-notes reveal">
             <div className="rush">
               <b>{c.marketing.auditLead}</b> {leadLeakAudit.body}{" "}

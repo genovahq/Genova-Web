@@ -16,6 +16,7 @@ export const homeCopy = {
   marketing: {
     kicker: "Get booked",
     title: "More customers, from the channels they already use.",
+    individualTitle: "Individual plans",
     cardLink: "See what’s included",
     auditKicker: "Free",
     allLink: "All marketing packages",
@@ -94,7 +95,7 @@ export const homeCopy = {
       },
       {
         q: "Is there a contract on marketing?",
-        a: "Booked Meta, Booked Google and Found have a 6-month minimum. The other marketing packages have a 3-month minimum. After that, they go month to month.",
+        a: "All bundles, Booked Meta, Booked Google and Found have a 6-month minimum. The other marketing packages have a 3-month minimum. After that, they go month to month.",
       },
       {
         q: "What does a website build include?",

@@ -9,11 +9,11 @@ import { industries } from "./data/industries";
 
 export type MenuItem = { href: string; label: string };
 
-/** Marketing first, in the brief's order: Lead Leak Fix last. */
-export const marketingLinks: MenuItem[] = marketingPackages.map((p) => ({
-  href: `/marketing/${p.slug}`,
-  label: p.name,
-}));
+/** Bundles first, then the packages in order: Lead Leak Fix last. */
+export const marketingLinks: MenuItem[] = [
+  { href: "/marketing#bundles", label: "Bundles" },
+  ...marketingPackages.map((p) => ({ href: `/marketing/${p.slug}`, label: p.name })),
+];
 
 export const websiteLinks: MenuItem[] = [
   { href: "/services/website-design", label: "Website Design" },

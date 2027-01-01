@@ -9,6 +9,8 @@ import {
   buildPlans,
   storePlans,
   marketingPackages,
+  bundles,
+  bundlePriceLabel,
   fullPriceLabel,
   leadLeakAudit,
 } from "@/lib/data/plans";
@@ -45,6 +47,11 @@ type Step = {
 /** Every option reads its price from lib/data/plans.ts. */
 const PLAN_OPTIONS = [
   { value: leadLeakAudit.slug, label: leadLeakAudit.name, hint: "Free · we test how fast you respond to a new lead" },
+  ...bundles.map((b) => ({
+    value: b.slug,
+    label: `${b.name} · ${bundlePriceLabel(b)}`,
+    hint: `Bundle · ${b.promise}`,
+  })),
   ...marketingPackages.map((p) => ({
     value: p.slug,
     label: `${p.name} · ${fullPriceLabel(p)}`,
@@ -194,7 +201,7 @@ export default function Questionnaire() {
       initial.package = plan;
       // Preselect the first question from the link the visitor came through.
       if (plan === leadLeakAudit.slug) initial.help_with = "audit";
-      else if (marketingPackages.some((m) => m.slug === plan)) initial.help_with = "marketing";
+      else if ([...bundles, ...marketingPackages].some((m) => m.slug === plan)) initial.help_with = "marketing";
       else if (storePlans.some((m) => m.slug === plan)) initial.help_with = "store";
       else initial.help_with = "website";
     }

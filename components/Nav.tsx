@@ -102,6 +102,14 @@ export default function Nav() {
   const groupActive = (g: MenuGroup) =>
     g.match.some((m) => pathname === m || pathname.startsWith(`${m}/`));
 
+  // Links to a section of the current page (/marketing#bundles) don't change the
+  // pathname, so close the menus on any link click too.
+  const closeOnLink = (e: React.MouseEvent) => {
+    if (!(e.target as Element).closest("a")) return;
+    setOpen(false);
+    setMenu(false);
+  };
+
   let i = 0; // stagger index for the mobile overlay
   const stagger = () => ({ "--i": i++ }) as React.CSSProperties;
 
@@ -140,7 +148,7 @@ export default function Nav() {
               </svg>
             </button>
 
-            <div className="nav-panel" id="menu-services" hidden={!menu}>
+            <div className="nav-panel" id="menu-services" hidden={!menu} onClick={closeOnLink}>
               {menuGroups.map((g) => (
                 <div className="nav-panel-col" key={g.id}>
                   <span className="nav-panel-label" id={`menu-${g.id}`}>
@@ -215,7 +223,7 @@ export default function Nav() {
       </nav>
 
       {open && (
-        <div className="mobile-menu" id="mobile-menu">
+        <div className="mobile-menu" id="mobile-menu" onClick={closeOnLink}>
           <div className="mobile-menu-scroll">
             {menuGroups.map((g) => {
               const expanded = mmGroup === g.id;

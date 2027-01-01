@@ -220,6 +220,10 @@ svg {
   max-width: 22ch;
   margin-bottom: 18px;
 }
+.block-head-sm h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  margin-bottom: 12px;
+}
 .block-head p.lead {
   color: var(--muted);
   max-width: 54ch;
@@ -1447,6 +1451,55 @@ a.svc:hover .more .arw {
 .tier-btn.line:hover {
   border-color: var(--purple);
   color: var(--accent);
+}
+
+/* Marketing bundles: the custom-plan card runs full width under the three.
+   On tablets (two columns) it fills the space beside the third bundle. */
+.bundle-tiers {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+.tier.tier-custom {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding-block: 30px;
+}
+.tier-custom h3 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+.tier-custom p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.tier-custom .tier-btn {
+  flex-shrink: 0;
+  padding-inline: 28px;
+}
+@media (max-width: 1060px) {
+  .bundle-tiers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tier.tier-custom {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+  }
+}
+@media (max-width: 680px) {
+  .bundle-tiers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.individual-plans {
+  margin-top: 72px;
+}
+.individual-plans .mkt-scroller {
+  margin-top: 28px;
 }
 
 .pricing-notes {

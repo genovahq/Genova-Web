@@ -198,7 +198,7 @@ export const commitments: { title: string; body: string }[] = [
   {
     title: "Clear terms, no surprises",
     body:
-      "Care plans are month to month. Booked Meta, Booked Google and Found have a 6-month minimum, and our other marketing packages have a 3-month minimum. After that, they go month to month. We'd rather earn your business every month.",
+      "Care plans are month to month. All bundles, Booked Meta, Booked Google and Found have a 6-month minimum, and our other marketing packages have a 3-month minimum. After that, they go month to month. We'd rather earn your business every month.",
   },
   {
     title: "No ranking guarantees",

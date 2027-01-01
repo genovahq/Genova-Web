@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionHead, Crumbs, FinalCta } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
+import BundleTiers from "@/components/BundleTiers";
 import AdDashboard from "@/components/AdDashboard";
 import { marketingPackages, fullPriceLabel, leadLeakAudit, oneTimeServices } from "@/lib/data/plans";
 import { breadcrumbSchema } from "@/lib/schema";
@@ -44,10 +45,17 @@ export default async function MarketingPage() {
         </div>
       </section>
 
-      <section className="block">
+      <section className="block" id="bundles">
         <div className="wrap">
-          <SectionHead kicker={c.packages.kicker} title={c.packages.title} />
-          <div className="grid-2">
+          <SectionHead kicker={c.bundles.kicker} title={c.bundles.title} lead={c.bundles.lead} />
+          <BundleTiers />
+        </div>
+      </section>
+
+      <section className="block block-tight" id="individual-plans">
+        <div className="wrap">
+          <SectionHead small kicker={c.packages.kicker} title={c.packages.heading} lead={c.packages.title} />
+          <div className="grid-3">
             {marketingPackages.map((p) => (
               <Link href={`/marketing/${p.slug}`} className="svc reveal" key={p.slug}>
                 <AdDashboard slug={p.slug} compact className="svc-dash" />
