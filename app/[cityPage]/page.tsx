@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionHead, Crumbs, FaqList, FinalCta, SpecStrip } from "@/components/ui";
 import PricingTiers from "@/components/PricingTiers";
+import WebsiteFinePrint from "@/components/WebsiteFinePrint";
 import JsonLd from "@/components/JsonLd";
 import { buildPlans, buildRange, agencyBuildRange } from "@/lib/data/plans";
 import { cityPath, type City } from "@/lib/data/cities";
@@ -169,6 +170,7 @@ export default async function CityPage({ params }: Params) {
             lead="One-time build cost. 50% up front, 50% on delivery. No retainer required."
           />
           <PricingTiers plans={buildPlans} />
+          <WebsiteFinePrint />
         </div>
       </section>
 

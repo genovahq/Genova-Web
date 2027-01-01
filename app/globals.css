@@ -1508,6 +1508,14 @@ a.svc:hover .more .arw {
   max-width: 70ch;
 }
 
+.tier-fine-print {
+  margin-top: 22px;
+  max-width: none;
+  line-height: 1.7;
+}
+.tier-fine-print a {
+  color: var(--accent);
+}
 .care-tiers {
   display: grid;
   grid-template-columns: 1fr 1fr;

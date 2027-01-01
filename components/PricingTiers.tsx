@@ -36,6 +36,7 @@ export default function PricingTiers({
           <div className="tier-meta">
             <span className="tier-time">{plan.timeline}</span>
             {plan.scope && <span className="tier-scope">{plan.scope}</span>}
+            {plan.rush && <span className="tier-scope">Rush: {plan.rush}</span>}
           </div>
           <p className="tier-pitch">{plan.pitch}</p>
           <div className="tier-line" />

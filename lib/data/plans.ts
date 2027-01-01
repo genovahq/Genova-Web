@@ -7,6 +7,8 @@ export type Plan = {
   timeline: string;
   /** Page allowance, shown as a badge on the card. */
   scope?: string;
+  /** Rush delivery surcharge, shown as a badge on the card. */
+  rush?: string;
   pitch: string;
   featured?: boolean;
   badge?: string;
@@ -26,21 +28,22 @@ export const buildPlans: Plan[] = [
   {
     slug: "starter",
     name: "Starter",
-    price: 1250,
-    priceLabel: "$1,250",
+    price: 997,
+    priceLabel: "$997",
     timeline: "Live in 5–7 business days",
     scope: "3 pages",
+    rush: "+$250",
     pitch: "A custom site for businesses that need to look professional online, fast.",
     cta: "Start with Starter",
     footnote:
       "Keep it running smoothly. Add Genova Care for $149/mo. Hosting, security, and peace of mind so your site's always working. Cancel anytime.",
     features: [
-      { text: "Custom-designed, mobile-first website (never a template)" },
-      { text: "Copy written for your customers" },
+      { text: "Custom-designed, professional website" },
+      { text: "Optimized for every device" },
       { text: "Instant lead alerts by email" },
       { text: "Click-to-call & Google Maps" },
-      { text: "SEO foundation" },
-      { text: "Website visitor analytics" },
+      { text: "SEO foundation, built to be found on Google" },
+      { text: "1 round of revisions" },
       { text: "14 days of post-launch support" },
     ],
   },
@@ -51,6 +54,7 @@ export const buildPlans: Plan[] = [
     priceLabel: "$2,950",
     timeline: "Live in 10–14 business days",
     scope: "Up to 7 pages",
+    rush: "+$600",
     pitch: "A custom site that covers every service you offer, set up properly on Google.",
     featured: true,
     badge: "Most Popular",
@@ -58,12 +62,13 @@ export const buildPlans: Plan[] = [
     features: [
       { text: "Everything in Starter" },
       { text: "A dedicated page for each service you offer" },
-      { text: "Google Business Profile setup" },
-      { text: '"Near me" local search setup' },
-      { text: "Reviews section and review request system" },
-      { text: "Organized lead inbox" },
-      { text: "Google Search Console setup" },
-      { text: "30 days of support" },
+      { text: "Service-area pages (included in the 7-page limit)" },
+      { text: "Google Business Profile" },
+      { text: "Custom copywriting for every page" },
+      { text: "Customer reviews section" },
+      { text: "Website analytics + Google Search Console setup" },
+      { text: "2 rounds of revisions" },
+      { text: "30 days of post-launch support" },
     ],
   },
   {
@@ -73,16 +78,17 @@ export const buildPlans: Plan[] = [
     priceLabel: "$4,950",
     timeline: "Live in 14–21 business days",
     scope: "Up to 12 pages",
-    pitch:
-      "Premium custom design, built, optimized and looked after for you, so you never have to touch it.",
+    rush: "+$1,000",
+    pitch: "Built, optimized and looked after for you, so you never have to touch it.",
     cta: "Go Pro",
     features: [
       { text: "Everything in Growth" },
-      { text: "Premium custom design & brand polish" },
-      { text: "About 4 service-area pages" },
-      { text: "Advanced SEO: technical, local & on-page" },
-      { text: "3 months of Genova Care included (a $447 value)" },
-      { text: "Day-14 check-in call" },
+      { text: "Multi-location & service-area pages" },
+      { text: "Speed-to-lead automation: instant AI reply + self-booking link" },
+      { text: "Advanced technical SEO" },
+      { text: "3 months of Genova Care included (a $597 value)" },
+      { text: "3 rounds of revisions" },
+      { text: "Priority support" },
     ],
   },
 ];
@@ -219,11 +225,12 @@ export const catalogImport = { perProduct: 1, minimum: 150 };
  */
 export const storeCare = { price: 299, hours: 3 };
 
-export const rushOptions: { plan: string; surcharge: string; timeline?: string }[] = [
-  { plan: "Starter", surcharge: "+$250" },
-  { plan: "Growth", surcharge: "+$600" },
-  { plan: "Pro", surcharge: "+$1,000" },
-];
+/** Website add-ons quoted in the small print under the tiers. */
+export const extraPagePrice = 150;
+export const extraRevisionPrice = 100;
+
+/** Read from the cards, so the two can't drift. */
+export const rushOptions = buildPlans.map((p) => ({ plan: p.name, surcharge: p.rush ?? "" }));
 
 /**
  * Feature matrix for the /pricing comparison table.
@@ -239,20 +246,19 @@ export const comparisonRows: {
       { label: "Custom-built, mobile-first site", starter: true, growth: true, pro: true },
       { label: "Designed from scratch, never a template", starter: true, growth: true, pro: true },
       { label: "Pages included", starter: "3 pages", growth: "Up to 7 pages", pro: "Up to 12 pages" },
-      { label: "Copy written for your customers", starter: true, growth: true, pro: true },
+      { label: "Custom copywriting for every page", starter: false, growth: true, pro: true },
       { label: "A page per service you offer", starter: false, growth: true, pro: true },
-      { label: "Premium custom design & brand polish", starter: false, growth: false, pro: true },
+      { label: "Rounds of revisions", starter: "1", growth: "2", pro: "3" },
     ],
   },
   {
     group: "Getting found",
     rows: [
       { label: "SEO foundation (titles, schema, sitemap)", starter: true, growth: true, pro: true },
-      { label: "Google Business Profile setup", starter: false, growth: true, pro: true },
-      { label: '"Near me" local search setup', starter: false, growth: true, pro: true },
-      { label: "Google Search Console setup", starter: false, growth: true, pro: true },
-      { label: "Service-area pages", starter: false, growth: false, pro: "About 4" },
-      { label: "Advanced SEO", starter: false, growth: false, pro: true },
+      { label: "Google Business Profile", starter: false, growth: true, pro: true },
+      { label: "Website analytics + Google Search Console setup", starter: false, growth: true, pro: true },
+      { label: "Service-area pages", starter: false, growth: "Within 7 pages", pro: "Multi-location" },
+      { label: "Advanced technical SEO", starter: false, growth: false, pro: true },
     ],
   },
   {
@@ -260,16 +266,15 @@ export const comparisonRows: {
     rows: [
       { label: "Instant lead alerts by email", starter: true, growth: true, pro: true },
       { label: "Click-to-call & Google Maps", starter: true, growth: true, pro: true },
-      { label: "Organized lead inbox", starter: false, growth: true, pro: true },
-      { label: "Reviews section and review request system", starter: false, growth: true, pro: true },
+      { label: "Instant AI reply + self-booking link", starter: false, growth: false, pro: true },
+      { label: "Customer reviews section", starter: false, growth: true, pro: true },
     ],
   },
   {
     group: "After launch",
     rows: [
       { label: "Post-launch support", starter: "14 days", growth: "30 days", pro: "30 days" },
-      { label: "Day-14 check-in call", starter: false, growth: false, pro: true },
-      { label: "Visitor analytics", starter: true, growth: true, pro: true },
+      { label: "Priority support", starter: false, growth: false, pro: true },
       { label: "Genova Care included", starter: false, growth: false, pro: "3 months" },
       { label: "Hosting after launch", starter: "$50/mo or Care", growth: "$50/mo or Care", pro: "Included 3 mo" },
     ],
@@ -296,7 +301,7 @@ const minCare = Math.min(...carePlans.map((p) => p.price));
  */
 export const agencyBuildRange = "$5,000 to $15,000";
 
-/** "$750 to $3,500": the website build range, for FAQs and city pages. */
+/** "$997 to $4,950": the website build range, for FAQs and city pages. */
 export const buildRange = `${usd(minBuild)} to ${usd(maxBuild)}`;
 
 export type ComparisonRow = {
@@ -345,7 +350,7 @@ export const alternativeComparison: ComparisonRow[] = [
   },
   {
     label: "Lead follow-up",
-    genova: "Instant alerts in every plan; Lead Leak Fix add-on for instant replies",
+    genova: "Instant alerts in every plan; instant AI replies on Pro",
     diy: "A contact form that emails you",
     agency: "Usually an add-on",
   },

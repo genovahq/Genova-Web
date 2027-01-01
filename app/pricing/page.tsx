@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { SectionHead, Crumbs, FaqList, FinalCta } from "@/components/ui";
 import PricingTiers from "@/components/PricingTiers";
+import WebsiteFinePrint from "@/components/WebsiteFinePrint";
 import MarketingTiers from "@/components/MarketingTiers";
 import JsonLd from "@/components/JsonLd";
 import Comparison from "@/components/Comparison";
@@ -149,6 +150,7 @@ export default async function PricingPage() {
             lead={c.websites.lead}
           />
           <PricingTiers plans={buildPlans} />
+          <WebsiteFinePrint />
 
           <div className="pricing-notes reveal">
             <div className="rush">
@@ -157,7 +159,6 @@ export default async function PricingPage() {
                 <span key={r.plan}>
                   {i > 0 ? ", " : ""}
                   {r.plan} {r.surcharge}
-                  {r.timeline ? ` (${r.timeline})` : ""}
                 </span>
               ))}
               .
