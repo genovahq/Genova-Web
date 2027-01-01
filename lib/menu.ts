@@ -1,43 +1,27 @@
-import {
-  buildPlans,
-  carePlans,
-  storeStartingPrice,
-  marketingPackages,
-  usd,
-} from "./data/plans";
+import { marketingPackages } from "./data/plans";
 import { industries } from "./data/industries";
 
 /*
- * Main menu: Marketing ▾ · Websites ▾ · Industries ▾ · Work · Pricing · About ·
- * Contact. Prices are read from lib/data/plans.ts so the menu can never
- * disagree with the pricing page.
+ * Main menu: Services ▾ · Work · Pricing · About. Services opens one panel with
+ * Marketing, Websites and Industries side by side. The phone menu lists the
+ * same three groups and adds Contact. No prices here; they live on the pages.
  */
 
-export type MenuItem = { href: string; label: string; note?: string };
-
-const from = (n: number) => `From $${n.toLocaleString("en-US")}`;
-const minBuild = Math.min(...buildPlans.map((p) => p.price));
-const minCare = Math.min(...carePlans.map((p) => p.price));
+export type MenuItem = { href: string; label: string };
 
 /** Marketing first, in the brief's order: Lead Leak Fix last. */
 export const marketingLinks: MenuItem[] = marketingPackages.map((p) => ({
   href: `/marketing/${p.slug}`,
   label: p.name,
-  // Short enough for the phone menu; the full price line is on each page.
-  note: p.plusAdSpend
-    ? `${usd(p.monthly)}/mo + ads`
-    : p.setup
-      ? `${usd(p.setup)} + ${usd(p.monthly)}/mo`
-      : `${usd(p.monthly)}/mo`,
 }));
 
 export const websiteLinks: MenuItem[] = [
-  { href: "/services/website-design", label: "Website Design", note: from(minBuild) },
-  { href: "/services/online-stores", label: "Online Stores", note: from(storeStartingPrice) },
-  { href: "/services/care-plans", label: "Care Plans", note: `${from(minCare)}/mo` },
+  { href: "/services/website-design", label: "Website Design" },
+  { href: "/services/online-stores", label: "Online Stores" },
+  { href: "/services/care-plans", label: "Care Plans" },
 ];
 
-/** Short labels for the dropdown; the full names stay on the industry pages. */
+/** Short labels for the menu; the full names stay on the industry pages. */
 const shortName: Record<string, string> = {
   "auto-detailing": "Detailing",
   "landscaping": "Landscaping",
@@ -56,7 +40,7 @@ export type MenuGroup = {
   /** Path prefixes that light this menu up as "current". */
   match: string[];
   items: MenuItem[];
-  /** Render items as chips (industries) instead of rows with notes. */
+  /** Show items as chips in the phone menu (industries). */
   chips?: boolean;
   extra?: MenuItem[];
 };
@@ -89,12 +73,14 @@ export const menuGroups: MenuGroup[] = [
   },
 ];
 
-/** Plain top-level links beside the menus. */
+/** Plain links beside Services. */
 export const topLinks: MenuItem[] = [
   { href: "/work", label: "Work" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
 ];
+
+/** The phone menu has room for Contact too. */
+export const phoneLinks: MenuItem[] = [...topLinks, { href: "/contact", label: "Contact" }];
 
 export const navCta = { href: "/contact?plan=lead-leak-audit", label: "Free audit" };
