@@ -3637,41 +3637,43 @@ html:root {
   --chat--color-light-shade-100: rgba(14, 13, 18, 0.1);
   --chat--color-typing: #7b2fbe;
 
-  --chat--window--width: 390px;
-  --chat--window--height: min(600px, calc(100dvh - 116px));
+  --chat--window--width: 330px;
+  --chat--window--height: min(450px, calc(100dvh - 104px));
   --chat--window--bottom: max(20px, env(safe-area-inset-bottom));
   --chat--window--right: 20px;
-  --chat--window--margin-bottom: 14px;
+  --chat--window--margin-bottom: 12px;
   --chat--window--border: 1px solid var(--line-purple);
-  --chat--window--border-radius: 24px;
+  --chat--window--border-radius: 20px;
   /* Under the phone menu while closed; raised above the nav while open. */
   --chat--window--z-index: 89;
 
   --chat--header--background: linear-gradient(120deg, #0b0a10 35%, #2a1145 100%);
   --chat--header--color: #ffffff;
-  --chat--header--padding: 20px 22px;
-  --chat--heading--font-size: 1.15rem;
-  --chat--subtitle--font-size: 0.85rem;
+  --chat--header--padding: 14px 18px;
+  --chat--heading--font-size: 1rem;
+  --chat--subtitle--font-size: 0.78rem;
   --chat--subtitle--line-height: 1.5;
 
-  --chat--message--font-size: 0.92rem;
-  --chat--message--padding: 11px 15px;
-  --chat--message--border-radius: 16px;
-  --chat--message--margin-bottom: 10px;
+  --chat--message--font-size: 0.85rem;
+  --chat--message--padding: 9px 13px;
+  --chat--message--border-radius: 14px;
+  --chat--message--margin-bottom: 8px;
   --chat--message--bot--border: 1px solid rgba(14, 13, 18, 0.1);
   --chat--message--user--background: #7b2fbe;
 
-  --chat--toggle--size: 60px;
-  --chat--toggle--background: var(--grad);
-  --chat--toggle--hover--background: var(--grad);
+  --chat--toggle--size: 46px;
+  --chat--toggle--width: auto;
+  --chat--toggle--border-radius: 100px;
+  --chat--toggle--background: #0e0d12;
+  --chat--toggle--hover--background: #241038;
   --chat--toggle--active--background: #4e1c7d;
 
   /* 16px minimum stops iOS zooming the page on focus. */
   --chat--input--font-size: 16px;
-  --chat--input--padding: 14px 16px;
+  --chat--input--padding: 11px 14px;
   --chat--input--text-color: #0e0d12;
   --chat--input--send--button--background-hover: rgba(123, 47, 190, 0.08);
-  --chat--textarea--height: 54px;
+  --chat--textarea--height: 46px;
   --chat--textarea--max-height: 8rem;
 }
 #n8n-chat {
@@ -3694,8 +3696,35 @@ html:root {
 #n8n-chat .chat-window {
   box-shadow: 0 24px 60px rgba(14, 13, 18, 0.22);
 }
+/* Closed: an "Ask Nova" pill. Open: a round button with the package's arrow. */
 #n8n-chat .chat-window-toggle {
-  box-shadow: 0 12px 30px rgba(123, 47, 190, 0.35);
+  gap: 9px;
+  padding: 0 19px 0 17px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 30px rgba(14, 13, 18, 0.28);
+  font-family: var(--font-poppins), var(--font-inter), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+#n8n-chat:not([data-open="true"]) .chat-window-toggle svg {
+  display: none;
+}
+#n8n-chat:not([data-open="true"]) .chat-window-toggle::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--purple-bright);
+}
+#n8n-chat:not([data-open="true"]) .chat-window-toggle::after {
+  content: "Ask Nova";
+}
+#n8n-chat[data-open="true"] .chat-window-toggle {
+  width: var(--chat--toggle--size);
+  padding: 0;
 }
 #n8n-chat .chat-window-toggle:focus-visible {
   outline: 3px solid var(--purple);
@@ -3723,17 +3752,16 @@ html:root {
   position: absolute;
   inset: 0;
   border: 2px solid rgba(123, 47, 190, 0.55);
-  border-radius: 0 0 23px 23px;
+  border-radius: 0 0 19px 19px;
   pointer-events: none;
 }
 @media (max-width: 560px) {
   html:root {
-    --chat--window--width: calc(100vw - 24px);
+    --chat--window--width: min(330px, calc(100vw - 24px));
     --chat--window--right: 12px;
     --chat--window--bottom: max(12px, env(safe-area-inset-bottom));
     --chat--window--margin-bottom: 10px;
-    --chat--window--height: min(600px, calc(100dvh - 94px));
-    --chat--toggle--size: 56px;
+    --chat--window--height: min(430px, calc(100dvh - 90px));
   }
 }
 @media (prefers-reduced-motion: reduce) {

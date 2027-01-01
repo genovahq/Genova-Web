@@ -39,8 +39,8 @@ function loadStyles() {
 }
 
 /**
- * The package's bubble is a plain <div> and its title an <h1>. This makes the
- * bubble work with a keyboard and screen reader, keeps one h1 per page, and
+ * The package's launcher is a plain <div> and its title an <h1>. This makes the
+ * launcher work with a keyboard and screen reader, keeps one h1 per page, and
  * records open/closed on the container for globals.css.
  */
 function makeAccessible(root: HTMLElement) {
@@ -61,7 +61,7 @@ function makeAccessible(root: HTMLElement) {
     const open = isOpen();
     root.dataset.open = String(open);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close chat" : "Chat with Nova");
+    toggle.setAttribute("aria-label", open ? "Close chat" : "Ask Nova");
   };
   sync();
   const observer = new MutationObserver(sync);
