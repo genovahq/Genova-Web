@@ -5,15 +5,17 @@ import { useEffect } from "react";
 /**
  * Nova, the website chatbot (n8n workflow "Nova | Website Chatbot").
  *
- * The widget comes from the CDN, always the latest version, and is fetched only
- * once the page has finished loading and the browser is idle, so it never
+ * The widget comes from the CDN, locked to one version so an update can't reach
+ * the site untested (to upgrade, change VERSION and check the chat). It is fetched
+ * only once the page has finished loading and the browser is idle, so it never
  * competes with the page itself. If the CDN is down the site simply has no
  * chat bubble. Colors, font and sizes live in globals.css ("Nova chat").
  *
  * The chat URL is public by design: the visitor's browser talks to it directly,
  * and the workflow only accepts this site's addresses (Allowed Origins).
  */
-const CDN = "https://cdn.jsdelivr.net/npm/@n8n/chat/dist";
+const VERSION = "2.7.5";
+const CDN = `https://cdn.jsdelivr.net/npm/@n8n/chat@${VERSION}/dist`;
 const WEBHOOK_URL =
   "https://genovahq.app.n8n.cloud/webhook/9bf67dc2-a77c-48d7-b31f-ccaacc869749/chat";
 

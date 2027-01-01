@@ -11,14 +11,14 @@ export const metadata: Metadata = {
 
 /*
  * NOTE: this is a plain-language starting point covering how the site actually
- * behaves today (one form, one webhook, no ad trackers). It is not legal
+ * behaves today (one form, one chat, no ad trackers). It is not legal
  * advice. Before running paid traffic or adding analytics/pixels, have a
  * lawyer review it — Florida businesses collecting personal data from other
  * states may fall under CCPA/CPRA and similar laws.
  */
 
 export default function PrivacyPage() {
-  const updated = "July 2026";
+  const updated = "January 2027";
 
   return (
     <section className="block" style={{ paddingTop: 170 }}>
@@ -42,10 +42,14 @@ export default function PrivacyPage() {
         <div className="prose">
           <h2 className="kicker">What we collect</h2>
           <p>
-            Only what you type into our contact form: your name, business name, phone number, email
+            What you type into our contact form: your name, business name, phone number, email
             address, the plan you selected, and anything you write in the message field. We
             don&rsquo;t run advertising trackers, we don&rsquo;t buy or sell contact lists, and we
             don&rsquo;t attempt to identify visitors who never contact us.
+          </p>
+          <p>
+            If you use our chat, your messages are processed by our automation and AI providers so
+            we can answer you.
           </p>
 
           <h2 className="kicker">Why we collect it</h2>

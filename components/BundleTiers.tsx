@@ -65,8 +65,8 @@ export function BundleFinePrint() {
   return (
     <p className="timeline-note tier-fine-print">
       Website included in every bundle, paid over the first 12 months. Leave early? Pay the remaining
-      website balance and keep your site. Ad spend is paid directly to Google or Meta on your card,
-      never marked up.
+      website balance and keep your site. The balance is the website&rsquo;s regular price, less 1/12
+      for each month paid. Ad spend is paid directly to Google or Meta on your card, never marked up.
     </p>
   );
 }

@@ -587,7 +587,7 @@ export const bundles: Bundle[] = [
     monthly: 2497,
     plusAdSpend: true,
     featured: true,
-    badge: "Most popular",
+    badge: "Best value",
     cta: "Choose Booked + Found",
     features: [
       "Booked Google: search ads, landing page per core service, monthly report",
