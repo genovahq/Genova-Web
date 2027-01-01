@@ -564,12 +564,12 @@ export const oneTimeServices = [
   {
     slug: "ad-launch-setup",
     name: "Ad Launch Setup",
-    price: 1500,
-    priceLabel: `${usd(1500)} + ad spend`,
+    price: 997,
+    priceLabel: `${usd(997)} + ad spend`,
     promise: "Your first campaign, built and launched in your own ad account.",
     body:
       "We build and launch your first campaign in your own ad account (research, one landing page with instant reply and booking, tracking), check in at 30 days, and hand you a run-it-yourself guide.",
-    credit: `${usd(500)} off your first month if you move to Booked Meta or Booked Google within 30 days.`,
+    credit: `${usd(300)} off your first month if you move to Booked Meta or Booked Google within 30 days.`,
   },
   {
     slug: "content-day",
