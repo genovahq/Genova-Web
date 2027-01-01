@@ -3,13 +3,13 @@ export const servicesIndexCopy = {
   seo: {
     title: "Website Services: Custom Web Design, Online Stores & Care",
     description:
-      "Custom website design, online stores and care plans for service businesses. Designed and coded from scratch, never a template. Orlando-based, serving all of Florida.",
+      "Custom website design, online stores and care plans for service businesses. Designed and coded from scratch. Orlando-based, serving all of Florida.",
   },
   hero: {
     eyebrow: "Websites",
     titleLead: "A website that makes you look ",
     titleAccent: "as good as your work.",
-    sub: "Every site is custom made: designed and coded from scratch for your business, never a template. Professional, fast and built to make a strong first impression.",
+    sub: "Every site is custom made: designed and coded from scratch for your business. Professional, fast and built to make a strong first impression.",
     marketingLead: "Looking for more customers? That’s our ",
     marketingLink: "marketing",
     cta: "Start a Project",
@@ -18,7 +18,7 @@ export const servicesIndexCopy = {
   list: {
     kicker: "Website services",
     title: "Custom built, start to finish.",
-    lead: "Design, copy, build, launch and care after. Selling products? We build the store too, for businesses across {regionName}.",
+    lead: "Design, build, launch and care after. Selling products? We build the store too, for businesses across {regionName}.",
     readMore: "Read more",
   },
   final: {

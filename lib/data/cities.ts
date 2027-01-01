@@ -31,7 +31,7 @@ export type City = {
 
 /** Meta description per city. {buildFrom} is filled from lib/data/plans.ts at render. */
 const cityDescription = (name: string) =>
-  `Custom web design for ${name}, FL businesses: designed and coded from scratch, never a template. Mobile-first, fast and built to look established. From {buildFrom}. Orlando-based, serving all of Florida.`;
+  `Custom web design for ${name}, FL businesses: designed and coded from scratch. Mobile-first, fast and built to look established. From {buildFrom}. Orlando-based, serving all of Florida.`;
 
 export const cities: City[] = [
   {
@@ -44,7 +44,7 @@ export const cities: City[] = [
       "Winter Park customers expect a certain level of polish, from Park Avenue boutiques to the professional offices along 17-92. Your site has to match that standard and make a strong first impression.",
     why: [
       "Winter Park is one of the most established, design-conscious markets in Central Florida. Between Park Avenue, Rollins College, and a dense base of professional practices, customers here notice when a website looks dated, and quietly click to a competitor that doesn't.",
-      "That raises the bar: the site has to look genuinely premium, load fast on a phone and make it easy to get in touch. Every site we build is custom made for the business, never a template, so a Winter Park business looks the part.",
+      "That raises the bar: the site has to look genuinely premium, load fast on a phone and make it easy to get in touch. Every site we build is custom made for the business, so a Winter Park business looks the part.",
     ],
     nearby: ["orlando", "altamonte-springs", "oviedo"],
     faq: [

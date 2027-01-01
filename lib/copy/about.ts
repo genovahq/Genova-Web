@@ -17,7 +17,7 @@ export const aboutCopy = {
     paragraphs: [
       "That comes from showing up where people look (Google, Maps, Facebook and Instagram) and answering every lead before the competition does.",
       "So that’s what we run: ads on Google and Meta, Local Services Ads, local SEO, review requests and instant follow-up, all from one team in {city}, with prices published and ad spend never marked up.",
-      "Underneath it, we build custom websites, designed and coded from scratch, never a template, so that when a customer finds you, you look as good as your work.",
+      "Underneath it, we build custom websites, designed and coded from scratch, so that when a customer finds you, you look as good as your work.",
     ],
   },
   team: {
@@ -52,7 +52,7 @@ export const aboutCopy = {
       },
       {
         title: "Custom, and still fast",
-        body: "Every website we build is custom made, never a template, and most still go live in 1 to 3 weeks. A tight, well-defined scope removes the weeks of meetings that usually pad a project.",
+        body: "Every website we build is custom made, and most still go live in 1 to 3 weeks. A tight, well-defined scope removes the weeks of meetings that usually pad a project.",
       },
     ],
   },

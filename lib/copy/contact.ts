@@ -33,7 +33,7 @@ export const contactCopy = {
       },
       {
         q: "Do I need to have everything ready?",
-        a: "No. You don't need copy, photos, or a brand to start. The questions here are enough for us to quote. We write the first draft of everything and you correct it.",
+        a: "No. You don't need copy, photos, or a brand to start. The questions here are enough for us to quote. On Growth and Pro, we write the copy for every page and you correct it.",
       },
       {
         q: "What if I don't know which package I need?",

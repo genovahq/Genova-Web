@@ -7,7 +7,7 @@ export type Plan = {
   timeline: string;
   /** Page allowance, shown as a badge on the card. */
   scope?: string;
-  /** Rush delivery surcharge, shown as a badge on the card. */
+  /** Rush delivery surcharge, listed under the tiers on /pricing. */
   rush?: string;
   pitch: string;
   featured?: boolean;
@@ -36,7 +36,7 @@ export const buildPlans: Plan[] = [
     pitch: "A custom site for businesses that need to look professional online, fast.",
     cta: "Start with Starter",
     footnote:
-      "Keep it running smoothly. Add Genova Care for $149/mo. Hosting, security, and peace of mind so your site's always working. Cancel anytime.",
+      "Keep it running smoothly. Add Genova Care for $199/mo. Hosting, security, and peace of mind so your site's always working. Cancel anytime.",
     features: [
       { text: "Custom-designed, professional website" },
       { text: "Optimized for every device" },
@@ -98,7 +98,7 @@ export const buildPlans: Plan[] = [
  * every lead answered instantly.
  */
 export const websiteAddOnNote =
-  "Want every lead answered instantly? Add Lead Leak Fix to any build: instant text and email replies, missed-call text-back, booking and follow-ups.";
+  "Pro includes an instant AI reply and a self-booking link. On any plan, Lead Leak Fix adds missed-call text-back, automatic follow-ups and review requests.";
 
 /** Monthly options: hosting on its own, or full care. Both month to month. */
 export const carePlans: Plan[] = [
@@ -120,8 +120,8 @@ export const carePlans: Plan[] = [
   {
     slug: "care",
     name: "Genova Care",
-    price: 149,
-    priceLabel: "$149",
+    price: 199,
+    priceLabel: "$199",
     cadence: "/mo",
     timeline: "Month to month",
     pitch: "Keep it online, secure, and handled, so you never think about it.",
@@ -131,8 +131,8 @@ export const carePlans: Plan[] = [
     features: [
       { text: "Everything in hosting: managed hosting, SSL, daily backups, uptime monitoring" },
       { text: "Site and contact-form monitoring: if something breaks, we catch it and fix it" },
-      { text: "Unlimited content edits" },
-      { text: "Quarterly check-in: a quick look at what's working and what to fix next" },
+      { text: "Small content edits" },
+      { text: "Quarterly check-in" },
     ],
   },
 ];
@@ -229,7 +229,7 @@ export const storeCare = { price: 299, hours: 3 };
 export const extraPagePrice = 150;
 export const extraRevisionPrice = 100;
 
-/** Read from the cards, so the two can't drift. */
+/** Read from the plans, so each surcharge lives in one place. */
 export const rushOptions = buildPlans.map((p) => ({ plan: p.name, surcharge: p.rush ?? "" }));
 
 /**
@@ -244,7 +244,7 @@ export const comparisonRows: {
     group: "The website",
     rows: [
       { label: "Custom-built, mobile-first site", starter: true, growth: true, pro: true },
-      { label: "Designed from scratch, never a template", starter: true, growth: true, pro: true },
+      { label: "Designed from scratch", starter: true, growth: true, pro: true },
       { label: "Pages included", starter: "3 pages", growth: "Up to 7 pages", pro: "Up to 12 pages" },
       { label: "Custom copywriting for every page", starter: false, growth: true, pro: true },
       { label: "A page per service you offer", starter: false, growth: true, pro: true },
@@ -286,7 +286,7 @@ export const comparisonRows: {
  * structured, not about results.
  *
  * NOTE: the cost rows deliberately avoid framing a monthly fee as the bad
- * outcome ("$20–$60/mo forever" used to sit here). Genova sells a $149/mo care
+ * outcome ("$20–$60/mo forever" used to sit here). Genova sells a $199/mo care
  * plan, so an argument that recurring cost is inherently a trap argues against
  * our own product. The real distinction is what you get for it and whether
  * it's optional — so that's what these rows compare.
@@ -320,7 +320,7 @@ export type ComparisonRow = {
 export const alternativeComparison: ComparisonRow[] = [
   {
     label: "Who builds it",
-    genova: "We do: custom design, copy and launch",
+    genova: "We do: custom design, build and launch",
     diy: "You do, on a template everyone else uses",
     agency: "An assigned team",
   },

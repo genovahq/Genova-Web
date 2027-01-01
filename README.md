@@ -223,14 +223,14 @@ comparison table, schema, and contact-form dropdown all follow.
 | Plan | Price | What it is |
 |---|---|---|
 | Hosting only | $50/mo | Managed hosting & SSL, daily backups, uptime monitoring. |
-| Genova Care | $149/mo | Everything in hosting, plus lead-system monitoring, 3 edits/mo, and a quarterly check-in. |
+| Genova Care | $199/mo | Everything in hosting, plus lead-system monitoring, small content edits, and a quarterly check-in. |
 
 Both render as cards under the care section (`carePlans` in `plans.ts`); Genova
 Care is the featured "Recommended" tier. There is no longer a Care+ tier — the
 old two-retainer model (Care $297 / Care+ $597) was collapsed into a single
-$149 Care plan plus a standalone $50 hosting card.
+$199 Care plan plus a standalone $50 hosting card.
 
-Pro includes 3 months of Genova Care ($447 value) — which is how Pro clients
+Pro includes 3 months of Genova Care ($597 value) — which is how Pro clients
 receive ongoing lead-system monitoring and content edits. The comparison table
 marks that row "Via Care" rather than as a standalone Pro feature, so the table
 and the cards can't contradict each other.
@@ -238,7 +238,7 @@ and the cards can't contradict each other.
 ### A note on the alternatives table
 
 The DIY column used to read "$20–$60/mo forever". That argued against Genova's
-own $149/mo care plan — if recurring cost is inherently a trap, so is the
+own $199/mo care plan — if recurring cost is inherently a trap, so is the
 retainer. The cost rows now compare *what you get for the money and whether
 it's optional* instead, which is the real distinction and doesn't undercut the
 subscription.

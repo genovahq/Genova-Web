@@ -3,7 +3,7 @@ export const orlandoCopy = {
   seo: {
     title: "Orlando Web Design | Custom Websites | Genova Web",
     description:
-      "Custom web design in Orlando, FL for service businesses: designed and coded from scratch, never a template. Live in as little as 5 business days, from {buildFrom}.",
+      "Custom web design in Orlando, FL for service businesses: designed and coded from scratch. Live in as little as 5 business days, from {buildFrom}.",
     ogDescription:
       "Custom websites for Orlando service businesses: professional, fast and built to look established.",
   },

@@ -191,9 +191,9 @@ export const commitments: { title: string; body: string }[] = [
       "On every inquiry, before you're a customer and after. If we're going to sell you fast response times, we should be able to demonstrate one.",
   },
   {
-    title: "Revisions until it's right",
+    title: "Revision rounds in every plan",
     body:
-      "The review round isn't a formality with a change limit. We adjust until the site is one you'd actually send someone to.",
+      "1 round on Starter, 2 on Growth and 3 on Pro. You see the site, tell us what to change, and we change it. Extra rounds can be added if you need them.",
   },
   {
     title: "No long contracts",
